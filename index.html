@@ -106,7 +106,7 @@ html.dark .fp{box-shadow:0 0 0 1px #2e2e2c,0 18px 40px -12px rgba(0,0,0,.6)}
 .fp-note{font-size:11.5px;color:#9a9a9a;min-height:1em}
 
 /* bande d'index */
-.index{display:grid;grid-template-columns:repeat(4,1fr);background:var(--stock);border-top:1px solid var(--rule)}
+.index{display:grid;grid-template-columns:repeat(2,1fr);background:var(--stock);border-top:1px solid var(--rule)}
 .index a,.index button{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:18px var(--pad) 20px;text-align:left;text-decoration:none;border-right:1px solid var(--rule);min-height:112px;transition:background .32s var(--ease),color .32s var(--ease)}
 .index > :last-child{border-right:0}
 .index .nm{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.05;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;transition:font-stretch .32s var(--ease)}
@@ -208,9 +208,6 @@ footer a{color:var(--ink)}
 @media (max-width:1024px){
   .hero-body{grid-template-columns:1fr}
   .fp{max-width:420px}
-  .index{grid-template-columns:repeat(2,1fr)}
-  .index > :nth-child(2){border-right:0}
-  .index > :nth-child(-n+2){border-bottom:1px solid var(--rule)}
   .work-b{grid-template-columns:minmax(0,1fr) 32px}
   .work-m{grid-column:1;grid-row:2}
   .work-b .pm{grid-row:1;grid-column:2}
@@ -303,7 +300,7 @@ footer a{color:var(--ink)}
   </section>
 
   <section class="page" id="projets" aria-labelledby="hProjets">
-    <div class="head"><h2 id="hProjets" data-i18n="works">Projets</h2><span class="mono" data-i18n="works_m">9 projets · UX/UI, dataviz, identité, print, motion</span></div>
+    <div class="head"><h2 id="hProjets" data-i18n="works">Projets</h2><span class="mono" data-i18n="works_m">2 projets · UX/UI, dataviz</span></div>
     <ul class="works" id="works"></ul>
   </section>
 
@@ -313,7 +310,6 @@ footer a{color:var(--ink)}
       <dl class="facts">
         <div><dt data-i18n="f2">Années de design produit</dt><dd>3+</dd></div>
         <div><dt data-i18n="f3">Certifications</dt><dd>02</dd></div>
-        <small data-i18n="f3n">Cybersécurité (ANSSI · SecNumAcadémie) et visualisation de données (Udemy).</small>
       </dl>
       <div>
         <p class="t" data-i18n="a1">Depuis deux ans, Antoine s'est plongé dans le design produit, avec une ambition : faire des interfaces que personne n'a besoin d'expliquer. Discret, on le surprend à redessiner mentalement les écrans mal alignés des autres.</p>
@@ -324,7 +320,7 @@ footer a{color:var(--ink)}
   </section>
 
   <section class="page" id="parcours" aria-labelledby="hCv">
-    <div class="head"><h2 id="hCv" data-i18n="cv">Parcours</h2><span class="mono" data-i18n="cv_m">L'essentiel. Le reste est dans le CV.</span></div>
+    <div class="head"><h2 id="hCv" data-i18n="cv">Parcours</h2></div>
     <ol class="jobs">
       <li class="job">
         <span class="mono" data-i18n="j1d">2023 → auj.</span>
@@ -354,12 +350,12 @@ footer a{color:var(--ink)}
   </section>
 
   <section class="page" aria-labelledby="hQ">
-    <div class="head"><h2 id="hQ" data-i18n="tm">Témoignages</h2><span class="mono" data-i18n="tm_m">Trois corps, trois personnes</span></div>
+    <div class="head"><h2 id="hQ" data-i18n="tm">Témoignages</h2></div>
     <ul class="quotes" id="quotes"></ul>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="hC">
-    <div class="head" style="margin-bottom:28px"><h2 id="hC" data-i18n="ct">Contact</h2><span class="mono" data-i18n="ct_m">En français ou en anglais</span></div>
+    <div class="head" style="margin-bottom:28px"><h2 id="hC" data-i18n="ct">Contact</h2></div>
     <p data-i18n="ct_p">Toujours partant pour parler design produit, motion, dataviz ou de votre prochain recrutement.</p>
     <a class="mail" href="mailto:antoinediokh@gmail.com">antoinediokh@gmail.com</a>
     <ul class="social">
@@ -383,14 +379,13 @@ var T={
   lede:'Idées non conventionnelles, exécution minimaliste.',
   lede_p:'Je conçois des produits intuitifs pour les utilisateurs et clairs pour les développeurs. Actuellement <strong>Product Designer chez DigDash</strong>.',
   time:'Heure locale, Fuveau',size:'corps',wght:'graisse',wdth:'chasse',
-  more:'+6 projets',more_m:'Identité, print, motion',case:'Étude de cas',
-  works:'Projets',works_m:'9 projets · UX/UI, dataviz, identité, print, motion',
+  case:'Étude de cas',
+  works:'Projets',works_m:'2 projets · UX/UI, dataviz',
   about:'À propos',about_m:'Texte courant',f1:'Projets présentés',f2:'Années de design produit',f3:'Certifications',
-  f3n:'Cybersécurité (ANSSI · SecNumAcadémie) et visualisation de données (Udemy).',
   a1:"Depuis deux ans, Antoine s'est plongé dans le design produit, avec une ambition : faire des interfaces que personne n'a besoin d'expliquer. Discret, on le surprend à redessiner mentalement les écrans mal alignés des autres.",
   a2:"Formé au design d'expérience et d'interface numérique, il travaille là où la logique rencontre l'intuition : recherche utilisateur d'un côté, pixels soignés de l'autre.",
   a3:"En ce moment, il est <strong>Product Designer chez DigDash</strong>, où il participe à l'élaboration du thème visuel de la plateforme de business intelligence et livre des designs de tableaux de bord pour les clients.",
-  cv:'Parcours',cv_m:"L'essentiel. Le reste est dans le CV.",j1d:'2023 → auj.',
+  cv:'Parcours',j1d:'2023 → auj.',
   j1_1:'Recherche utilisateur (entretiens, tests, observations) pour orienter les évolutions produit',
   j1_2:'Participation au nouveau thème visuel DigDash Enterprise (Figma + Zeroheight)',
   j1_3:'Design de tableaux de bord livrés aux clients : prototypes, user flows et wireframes',
@@ -399,25 +394,24 @@ var T={
   j2_2:"Icônes de l'application mobile BiopoolConnect et prototypage 3D (3ds Max)",j2_3:'Print et motion : plaquettes, étiquettes produits, animations 2D',
   edu:'Formation',e1:'Master Design de Produits et Services Multimédias',e2:'Master 2 Communication des technologies numériques',e3:'Licence en Infographie',
   cv_l:'Ouvrir le CV (PDF)',cv_s:'CV',
-  tm:'Témoignages',tm_m:'Trois corps, trois personnes',
-  ct:'Contact',ct_m:'En français ou en anglais',ct_p:'Toujours partant pour parler design produit, motion, dataviz ou de votre prochain recrutement.',
+  tm:'Témoignages',
+  ct:'Contact',ct_p:'Toujours partant pour parler design produit, motion, dataviz ou de votre prochain recrutement.',
   rights:'Tous droits renversés.',
   open:'Voir le détail',close:'Masquer le détail',
-  pf_view:'Voir le projet',pf_case:"Lire l'étude de cas",pf_live:'Voir le site en ligne',pf_mob:'Prototype mobile',pf_desk:'Prototype bureau',soon:'Bientôt',soon_t:'Étude de cas bientôt disponible',soon_d:'Dévoilement le 14 décembre 2026',
+  pf_view:'Voir le projet',pf_case:"Lire l'étude de cas",pf_live:'Voir le site en ligne',soon:'Bientôt',soon_t:'Étude de cas bientôt disponible',soon_d:'Dévoilement le 14 décembre 2026',
   theme_d:'Mode sombre',theme_l:'Mode clair',lang:'Switch to English'},
  en:{spec:'Specimen — ',nav_work:'Work',nav_cv:'Resume',nav_contact:'Contact',nav:'Navigation',track:'tracking',
   fp_title:'Fonts',fp_ph:'Search fonts',fp_none:'No font matches.',ax_w:'Weight',ax_s:'Width',fp_static:'Static font: axes unavailable.',fp_var:'Variable font: weight and width adjustable.',
   lede:'Unconventional ideas, minimalist execution.',
   lede_p:'I design products that are intuitive for users and clear for developers. Currently <strong>Product Designer at DigDash</strong>.',
   time:'Local time, Fuveau',size:'size',wght:'weight',wdth:'width',
-  more:'+6 projects',more_m:'Identity, print, motion',case:'Case study',
-  works:'Work',works_m:'9 projects · UX/UI, dataviz, identity, print, motion',
+  case:'Case study',
+  works:'Work',works_m:'2 projects · UX/UI, dataviz',
   about:'About',about_m:'Running text',f1:'Projects showcased',f2:'Years of product design',f3:'Certifications',
-  f3n:'Cybersecurity (ANSSI · SecNumAcadémie) and data visualisation (Udemy).',
   a1:"For the past two years, Antoine has immersed himself in product design, with one ambition: interfaces nobody needs explained. Quiet by nature, he can be caught mentally realigning other people's misaligned screens.",
   a2:'Trained in experience and interface design, he works where logic meets intuition: user research on one side, well-kept pixels on the other.',
   a3:"Right now, he's a <strong>Product Designer at DigDash</strong>, where he contributes to the visual theme of a business intelligence platform and delivers dashboard designs for clients.",
-  cv:'Resume',cv_m:'The essentials. The rest is in the resume.',j1d:'2023 → now',
+  cv:'Resume',j1d:'2023 → now',
   j1_1:'User research (interviews, tests, observations) to guide product decisions',
   j1_2:'Contribution to the new DigDash Enterprise visual theme (Figma + Zeroheight)',
   j1_3:'Dashboard designs delivered to clients: prototypes, user flows and wireframes',
@@ -426,11 +420,11 @@ var T={
   j2_2:'BiopoolConnect mobile app icons and 3D prototyping (3ds Max)',j2_3:'Print and motion: brochures, product labels, 2D animations',
   edu:'Education',e1:"Master's in Multimedia Product & Service Design",e2:"Master's 2 in Digital Technology Communication",e3:"Bachelor's in Infographics",
   cv_l:'Open the resume (PDF)',cv_s:'Resume',
-  tm:'Testimonials',tm_m:'Three sizes, three people',
-  ct:'Contact',ct_m:'In French or English',ct_p:'Always up for talking product design, motion, dataviz or your next hire.',
+  tm:'Testimonials',
+  ct:'Contact',ct_p:'Always up for talking product design, motion, dataviz or your next hire.',
   rights:'All rights relaxed.',
   open:'Show details',close:'Hide details',
-  pf_view:'View project',pf_case:'Read the case study',pf_live:'Visit the live site',pf_mob:'Mobile prototype',pf_desk:'Desktop prototype',soon:'Coming soon',soon_t:'Case study coming soon',soon_d:'Revealed on 14 December 2026',
+  pf_view:'View project',pf_case:'Read the case study',pf_live:'Visit the live site',soon:'Coming soon',soon_t:'Case study coming soon',soon_d:'Revealed on 14 December 2026',
   theme_d:'Dark mode',theme_l:'Light mode',lang:'Passer en français'}
 };
 
@@ -443,35 +437,7 @@ var P=[
   soon:'2026-12-14T00:00:00+01:00',
   cat:{fr:'UX/UI · Data visualisation',en:'UX/UI · Data visualisation'},tags:{fr:['Dataviz','Design system','Figma','D3.js'],en:['Dataviz','Design system','Figma','D3.js']},
   desc:{fr:"Refonte des 34 graphiques du logiciel de BI DigDash : un système de règles commun pour la lisibilité, la couleur et le survol, documenté pour les développeurs.",en:"Redesign of the 34 charts in the DigDash BI software: one shared rule system for legibility, colour and hover, documented for developers."},
-  links:[{k:'pf_case',u:'digdash-dataviz.html'}]},
- {id:'rodia',img:'assets/image/rodia.png',name:'La Rodia',w:62,g:300,
-  cat:{fr:'UX/UI',en:'UX/UI'},tags:{fr:['UX/UI','Mobile','Bureau'],en:['UX/UI','Mobile','Desktop']},
-  desc:{fr:"Refonte complète du site de la salle de concert La Rodia : expérience, interface et parcours repensés, en deux versions (mobile et bureau).",en:'Complete redesign of La Rodia concert hall website: experience, interface and flows rethought, in mobile and desktop versions.'},
-  links:[{k:'pf_mob',u:'https://www.figma.com/proto/iS7UddRdFrbHbrAp9BMQAl/M1-PSM-%E2%80%94-Rodia---Antoine-DIOKH?page-id=1001%3A799&node-id=1001%3A809'},{k:'pf_desk',u:'https://www.figma.com/proto/iS7UddRdFrbHbrAp9BMQAl/M1-PSM-%E2%80%94-Rodia---Antoine-DIOKH?page-id=1001%3A800&node-id=1001%3A813'}]},
- {id:'covid',img:'assets/image/applicov.png',name:'Covid Alert',w:88,g:600,
-  cat:{fr:'UX/UI · App mobile',en:'UX/UI · Mobile app'},tags:{fr:['App mobile','UX/UI','Figma'],en:['Mobile app','UX/UI','Figma']},
-  desc:{fr:"Proposition d'une nouvelle expérience pour les applications COVID : refonte des parcours, de l'interface et de l'ergonomie, prototypée sur Figma.",en:'A new user experience proposal for COVID apps: flows, interface and ergonomics redesigned, prototyped in Figma.'},
-  links:[{k:'pf_view',u:'https://www.figma.com/proto/RpTAlaN1O2uk8Pq7qrRsC1/projet-covid19-Antoine?page-id=0%3A1&node-id=3%3A185&viewport=384%2C261%2C0.4&scaling=scale-down&starting-point-node-id=3%3A185&show-proto-sidebar=1'}]},
- {id:'greil',img:'assets/image/logoG.png',name:'Greilsammer',w:75,g:900,
-  cat:{fr:'Identité visuelle',en:'Brand identity'},tags:{fr:['Logo','Branding','Recherche'],en:['Logo','Branding','Research']},
-  desc:{fr:"Processus créatif complet pour le logo d'une entreprise de logistique : exploration typographique, symbolique et colorimétrique.",en:'Full creative process for a logistics company logo: typographic, symbolic and colour exploration.'},
-  links:[{k:'pf_view',u:'https://www.figma.com/proto/9UnTRkB8jRkeRqhKVPPMQA/presentation-greilsalmmer?page-id=0%3A1&node-id=1%3A3&starting-point-node-id=1%3A3'}]},
- {id:'escape',img:'assets/image/wal1.png',name:'Escape Game',w:110,g:200,
-  cat:{fr:'Print',en:'Print'},tags:{fr:['Affiche','Print','Typo'],en:['Poster','Print','Type']},
-  desc:{fr:"Affiche et déclinaisons couleur pour un escape game : typographie, composition et identité visuelle du lieu.",en:'Poster and colour variations for an escape game: typography, composition and venue identity.'},
-  links:[{k:'pf_view',u:'assets/image/wal1.png'}]},
- {id:'rich',img:'assets/image/rich.png',name:'Richmeet',w:100,g:500,
-  cat:{fr:'Motion design',en:'Motion design'},tags:{fr:['Animation 2D','Vidéo','Montage'],en:['2D animation','Video','Editing']},
-  desc:{fr:"Vidéo animée de présentation pour un site de rencontre : conception des visuels, animation et montage.",en:'Animated presentation video for a dating website: visuals, animation and editing.'},
-  links:[{k:'pf_view',u:'https://drive.google.com/file/d/1eMxyfWCYhAMQDXvZ1D4x0TnjUM_zYlYi/view?usp=sharing'}]},
- {id:'rescue',img:'assets/image/cat.png',name:'Rescue',w:125,g:400,
-  cat:{fr:'Motion design',en:'Motion design'},tags:{fr:['Vectorisation','Animation 2D'],en:['Vectorising','2D animation']},
-  desc:{fr:"Vectorisation et animation 2D pour présenter un service de secours lors de catastrophes naturelles.",en:'2D vectorisation and animation presenting an emergency rescue service for natural disasters.'},
-  links:[{k:'pf_view',u:'https://youtu.be/YFHvtz9IyHI'}]},
- {id:'lamtoro',img:'assets/image/lam.png',name:'Lamtoro',w:62,g:800,
-  cat:{fr:'Motion design',en:'Motion design'},tags:{fr:['Animation 2D','Illustration'],en:['2D animation','Illustration']},
-  desc:{fr:"Animation vidéo 2D des services d'une entreprise : illustrations, animation et montage final.",en:"2D video animation of a company's services: illustrations, animation and final editing."},
-  links:[{k:'pf_view',u:'https://drive.google.com/file/d/1NarmXkKGJUxvmde1luEy8UjPIvljJJEW/view?usp=sharing'}]}
+  links:[{k:'pf_case',u:'digdash-dataviz.html'}]}
 ];
 
 var Q=[
@@ -590,10 +556,9 @@ $('#axS').addEventListener('input',function(){S=+this.value;$('#oS').textContent
 var ARROW='<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
 function buildIndex(){
   var ix=$('#index'), h='';
-  P.slice(0,3).forEach(function(p,i){
+  P.forEach(function(p,i){
     h+='<a href="#p-'+p.id+'" data-open="'+p.id+'"'+(i===0?' class="lead"':'')+'><span class="nm">'+p.name+ARROW+'</span><span class="mono">'+(i===0?T[lang].case+' · ':'')+(isSoon(p)?T[lang].soon+' · ':'')+p.cat[lang]+'</span></a>';
   });
-  h+='<a href="#projets"><span class="nm">'+T[lang].more+'<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span><span class="mono">'+T[lang].more_m+'</span></a>';
   ix.innerHTML=h;
   ix.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(){toggle(a.dataset.open,true)})});
 }
