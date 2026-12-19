@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-11-04T18:58:53.246Z",
         "reason": "panel sampler faces in index.html are the user-required fonts panel; decision/*.html are spent direction-round sketches, not shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "digdash-dataviz.html"
+        ],
+        "createdAt": "2026-12-19T19:00:50.931Z",
+        "reason": "Claude triage: same hairline-column components as digdash.html (facts, logic, process, threads) with 18-20px inner padding; matches the existing finish-reviewer ignore for digdash.html"
       }
     ]
   }

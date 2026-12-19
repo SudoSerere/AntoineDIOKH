@@ -33,7 +33,7 @@ A product designer who ships inside a BI platform (DigDash Enterprise visual the
 
 ## Evidence on Hand
 
-- Projects: DigDash (case study `digdash.html`, images in `assets/digdash-study/`), DigDash Dataviz (charts redesign; shown as "coming soon" on the home page until 2026-12-14, date in `index.html` (`soon`); only its teaser image `assets/digdash-dataviz/colonnes-apres.jpg` is published. The case study page is kept outside this repository until the reveal). Only the DigDash projects are shown (other projects removed on 2026-12-05).
+- Projects: DigDash (case study `digdash.html`, images in `assets/digdash-study/`), DigDash Dataviz (redesign of 37 visualisation components in the DigDash BI software; case study `digdash-dataviz.html`, images exported from the Figma file "Flux_DigDash_Redesign_perso" page "Redesign V2" into `assets/digdash-dataviz/`; the dark mode of the charts must not be documented; cover backgrounds are AI-generated, screenshots are real; never name the specific AI tools on the pages). Only the DigDash projects are shown (other projects removed on 2026-12-05).
 - Experience: DigDash Product Designer 2023→today; Biopooltech UX internship 2023. Education: Master DPSM (Univ. Franche-Comté), Master 2 & Licence (Univ. Gaston Berger).
 - Certifications: ANSSI SecNumAcadémie, Udemy dataviz.
 - Three real testimonials (Anouk Spitz, Carla Rossi, Emmanuel Berthod).
