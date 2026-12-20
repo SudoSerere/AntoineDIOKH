@@ -1,394 +1,369 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-04T20:00:00Z",
-  "title": "Design System: Antoine Diokh — Spécimen",
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "title": "Design System: Antoine Diokh — Portfolio",
   "extensions": {
     "colorMeta": {
+      "sun": {
+        "role": "primary",
+        "displayName": "Sun",
+        "canonical": "#f6c445",
+        "tonalRamp": [
+          "#3d2c05",
+          "#5e440a",
+          "#82601a",
+          "#a77d26",
+          "#cf9c31",
+          "#f6c445",
+          "#f9d987",
+          "#fcefcc"
+        ]
+      },
       "paper": {
         "role": "neutral",
-        "displayName": "Coated Paper",
-        "canonical": "#ffffff",
+        "displayName": "Paper",
+        "canonical": "#ffffff (dark: #0d0d0d)",
         "tonalRamp": [
-          "#1a1a19",
-          "#333332",
-          "#5c5c5a",
-          "#858583",
-          "#adadab",
-          "#d6d6d4",
-          "#f2f2f1",
-          "#ffffff"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#111111",
+        "canonical": "#0b0b0b (dark: #f2f2f2)",
         "tonalRamp": [
-          "#111111",
-          "#262626",
-          "#3d3d3d",
-          "#595959",
-          "#7a7a7a",
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
           "#a3a3a3",
-          "#cccccc",
-          "#f0f0f0"
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "ink-secondary": {
+      "ink-2": {
         "role": "neutral",
         "displayName": "Grey Ink",
-        "canonical": "#4a4a47",
+        "canonical": "#575757 (dark: #a6a6a6)",
         "tonalRamp": [
-          "#1c1c1b",
-          "#2f2f2d",
-          "#4a4a47",
-          "#666662",
-          "#85857f",
-          "#a6a6a0",
-          "#c9c9c4",
-          "#ececea"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "stock": {
+      "tile": {
         "role": "neutral",
-        "displayName": "Warm Stock",
-        "canonical": "#e9e9e4",
+        "displayName": "Tile Grey",
+        "canonical": "#f1f1f1 (dark: #1a1a1a)",
         "tonalRamp": [
-          "#1f1f1d",
-          "#383835",
-          "#55554f",
-          "#77776f",
-          "#9c9c93",
-          "#c2c2ba",
-          "#e9e9e4",
-          "#f6f6f3"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "rule": {
+      "tile-2": {
         "role": "neutral",
-        "displayName": "Rule Black",
-        "canonical": "#111111"
-      },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline Grey",
-        "canonical": "#cfcfc8",
+        "displayName": "Deep Tile",
+        "canonical": "#e4e4e4 (dark: #262626)",
         "tonalRamp": [
-          "#262624",
-          "#3a3a37",
-          "#5a5a55",
-          "#7c7c76",
-          "#a0a099",
-          "#cfcfc8",
-          "#e3e3de",
-          "#f4f4f1"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "measurement-blue": {
-        "role": "primary",
-        "displayName": "Measurement Blue",
-        "canonical": "#2b4cff",
+      "dusk": {
+        "role": "neutral",
+        "displayName": "Dusk",
+        "canonical": "#c9c9c9 (dark: #262626)",
         "tonalRamp": [
-          "#0b1554",
-          "#132485",
-          "#1d36c4",
-          "#2b4cff",
-          "#5c75ff",
-          "#8fa1ff",
-          "#c2ccff",
-          "#ebeeff"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "on-blue": {
+      "night": {
         "role": "neutral",
-        "displayName": "On Blue",
-        "canonical": "#ffffff"
-      },
-      "before-terracotta": {
-        "role": "tertiary",
-        "displayName": "Before Terracotta",
-        "canonical": "#a8432c",
+        "displayName": "Night",
+        "canonical": "#000000 (both themes)",
         "tonalRamp": [
-          "#3d150c",
-          "#5e2214",
-          "#83301e",
-          "#a8432c",
-          "#c9654d",
-          "#f0a48e",
-          "#f7cbbd",
-          "#fcece6"
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
         ]
       },
-      "dark-paper": {
+      "on-night": {
         "role": "neutral",
-        "displayName": "Dark Paper",
-        "canonical": "#121211"
+        "displayName": "On Night",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
+        ]
       },
-      "dark-ink": {
+      "on-night-2": {
         "role": "neutral",
-        "displayName": "Dark Ink",
-        "canonical": "#f2f1ec"
+        "displayName": "On Night Grey",
+        "canonical": "#a9a9a9",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
+        ]
       },
-      "dark-ink-secondary": {
+      "chip": {
         "role": "neutral",
-        "displayName": "Dark Grey Ink",
-        "canonical": "#adaca4"
-      },
-      "dark-stock": {
-        "role": "neutral",
-        "displayName": "Dark Stock",
-        "canonical": "#1f1f1d"
-      },
-      "dark-hairline": {
-        "role": "neutral",
-        "displayName": "Dark Hairline",
-        "canonical": "#3a3a37"
-      },
-      "dark-measurement-blue": {
-        "role": "primary",
-        "displayName": "Measurement Blue (dark)",
-        "canonical": "#8fa1ff"
-      },
-      "dark-before-terracotta": {
-        "role": "tertiary",
-        "displayName": "Before Terracotta (dark)",
-        "canonical": "#f0a48e"
-      },
-      "panel-bg": {
-        "role": "neutral",
-        "displayName": "Panel Chrome",
-        "canonical": "#1e1e1e"
-      },
-      "panel-field": {
-        "role": "neutral",
-        "displayName": "Panel Field",
-        "canonical": "#2c2c2c"
-      },
-      "panel-selected": {
-        "role": "neutral",
-        "displayName": "Panel Selected Row",
-        "canonical": "#383838"
-      },
-      "panel-text": {
-        "role": "neutral",
-        "displayName": "Panel Text",
-        "canonical": "#e6e6e6"
-      },
-      "panel-muted": {
-        "role": "neutral",
-        "displayName": "Panel Muted",
-        "canonical": "#9a9a9a"
-      },
-      "panel-accent": {
-        "role": "secondary",
-        "displayName": "Panel Accent",
-        "canonical": "#7d93ff"
+        "displayName": "Chip Grey",
+        "canonical": "#3a3a3a (dark: #d2d2d2)",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Specimen title and case-study name; fitted to the column by script, between dashed blue baselines, annotated live."
-      },
-      "project-line": {
-        "displayName": "Project Line",
-        "purpose": "Project names in the index, each at its own wdth/wght, printed beside it in mono."
+        "purpose": "Hero headline only, top-left."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section heads on a black rule with a mono running head on the same baseline."
+        "purpose": "Section headings, centred, with the wave letter reveal."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Job titles, process steps, sub-chapters."
-      },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "The one-line positioning statement under the title."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Light condensed tabular numerals in facts lists."
-      },
-      "body-large": {
-        "displayName": "Body Large",
-        "purpose": "Running text, max 58ch."
+        "purpose": "Project names, process steps, tree and panel heads."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default text; secondary text steps to 14-15px in grey ink."
+        "purpose": "Running text."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One-sentence intros under headings, 42-54ch."
       },
       "label": {
-        "displayName": "Label (Martian Mono)",
-        "purpose": "Measurements, dates, counts, running heads, comparison tags only."
+        "displayName": "Label",
+        "purpose": "Uppercase furniture: chips, buttons, tags, fact labels."
       }
     },
     "shadows": [
       {
-        "name": "panel-lift",
-        "value": "0 18px 40px -12px rgba(0,0,0,.35)",
-        "purpose": "Fonts panel only (sanctioned exception). Dark theme: 0 0 0 1px #2e2e2c, 0 18px 40px -12px rgba(0,0,0,.6)."
+        "name": "lift",
+        "value": "0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)",
+        "purpose": "Held objects: lenticular cards, compare frames, floating cards, button hover. Dark: .4 / .9 alphas."
+      },
+      {
+        "name": "matte-inner",
+        "value": "0 1px 3px rgba(0,0,0,.08)",
+        "purpose": "Screenshot inside a 'before' frame's grey matte."
+      },
+      {
+        "name": "glass-panel",
+        "value": "background: rgba(120,120,120,.38); backdrop-filter: blur(10px)",
+        "purpose": "Panels over the contour map only."
       }
     ],
     "motion": [
       {
-        "name": "ease-axis",
+        "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "Exponential ease-out for every axis interpolation and ink inversion."
+        "purpose": "All transitions (chips .3s, buttons .4s, frames .5s, menu wipe .6s, loader wipe .8s)."
       },
       {
-        "name": "duration-axis",
-        "value": "320ms",
-        "purpose": "Width/weight interpolation on hover, index and back-band inversion, plus-icon rotation."
+        "name": "wave",
+        "value": "letters translate 108% + rotate 12deg -> 0, cubic ease-out, over the lower 42% of the viewport",
+        "purpose": "Scroll-linked heading reveal."
       },
       {
-        "name": "duration-title-settle",
-        "value": "1100ms",
-        "purpose": "One-time opening: the display title settles from weight 300 / width 62 to its set axes. Skipped under reduced motion."
+        "name": "lenti-follow",
+        "value": "rotation lerp 0.09 per frame; stripe width smoothstep(-2deg..7deg) * 6px",
+        "purpose": "Lenticular tilt response."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions 0s, animations off; wave static, drift/float off, cards flat unless clicked, loader skipped",
+        "purpose": "Required fallback for every motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "home-stack-panel",
-        "value": "1024px"
-      },
-      {
-        "name": "home-single-column",
+        "name": "mobile",
         "value": "760px"
       },
       {
-        "name": "case-study-stack",
+        "name": "tablet",
         "value": "900px"
       },
       {
-        "name": "case-study-single-column",
+        "name": "small",
         "value": "640px"
+      },
+      {
+        "name": "hero-mid",
+        "value": "761px-1240px"
       }
     ]
   },
   "components": [
     {
-      "name": "Square Control",
-      "kind": "button",
-      "refersTo": "control",
-      "description": "Square ruled toggle (language, theme) in the top bar; inverts to ink on hover.",
-      "html": "<button class=\"ds-ctl\" type=\"button\">EN</button>",
-      "css": ".ds-ctl{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border:1px solid #111;background:#fff;color:#111;font-family:'Martian Mono',ui-monospace,monospace;font-size:12px;font-stretch:87.5%;cursor:pointer;border-radius:0}.ds-ctl:hover{background:#111;color:#fff}.ds-ctl:focus-visible{outline:2px solid #2b4cff;outline-offset:3px}"
-    },
-    {
-      "name": "Ruled Link",
-      "kind": "button",
-      "refersTo": "ruled-link",
-      "description": "Primary text action with a 1px underline rule and a trailing stroked arrow; turns blue on hover.",
-      "html": "<a class=\"ds-rlink\" href=\"#\">Ouvrir le CV (PDF)<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
-      "css": ".ds-rlink{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo',ui-sans-serif,sans-serif;font-size:18px;font-weight:600;color:#111;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}.ds-rlink:hover{color:#2b4cff}.ds-rlink:focus-visible{outline:2px solid #2b4cff;outline-offset:3px}"
-    },
-    {
-      "name": "Index Band",
-      "kind": "nav",
-      "refersTo": "index-cell",
-      "description": "Stock band of ruled cells; the lead cell is measurement blue; hover inverts to ink and widens the name.",
-      "html": "<nav class=\"ds-index\"><a class=\"ds-ix ds-ix-lead\" href=\"#\"><span class=\"ds-ix-n\">DigDash<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span><span class=\"ds-ix-m\">Étude de cas · UX/UI · Web</span></a><a class=\"ds-ix\" href=\"#\"><span class=\"ds-ix-n\">La Rodia<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span><span class=\"ds-ix-m\">UX/UI</span></a><a class=\"ds-ix\" href=\"#\"><span class=\"ds-ix-n\">+5 projets<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span><span class=\"ds-ix-m\">Identité, print, motion</span></a></nav>",
-      "css": ".ds-index{display:grid;grid-template-columns:repeat(3,1fr);background:#e9e9e4;border-top:1px solid #111;font-family:'Archivo',ui-sans-serif,sans-serif}.ds-ix{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:112px;padding:18px 24px 20px;color:#111;text-decoration:none;border-right:1px solid #111;transition:background .32s cubic-bezier(.16,1,.3,1),color .32s cubic-bezier(.16,1,.3,1)}.ds-ix:last-child{border-right:0}.ds-ix-n{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.05;transition:font-stretch .32s cubic-bezier(.16,1,.3,1)}.ds-ix-m{font-family:'Martian Mono',ui-monospace,monospace;font-size:12px;font-stretch:87.5%;color:#4a4a47}.ds-ix-lead{background:#2b4cff;color:#fff}.ds-ix-lead .ds-ix-m{color:inherit;opacity:.85}.ds-ix:hover,.ds-ix:focus-visible{background:#111;color:#fff;outline:none}.ds-ix:hover .ds-ix-m,.ds-ix:focus-visible .ds-ix-m{color:inherit}.ds-ix:hover .ds-ix-n{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-stretch:112%}"
-    },
-    {
-      "name": "Tag",
+      "name": "Chip",
       "kind": "chip",
-      "refersTo": "tag",
-      "description": "Static square label with a 1px rule border.",
-      "html": "<ul class=\"ds-tags\"><li>Arborescence</li><li>UI</li><li>Identité produit</li></ul>",
-      "css": ".ds-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.ds-tags li{border:1px solid #111;padding:3px 9px;font-family:'Archivo',ui-sans-serif,sans-serif;font-size:13px;color:#111;border-radius:0}"
+      "refersTo": "chip",
+      "description": "Grey uppercase chip inside the black nav box; .hl is the white highlight (Contact).",
+      "html": "<div class=\"ds-box\"><a class=\"ds-chip\" href=\"#\">Projets</a><a class=\"ds-chip ds-hl\" href=\"#\">Contact</a><button class=\"ds-chip\">EN</button></div>",
+      "css": ".ds-box{display:flex;gap:4px;background:#000;padding:7px;border-radius:6px}.ds-chip{height:28px;padding:0 9px;display:inline-flex;align-items:center;background:#3a3a3a;color:#fff;border:0;border-radius:3px;font:600 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s cubic-bezier(.16,1,.3,1)}.ds-chip:hover,.ds-hl{background:#fff;color:#000}.ds-hl:hover{background:#3a3a3a;color:#fff}.ds-chip:focus-visible{outline:2px solid #fff;outline-offset:3px}"
     },
     {
-      "name": "Annotated Specimen Title",
-      "kind": "custom",
-      "refersTo": "display",
-      "description": "Display setting between dashed blue baselines with its true measurements in blue mono.",
-      "html": "<div class=\"ds-spec\"><h1 class=\"ds-title\"><span class=\"ds-ln\">Product</span><span class=\"ds-ln\">Designer</span></h1><p class=\"ds-metrics\"><span><b>Archivo</b></span><span>corps 120/108 px</span><span>graisse 700</span><span>chasse 100 %</span><span>approche −3,5 %</span></p></div>",
-      "css": ".ds-spec{overflow:hidden;font-family:'Archivo',ui-sans-serif,sans-serif;color:#111}.ds-title{margin:0;font-size:120px;font-weight:700;font-stretch:100%;line-height:.9;letter-spacing:-.035em;padding-bottom:.12em;transition:font-weight .32s cubic-bezier(.16,1,.3,1),font-stretch .32s cubic-bezier(.16,1,.3,1)}.ds-title:hover{font-stretch:88%}.ds-ln{display:block;position:relative;white-space:nowrap}.ds-ln::after{content:'';position:absolute;left:0;right:-9999px;bottom:.155em;border-bottom:1px dashed #2b4cff}.ds-ln:first-child::before{content:'';position:absolute;left:0;right:-9999px;top:.13em;border-top:1px dashed #2b4cff}.ds-metrics{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 0;color:#2b4cff;font-family:'Martian Mono',ui-monospace,monospace;font-size:14px;font-stretch:87.5%;font-variant-numeric:tabular-nums}.ds-metrics b{font-weight:500}"
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Black block with label top-left and return arrow bottom-right.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><span>Lire l'étude de cas</span><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn{display:inline-grid;grid-template-columns:1fr auto;align-items:end;gap:28px;min-width:168px;min-height:44px;padding:9px 9px 8px 12px;background:#0b0b0b;color:#fff;border-radius:4px;text-decoration:none;font:600 12.5px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s cubic-bezier(.16,1,.3,1)}.ds-btn span{align-self:start}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42)}.ds-btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
     },
     {
-      "name": "Project Index Line",
+      "name": "Underlined Link",
       "kind": "custom",
-      "refersTo": "project-line",
-      "description": "Full-width ruled row: name at its own axes, blue mono axis readout, plus icon; hover interpolates width.",
-      "html": "<button class=\"ds-work\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-work-n\">La Rodia</span><span class=\"ds-work-m\"><span class=\"ds-cat\">UX/UI</span><span class=\"ds-ax\">wdth 62 · wght 300</span></span><svg class=\"ds-pm\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M12 4v16M4 12h16\"/></svg></button>",
-      "css": ".ds-work{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 220px 40px;gap:24px;align-items:center;padding:22px 0;text-align:left;background:none;border:0;border-bottom:1px solid #111;color:#111;cursor:pointer;font-family:'Archivo',ui-sans-serif,sans-serif}.ds-work-n{font-size:72px;line-height:.92;letter-spacing:-.035em;font-stretch:62%;font-weight:300;white-space:nowrap;overflow:hidden;transition:font-stretch .32s cubic-bezier(.16,1,.3,1),font-weight .32s cubic-bezier(.16,1,.3,1)}.ds-work:hover .ds-work-n,.ds-work:focus-visible .ds-work-n{font-stretch:125%;font-weight:400}.ds-work:focus-visible{outline:2px solid #2b4cff;outline-offset:3px}.ds-work-m{display:grid;gap:6px;font-size:14px;color:#4a4a47}.ds-cat{color:#111;font-weight:600;font-size:15px}.ds-ax{color:#2b4cff;font-family:'Martian Mono',ui-monospace,monospace;font-size:12px;font-stretch:87.5%}.ds-pm{justify-self:end;transition:transform .32s cubic-bezier(.16,1,.3,1)}.ds-work[aria-expanded=\"true\"] .ds-pm{transform:rotate(45deg)}"
+      "refersTo": "ulink",
+      "description": "Secondary action: uppercase label with a thick underline.",
+      "html": "<a class=\"ds-ulink\" href=\"#\">Site en ligne</a>",
+      "css": ".ds-ulink{color:#0b0b0b;font:600 12.5px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-ulink:hover{text-decoration-thickness:3px}.ds-ulink:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
     },
     {
-      "name": "Fonts Panel",
-      "kind": "custom",
-      "refersTo": "fonts-panel",
-      "description": "Sanctioned exception: Figma-style dark fonts sampler, 8px radius, soft shadow, in both themes.",
-      "html": "<aside class=\"ds-fp\"><div class=\"ds-fp-h\"><span>Polices</span><span class=\"ds-fp-c\">8/8</span></div><label class=\"ds-fp-s\"><input type=\"text\" placeholder=\"Rechercher une police\"></label><ul class=\"ds-fp-l\"><li><button class=\"ds-fp-i\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#7d93ff\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 5 5 9-10\"/></svg>Archivo</button></li><li><button class=\"ds-fp-i\" aria-pressed=\"false\" style=\"font-family:Georgia,serif\"><span style=\"display:inline-block;width:12px\"></span>Lora</button></li></ul><div class=\"ds-fp-ax\"><label><span>Graisse</span><input type=\"range\" min=\"100\" max=\"900\" value=\"700\"><output>700</output></label></div></aside>",
-      "css": ".ds-fp{width:288px;background:#1e1e1e;color:#e6e6e6;border-radius:8px;font-family:'Archivo',ui-sans-serif,sans-serif;font-size:13px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);overflow:hidden}.ds-fp-h{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:600;border-bottom:1px solid #2c2c2c}.ds-fp-c{font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;color:#9a9a9a}.ds-fp-s{display:flex;margin:10px 10px 6px;background:#2c2c2c;border-radius:5px;padding:6px 9px}.ds-fp-s:focus-within{box-shadow:0 0 0 1.5px #7d93ff}.ds-fp-s input{background:none;border:0;outline:0;color:#e6e6e6;font:inherit;font-size:12.5px;width:100%}.ds-fp-l{list-style:none;margin:0;padding:2px 4px 6px}.ds-fp-i{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:6px 10px;border:0;border-radius:4px;background:none;color:#e6e6e6;font-size:16px;line-height:1.3;cursor:pointer}.ds-fp-i:hover,.ds-fp-i[aria-pressed=\"true\"]{background:#383838}.ds-fp-i:focus-visible{outline:2px solid #7d93ff;outline-offset:-2px}.ds-fp-ax{border-top:1px solid #2c2c2c;padding:10px 12px 12px}.ds-fp-ax label{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:#bdbdbd}.ds-fp-ax input{accent-color:#7d93ff;width:100%}.ds-fp-ax output{font-family:'Martian Mono',ui-monospace,monospace;font-size:11px;text-align:right;color:#e6e6e6}"
+      "name": "Nav Box + Logo Tile",
+      "kind": "nav",
+      "refersTo": "navbox",
+      "description": "Black box of chips with a one-line intro, beside the grey baobab logo tile.",
+      "html": "<div class=\"ds-hd\"><div class=\"ds-nb\"><div class=\"ds-ch\"><span class=\"ds-c\">Projets</span><span class=\"ds-c\">Parcours</span><span class=\"ds-c ds-w\">Contact</span></div><p>Je conçois des produits intuitifs. Actuellement <b>Product Designer chez DigDash</b>.</p></div><div class=\"ds-logo\">Antoine<br>Diokh</div></div>",
+      "css": ".ds-hd{display:flex;gap:8px;font-family:'Bricolage Grotesque',sans-serif}.ds-nb{background:#000;color:#fff;border-radius:6px;padding:7px;width:380px;display:flex;flex-direction:column;gap:44px}.ds-ch{display:flex;gap:4px}.ds-c{height:28px;padding:0 9px;display:inline-flex;align-items:center;background:#3a3a3a;border-radius:3px;font:600 12px/1 inherit;letter-spacing:.015em;text-transform:uppercase}.ds-w{background:#fff;color:#000}.ds-nb p{font-size:14px;line-height:1.36;font-weight:500;padding:0 4px 3px}.ds-logo{background:#f1f1f1;color:#0b0b0b;border-radius:6px;width:82px;display:flex;align-items:flex-end;justify-content:center;padding:10px 6px 9px;text-align:center;font:700 11px/1.12 inherit;letter-spacing:.02em;text-transform:uppercase}"
     },
     {
-      "name": "Facts List",
+      "name": "Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Flat grey text tile with an uppercase label.",
+      "html": "<div class=\"ds-tile\"><span>Rôle</span><p>Architecture · UX/UI · identité produit</p></div>",
+      "css": ".ds-tile{background:#f1f1f1;border-radius:6px;padding:16px 18px 18px;font-family:'Bricolage Grotesque',sans-serif;max-width:320px}.ds-tile span{display:block;font:600 11.5px/1.2 inherit;letter-spacing:.02em;text-transform:uppercase;color:#575757;margin-bottom:8px}.ds-tile p{font-size:16px;font-weight:500;line-height:1.4;color:#0b0b0b}"
+    },
+    {
+      "name": "Lenticular Card",
       "kind": "custom",
-      "refersTo": "figure",
-      "description": "Ruled rows pairing a grey label with a light condensed tabular figure.",
-      "html": "<dl class=\"ds-facts\"><div><dt>Années de design produit</dt><dd>3+</dd></div><div><dt>Certifications</dt><dd>02</dd></div></dl>",
-      "css": ".ds-facts{margin:0;border-top:1px solid #111;font-family:'Archivo',ui-sans-serif,sans-serif}.ds-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #111}.ds-facts dt{font-size:15px;color:#4a4a47}.ds-facts dd{margin:0;font-size:44px;font-weight:300;font-stretch:75%;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:#111}"
+      "refersTo": "lenti-card",
+      "description": "Two aligned images; the second shows through a 6px striped mask as the card tilts. Hover to tilt here.",
+      "html": "<div class=\"ds-lenti\"><i class=\"ds-a\"></i><i class=\"ds-b\"></i><span class=\"ds-tag\">Après</span></div>",
+      "css": ".ds-lenti{position:relative;width:300px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#f1f1f1;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42);transform:perspective(1200px) rotateY(0deg);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-lenti i{position:absolute;inset:0}.ds-a{background:linear-gradient(135deg,#1d2f6b,#2f8f9d)}.ds-b{background:linear-gradient(135deg,#c98b3c,#e8c37a);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px)}.ds-lenti:hover{transform:perspective(1200px) rotateY(8deg)}.ds-lenti:hover .ds-b{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px)}.ds-tag{position:absolute;left:10px;top:10px;background:#000;color:#fff;border-radius:3px;padding:5px 7px 4px;font:600 11px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;text-transform:uppercase}"
+    },
+    {
+      "name": "Night Fact Tile",
+      "kind": "card",
+      "refersTo": "night",
+      "description": "Translucent white tile on a black night chapter, with a sun step number.",
+      "html": "<div class=\"ds-night\"><div class=\"ds-nt\"><h3><span>01</span>Diagnostic</h3><p>Captures et inventaire de l'existant.</p></div></div>",
+      "css": ".ds-night{background:#000;padding:24px;font-family:'Bricolage Grotesque',sans-serif}.ds-nt{background:rgba(255,255,255,.09);border-radius:6px;padding:16px 18px 20px;color:#fff;max-width:260px}.ds-nt h3{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px}.ds-nt h3 span{color:#f6c445;margin-right:.3em;font-variant-numeric:tabular-nums}.ds-nt p{font-size:14.5px;color:#cfcfcf;line-height:1.45;margin:0}"
     }
   ],
   "narrative": {
-    "northStar": "The Working Type Specimen",
-    "overview": "The portfolio is set like a foundry's specimen book. Every section is a specimen page: a huge setting of one word or name, the measurements of that setting printed beside it in mono, and hairline rules dividing the page into ruled lines rather than boxes. The visitor is not told about craft; they see a face set at size with its size, leading, weight and width annotated, and they can change it.\n\nDensity is editorial and generous at the top of each page, then tight and ruled below: lists of projects, jobs, testimonials and facts sit between full-width black hairlines, never in cards. One variable family (Archivo, weight 100 to 900, width 62 to 125) carries every voice; contrast comes from moving its axes, not from adding faces. Martian Mono is the specimen's furniture: metrics, dates, counts, running heads. Measurement blue is the printer's correction pen, kept for metrics, baselines, selection and the single most important action.\n\nThe only rounded, shadowed object in the world is the Figma-style fonts panel, deliberately kept as a piece of software laid on the specimen page. The world rejects the category default of a short headline over a grid of equal thumbnail cards.",
+    "northStar": "The Card Held to the Light",
+    "overview": "**Creative North Star: \"The Card Held to the Light\"**\n\nA white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a \"before\" shows through the \"after\". The page alternates white paper with full-bleed black night chapters and quiet grey tiles. All chrome is greyscale; colour arrives only through imagery (souwère reverse-glass paintings, Saint-Louis ocean indigo, Lompoul dune ochre) and one sun-yellow accent.\n\nOne typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights. Furniture is small uppercase labels in black boxes and grey chips. Depth is a single soft lift shadow under cards and media. Wolof touches (loader \"Nanga def ?\", footer \"Jërëjëf\", \"teranga\" in the about copy) tie the voice to Senegal; they stay brief and are marked `lang=\"wo\"`.",
     "keyCharacteristics": [
-      "White coated paper, black ink, warm grey stock bands, one blue.",
-      "One variable sans (Archivo) at many widths and weights; Martian Mono only for measurements and page furniture.",
-      "Display settings fill the measure, run between dashed blue baselines, and are annotated live.",
-      "Structure by full-width hairline rules; no cards, no shadows, square corners everywhere outside the fonts panel.",
-      "Motion is axis interpolation: width and weight ease over 320ms."
+      "White paper, true black night chapters, cool grey tiles; light and dark themes from one token set.",
+      "Colour only from imagery, plus the sun accent.",
+      "One family, display at 700 / −0.04em / ~0.9 line-height.",
+      "Lenticular tilt card as the signature object, on home and both case studies.",
+      "Scroll-linked motion everywhere, with complete reduced-motion fallbacks."
     ],
     "rules": [
       {
-        "name": "The Measuring Pen Rule",
-        "body": "Blue marks measurements, baselines, selection, focus and the one lead action. It is never a background band, never body text, and never a second decorative accent.",
+        "name": "The Colour-From-Art Rule",
+        "body": "Interface surfaces are greyscale. Hue enters only through imagery (souwère paintings, indigo ocean and ochre dune grounds behind captures) and the sun accent.",
         "section": "colors"
       },
       {
-        "name": "The Two Inks Rule",
-        "body": "Running text and headings are ink or grey ink; colour on text is reserved for measurements, link hover and before/after markers. Hierarchy comes from size, weight and width, not from tinting text.",
+        "name": "The Night Stays Night Rule",
+        "body": "`--night` is `#000` in both themes; night chapters do not invert with the theme toggle.",
         "section": "colors"
       },
       {
         "name": "The One Family Rule",
-        "body": "Archivo carries every voice. Make contrast by moving weight and width, not by introducing another face. The fonts panel may set the title in other faces because that is its job; nothing else does.",
+        "body": "Every line on the site is Bricolage Grotesque. Other faces appear only inside the menu's font sampler, which re-sets the home headline on demand and must survive.",
         "section": "typography"
       },
       {
-        "name": "The Annotated Setting Rule",
-        "body": "A display setting is accompanied by its measurements in blue mono (face, size/leading, weight, width, tracking), and those numbers must be true of the setting as rendered.",
+        "name": "The Display Recipe Rule",
+        "body": "Any display line is 700, −0.04em, line-height 0.9–0.98. Do not set display at lighter weights or looser tracking.",
         "section": "typography"
       },
       {
-        "name": "The Mono Measures Rule",
-        "body": "Martian Mono appears only for numbers, measurements, dates and page furniture. Never for headings, sentences or buttons with words.",
-        "section": "typography"
-      },
-      {
-        "name": "The Printed Page Rule",
-        "body": "Outside the fonts panel there are no shadows and no raised surfaces. If something needs separation, give it a rule or a stock band.",
+        "name": "The Held Object Rule",
+        "body": "Only things that read as physical objects get `--lift`. Text tiles stay flat.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do set display type to fill the column and annotate it with true measurements in blue Martian Mono.",
-      "Do make hierarchy with Archivo's weight and width axes; condensed heads (width 88 to 90), light condensed figures (300, width 75).",
-      "Do divide content with full-width 1px black rules, and use hairline grey only for subdivisions inside a ruled block.",
-      "Do mat every screenshot on warm stock with no border or radius.",
-      "Do animate only axes (width, weight) and ink inversion, over 320ms with `cubic-bezier(.16,1,.3,1)`; respect reduced motion.",
-      "Do keep every role working in both themes; the dark theme is a value swap, not a new layout."
+      "**Do** use the tokens in `site.css` (`var(--ink)`, `var(--tile)`, `var(--r)`, `var(--lift)`) so light and dark both work.",
+      "**Do** set every display line at 700, −0.04em, ~0.9 line-height, and mark section headings `data-wave`.",
+      "**Do** keep colour in the imagery; use `--sun` only for small signals (selection, route, active dot, step numbers, bullets).",
+      "**Do** present captures on plain generated grounds with the grey matte for \"before\" and full bleed for \"after\".",
+      "**Do** give every new string FR and EN versions on the home page, and a reduced-motion fallback for any new motion.",
+      "**Do** keep copy short: one-sentence ledes, labels in a few words."
     ],
     "donts": [
-      "Don't use cards, rounded boxes or shadows anywhere except the fonts panel.",
-      "Don't use measurement blue as a band, a body-text colour or a decorative accent; one blue-filled lead action per band at most.",
-      "Don't introduce a second text family; other faces appear only as samples inside the fonts panel.",
-      "Don't use Martian Mono for sentences, headings or uppercase labels above headings.",
-      "Don't lay projects out as a grid of equal thumbnail cards.",
-      "Don't use terracotta outside a before/after comparison."
+      "**Don't** name the AI tools used for images on any page (provenance lives in `.impeccable/provenance.md` only).",
+      "**Don't** show or describe the charts' dark mode in the Dataviz case study.",
+      "**Don't** put captures in device mockups (laptop, phone frames).",
+      "**Don't** introduce a second typeface outside the font sampler, or colour fills on chrome.",
+      "**Don't** add `--lift` to flat text tiles, or hard offset shadows anywhere.",
+      "**Don't** add eyebrow/kicker labels above headings; labels belong in tiles, tags and chips."
     ]
   }
 }

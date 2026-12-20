@@ -1,289 +1,245 @@
 ---
-name: Antoine Diokh — Spécimen
-description: A product designer's portfolio set as a type specimen book; white paper, black ink, measurement blue, one variable face.
+name: Antoine Diokh — Portfolio
+description: A Black hand holds the work up to the light like a lenticular card; tilt it and it changes.
 colors:
   paper: "#ffffff"
-  ink: "#111111"
-  ink-secondary: "#4a4a47"
-  stock: "#e9e9e4"
-  rule: "#111111"
-  hairline: "#cfcfc8"
-  measurement-blue: "#2b4cff"
-  on-blue: "#ffffff"
-  before-terracotta: "#a8432c"
-  dark-paper: "#121211"
-  dark-ink: "#f2f1ec"
-  dark-ink-secondary: "#adaca4"
-  dark-stock: "#1f1f1d"
-  dark-hairline: "#3a3a37"
-  dark-measurement-blue: "#8fa1ff"
-  dark-before-terracotta: "#f0a48e"
-  panel-bg: "#1e1e1e"
-  panel-field: "#2c2c2c"
-  panel-selected: "#383838"
-  panel-text: "#e6e6e6"
-  panel-muted: "#9a9a9a"
-  panel-accent: "#7d93ff"
+  ink: "#0b0b0b"
+  ink-2: "#575757"
+  tile: "#f1f1f1"
+  tile-2: "#e4e4e4"
+  dusk: "#c9c9c9"
+  night: "#000000"
+  on-night: "#ffffff"
+  on-night-2: "#a9a9a9"
+  chip: "#3a3a3a"
+  sun: "#f6c445"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(56px, 16cqi, 232px)"
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(44px, 5.6vw, 90px)"
     fontWeight: 700
     lineHeight: 0.9
-    letterSpacing: "-0.035em"
-    fontVariation: "'wdth' 100"
-  project-line:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(40px, 7.6vw, 112px)"
-    lineHeight: 0.92
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(44px, 6.4vw, 92px)"
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.035em"
-    fontVariation: "'wdth' 88"
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(38px, 5.4vw, 82px)"
+    fontWeight: 700
+    lineHeight: 0.94
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(26px, 2.6vw, 36px)"
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(22px, 2vw, 28px)"
     fontWeight: 700
     lineHeight: 1.05
-    letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 90"
-  lede:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(24px, 2.5vw, 34px)"
-    fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.015em"
-    fontVariation: "'wdth' 92"
-  figure:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(34px, 3.4vw, 48px)"
-    fontWeight: 300
-    lineHeight: 1
-    letterSpacing: "-0.02em"
-    fontFeature: "'tnum'"
-    fontVariation: "'wdth' 75"
-  body-large:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "clamp(18px, 1.5vw, 21px)"
-    fontWeight: 400
-    lineHeight: 1.58
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Archivo, ui-sans-serif, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.55
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 450
+    lineHeight: 1.45
+  lede:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.45
   label:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
-    fontWeight: 400
-    letterSpacing: "0em"
-    fontFeature: "'tnum'"
-    fontVariation: "'wdth' 87.5"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.015em"
 rounded:
-  none: "0px"
-  panel: "8px"
-  panel-field: "5px"
-  panel-item: "4px"
+  chip: "3px"
+  button: "4px"
+  tile: "6px"
+  frame: "10px"
+  card: "12px"
+  lenti: "14px"
 spacing:
-  page-margin: "clamp(20px, 3.4vw, 48px)"
-  gutter: "clamp(20px, 3vw, 48px)"
-  section: "clamp(64px, 10vh, 120px)"
-  block: "32px"
-  cell: "18px"
-  tight: "6px"
+  gap: "8px"
+  chip-gap: "4px"
+  pad: "clamp(14px, 1.6vw, 24px)"
+  content-max: "1240px"
+  section: "clamp(120px, 20vh, 240px)"
 components:
-  control:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+  chip:
+    backgroundColor: "{colors.chip}"
+    textColor: "{colors.on-night}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0 10px"
-    height: "40px"
-  control-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  index-cell:
-    backgroundColor: "{colors.stock}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "18px clamp(20px, 3.4vw, 48px) 20px"
-    height: "112px"
-  index-cell-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  index-cell-lead:
-    backgroundColor: "{colors.measurement-blue}"
-    textColor: "{colors.on-blue}"
-    rounded: "{rounded.none}"
-    padding: "18px clamp(20px, 3.4vw, 48px) 20px"
-  tag:
+    rounded: "{rounded.chip}"
+    height: "28px"
+    padding: "0 9px"
+  chip-hl:
     backgroundColor: "{colors.paper}"
+    textColor: "{colors.night}"
+    rounded: "{rounded.chip}"
+    height: "28px"
+  navbox:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.on-night}"
+    rounded: "{rounded.tile}"
+    padding: "7px"
+  logo-tile:
+    backgroundColor: "{colors.tile}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "3px 9px"
-  ruled-link:
+    rounded: "{rounded.tile}"
+    width: "82px"
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.label}"
+    rounded: "{rounded.button}"
+    padding: "9px 9px 8px 12px"
+    height: "44px"
+  button-on-night:
+    backgroundColor: "{colors.on-night}"
+    textColor: "{colors.night}"
+    rounded: "{rounded.button}"
+  tile:
+    backgroundColor: "{colors.tile}"
     textColor: "{colors.ink}"
-    padding: "0 0 2px 0"
-  ruled-link-hover:
-    textColor: "{colors.measurement-blue}"
-  fonts-panel:
-    backgroundColor: "{colors.panel-bg}"
-    textColor: "{colors.panel-text}"
-    rounded: "{rounded.panel}"
-    width: "288px"
-  fonts-panel-item-selected:
-    backgroundColor: "{colors.panel-selected}"
-    textColor: "{colors.panel-text}"
-    rounded: "{rounded.panel-item}"
-    padding: "6px 10px"
+    rounded: "{rounded.tile}"
+    padding: "16px 18px 18px"
+  lenti-card:
+    backgroundColor: "{colors.tile}"
+    rounded: "{rounded.lenti}"
+  tag-after:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.chip}"
+    padding: "5px 7px 4px"
 ---
 
-# Design System: Antoine Diokh — Spécimen
+# Design System: Antoine Diokh — Portfolio
+
+Shared sources: `assets/site.css` (tokens, chrome, hero, lenticular card, menu, CTA, footer), `assets/site.js` (behaviours), `assets/case.css` (case-study content). Page-local CSS lives inline in `index.html`. Tokens are CSS custom properties on `:root`, overridden in `html.dark`; always use `var(--…)` rather than literals on paper surfaces.
 
 ## Overview
 
-**Creative North Star: "The Working Type Specimen"**
+**Creative North Star: "The Card Held to the Light"**
 
-The portfolio is set like a foundry's specimen book. Every section is a specimen page: a huge setting of one word or name, the measurements of that setting printed beside it in mono, and hairline rules dividing the page into ruled lines rather than boxes. The visitor is not told about craft; they see a face set at size with its size, leading, weight and width annotated, and they can change it.
+A white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a "before" shows through the "after". The page alternates white paper with full-bleed black night chapters and quiet grey tiles. All chrome is greyscale; colour arrives only through imagery (souwère reverse-glass paintings, Saint-Louis ocean indigo, Lompoul dune ochre) and one sun-yellow accent.
 
-Density is editorial and generous at the top of each page, then tight and ruled below: lists of projects, jobs, testimonials and facts sit between full-width black hairlines, never in cards. One variable family (Archivo, weight 100 to 900, width 62 to 125) carries every voice; contrast comes from moving its axes, not from adding faces. Martian Mono is the specimen's furniture: metrics, dates, counts, running heads. Measurement blue is the printer's correction pen, kept for metrics, baselines, selection and the single most important action.
-
-The only rounded, shadowed object in the world is the Figma-style fonts panel, deliberately kept as a piece of software laid on the specimen page. The world rejects the category default of a short headline over a grid of equal thumbnail cards.
+One typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights. Furniture is small uppercase labels in black boxes and grey chips. Depth is a single soft lift shadow under cards and media. Wolof touches (loader "Nanga def ?", footer "Jërëjëf", "teranga" in the about copy) tie the voice to Senegal; they stay brief and are marked `lang="wo"`.
 
 **Key Characteristics:**
-- White coated paper, black ink, warm grey stock bands, one blue.
-- One variable sans (Archivo) at many widths and weights; Martian Mono only for measurements and page furniture.
-- Display settings fill the measure, run between dashed blue baselines, and are annotated live.
-- Structure by full-width hairline rules; no cards, no shadows, square corners everywhere outside the fonts panel.
-- Motion is axis interpolation: width and weight ease over 320ms.
+- White paper, true black night chapters, cool grey tiles; light and dark themes from one token set.
+- Colour only from imagery, plus the sun accent.
+- One family, display at 700 / −0.04em / ~0.9 line-height.
+- Lenticular tilt card as the signature object, on home and both case studies.
+- Scroll-linked motion everywhere, with complete reduced-motion fallbacks.
 
 ## Colors
 
-A printed-paper palette: near-pure white and black, a warm grey stock for bands and image mats, and one saturated blue used like a measuring instrument.
+A greyscale interface that lets painted and photographic imagery hold all the colour.
 
 ### Primary
-- **Measurement Blue** (`measurement-blue`): metric annotations under the display title, dashed baselines above and below display settings, the specimen readouts beside testimonials and process steps, text selection, the focus ring, the caret, link hover, and the fill of the single lead index cell (DigDash). In dark theme it lifts to `dark-measurement-blue` so it stays legible on the dark paper.
-
-### Tertiary
-- **Before Terracotta** (`before-terracotta`): case-study only. Marks the "before" side of a before/after comparison (comparison tags, the "Avant" tree heading) against blue for "after". Never used outside a comparison.
+- **Sun** (`sun`): the only interface colour. Text selection, the route stroke on the contour map, the active city dot and its halo, bullet dots in the experience panel, process step numbers, the AI-panel labels and flow connectors, the utility bar of the "after" tree, the font-sampler range accent. Never a background for large areas or a button fill.
 
 ### Neutral
-- **Coated Paper** (`paper`): the page. Also the background of the sticky top bar so it reads as part of the sheet.
-- **Ink** (`ink`): all primary text, display settings, and the hover inversion fill of controls, index cells and the back band.
-- **Grey Ink** (`ink-secondary`): secondary text, captions, mono running heads, organisation names, footer copy.
-- **Warm Stock** (`stock`): the index band, footer band, case-study facts band, AI band, and the mat behind every screenshot.
-- **Rule Black** (`rule`): full-width 1px structural rules and control borders. Same value as ink; in dark theme it becomes the light ink.
-- **Hairline Grey** (`hairline`): secondary dividers inside a ruled block (column separators, tree nodes, chips) on the case study, where black rules would be too heavy.
-
-### Dark theme
-Required by the light/dark toggle and sanctioned as an adaptation: the paper turns to a warm near-black (`dark-paper`), ink to warm off-white (`dark-ink`), stock to `dark-stock`, hairline to `dark-hairline`, terracotta to `dark-before-terracotta`. Rules invert with the ink. Every role keeps the same job; only the values swap.
-
-### Fonts panel palette (sanctioned exception)
-The fonts panel keeps Figma's own dark UI colors in both themes: `panel-bg`, `panel-field` (search field and internal dividers), `panel-selected` (hovered and selected rows), `panel-text`, `panel-muted`, and `panel-accent` (check marks, slider accent, focus glow). These colors exist only inside the panel.
+- **Paper** (`paper`): page ground in light mode (`#0d0d0d` in dark).
+- **Ink** (`ink`): text, primary button fill, "after" tags (`#f2f2f2` in dark).
+- **Grey Ink** (`ink-2`): secondary text, captions, `<em>` second half of chapter headings (`#a6a6a6` in dark).
+- **Tile Grey** (`tile`) and **Deep Tile** (`tile-2`): content tiles, logo tile, media placeholders; `tile-2` for "before" tags and footer rule (`#1a1a1a` / `#262626` in dark).
+- **Dusk** (`dusk`): the hero background mixes from paper toward dusk as you scroll the first viewport away (`--p`).
+- **Night** (`night`, `on-night`, `on-night-2`): black chapters (home path, case intro, case process) stay black in both themes. Translucent white tiles (`rgba(255,255,255,.09)`) sit on night.
+- **Chip Grey** (`chip`): chip fill inside the black nav box. In dark mode the box inverts (`--box:#f2f2f2`, `--chip:#d2d2d2`), and highlight chips swap through `--hl` / `--hl-ink`.
 
 ### Named Rules
-**The Measuring Pen Rule.** Blue marks measurements, baselines, selection, focus and the one lead action. It is never a background band, never body text, and never a second decorative accent.
+**The Colour-From-Art Rule.** Interface surfaces are greyscale. Hue enters only through imagery (souwère paintings, indigo ocean and ochre dune grounds behind captures) and the sun accent.
 
-**The Two Inks Rule.** Running text and headings are ink or grey ink; colour on text is reserved for measurements, link hover and before/after markers. Hierarchy comes from size, weight and width, not from tinting text.
+**The Night Stays Night Rule.** `--night` is `#000` in both themes; night chapters do not invert with the theme toggle.
 
 ## Typography
 
-**Display Font:** Archivo variable, weight 100 to 900, width 62 to 125 (with ui-sans-serif, sans-serif)
-**Body Font:** Archivo (same family)
-**Label/Mono Font:** Martian Mono, width 87.5, weights 400 and 500 (with ui-monospace, monospace)
+**Display Font:** Bricolage Grotesque, variable (opsz 12–96, wdth 75–100, wght 200–800), with `ui-sans-serif, system-ui` fallback
+**Body Font:** the same family, `font-optical-sizing:auto`
 
-**Character:** A grotesque that can be condensed to a column or stretched to a banner, paired with a narrow, technical mono that reads as the specimen's ruler. One family does all the talking; the mono only measures.
+**Character:** A slightly quirky grotesque used heavy and tight for statements, plain and even at text sizes. One family keeps the page quiet so the imagery speaks.
 
 ### Hierarchy
-- **Display** (700, width 100, fluid up to about 232px and fitted to the measure by script, line-height 0.9, tracking -0.035em): the specimen title ("Product / Designer") and the case-study name (800, width 125, line-height 0.86). Always on a single line per word, filling the column.
-- **Project line** (weight and width set per project, 40 to 112px, line-height 0.92, tracking -0.035em): each project name in the index is set at its own axis values, which are printed beside it in mono.
-- **Headline** (800, width 88, 44 to 92px, line-height 0.95): section heads, sitting on a black rule with a mono running head right-aligned on the same baseline. The case study pairs an 800 phrase with a 300 continuation inside one head.
-- **Title** (700, width 90, 26 to 36px, line-height 1.05): job titles, process steps, sub-chapters.
-- **Lede** (600, width 92, 24 to 34px, line-height 1.12, max 20ch): the one-line positioning statement.
-- **Figure** (300, width 75, 34 to 48px, tabular): numerals in the facts list. Light and condensed so numbers read as specimen figures.
-- **Body large** (400, 18 to 21px, line-height 1.58, max 58ch): running text.
-- **Body** (400, 17px, line-height 1.55): default text; secondary text steps down to 14 to 15px in grey ink.
-- **Label** (Martian Mono 400, 12px, width 87.5, tabular figures, no tracking, never uppercase): measurements, dates, counts, running heads, comparison tags.
+- **Display** (700, clamp 44–90px, 0.9, −0.04em): the case-study hero headline only, top-left, max ~16ch. The home page has no visible headline: the fitted wordmark carries the name.
+- **Wordmark** (700, fitted by JS to ~98.5% of the hero width, about 14–15vw, −0.04em): "Antoine Diokh", cut by the bottom edge behind the hand.
+- **Headline** (700, clamp 38–82px, 0.94, −0.04em, balanced, max 15ch): every section heading, centred, with the wave reveal. Case chapter heads use clamp 36–72px; the trailing `<em>` is set upright in grey ink.
+- **Title** (700, clamp 22–28px, −0.03em): project names, process steps, tree headers (24px), AI-panel heads (up to 40px).
+- **Body** (450, 16px, 1.45) and **Lede** (500, 15px, 1.45, 42–54ch): paragraphs. About copy runs 17px.
+- **Label** (600, 12px, +0.015em, uppercase): chips, buttons (12.5px), tags and fact labels (11–11.5px, +0.02em, tabular numerals).
 
 ### Named Rules
-**The One Family Rule.** Archivo carries every voice. Make contrast by moving weight and width, not by introducing another face. The fonts panel may set the title in other faces because that is its job; nothing else does.
+**The One Family Rule.** Every line on the site is Bricolage Grotesque. Other faces appear only inside the menu's font sampler, which re-sets the home wordmark (the name) on demand and must survive.
 
-**The Annotated Setting Rule.** A display setting is accompanied by its measurements in blue mono (face, size/leading, weight, width, tracking), and those numbers must be true of the setting as rendered.
-
-**The Mono Measures Rule.** Martian Mono appears only for numbers, measurements, dates and page furniture. Never for headings, sentences or buttons with words.
+**The Display Recipe Rule.** Any display line is 700, −0.04em, line-height 0.9–0.98. Do not set display at lighter weights or looser tracking.
 
 ## Layout
 
-Full-bleed pages with a fluid side margin (`page-margin`). Sections open with generous top space (`section`) and a headline on a full-width black rule; content below is organised as ruled rows spanning the measure. Two- and three-column grids use `gutter`; asymmetric splits (1 : 1.3, 1.25 : 1, 1 : 1.4) are the norm, with a fixed 150px left column for dates and specimen readouts in the CV and testimonial lists.
+Single centred column with generous vertical air. Sections open with `clamp(110px…240px)` top padding and a centred wave heading; content grids cap at 1240px and use an 8px gutter (4px between chips). Edge padding is `--pad` (14–24px). Tiles group in 3- or 4-column grids that drop to 2 at 900px and 1 at 640px.
 
-The first viewport is a title page: sticky 56px top bar with a bottom rule, the display title filling the left column with the 288px fonts panel docked at its right, a lede row, then a four-cell stock index band ruled top and between cells. The case study opens with a cover page (name, claim, lead, matted screenshot) followed by a four-cell stock facts band.
+The hero is sticky (`100svh`) and the following sections slide over it (`z-index:2`). The nav box sits absolute top-right; a mini nav (Contact + Menu chips) slides in fixed once you scroll past 90% of the viewport. At 760px and below the nav box spans the width and keeps only Contact, language and menu chips, the headline drops under it, and the card moves lower with the hint centred above.
 
-Responsive: on the home page the panel drops below the title at 1024px and the index becomes two by two; at 760px everything stacks into one column, the panel goes full width under the title, and the 150px date column collapses. The case study uses 900px and 640px for the same collapse. Testimonials are set in descending body sizes (three sizes for three people) with their size/leading printed beside each.
+Home sequence: hero → black night chapter with contour map, sun route and translucent panels → stacked project lenticular cards → about with photo and floating souwère card → quotes in tiles → two drifting mosaic rows → CTA → footer. Case studies: wide-card hero → night intro with fact tiles → chapters with compare frames → black process chapter → CTA with the next project's lenticular card → footer.
 
 ## Elevation & Depth
 
-Flat. The world is printed paper: depth is conveyed by stock bands (warm grey behind index, facts, footer and screenshots), black hairline rules, and ink inversion on hover. No surface on the page casts a shadow.
+Mostly flat tonal layering (paper, tile, tile-2, night) with one soft lift shadow for objects you could pick up: lenticular cards, compare frames, floating souwère cards, and hovered buttons.
 
 ### Shadow Vocabulary
-- **Fonts panel lift** (`box-shadow: 0 18px 40px -12px rgba(0,0,0,.35)`; dark theme adds a 1px #2e2e2c ring and deepens to .6): the only shadow in the system, belonging to the sanctioned fonts panel.
+- **Lift** (`--lift`: `0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)`; dark: `.4` / `.9`): cards, frames, button hover.
+- **Inset matte** (`0 1px 3px rgba(0,0,0,.08)`): the screenshot inside a "before" frame's grey passe-partout.
+- **Glass** (`rgba(120,120,120,.38)` + `backdrop-filter: blur(10px)`): panels floating over the contour map only.
 
 ### Named Rules
-**The Printed Page Rule.** Outside the fonts panel there are no shadows and no raised surfaces. If something needs separation, give it a rule or a stock band.
+**The Held Object Rule.** Only things that read as physical objects get `--lift`. Text tiles stay flat.
 
 ## Shapes
 
-Square everywhere: controls, tags, index cells, image mats, tree nodes and the case-study board all use a 0 radius. Borders are 1px solid black (structural) or 1px hairline grey (subdivision). Display settings carry 1px dashed blue baselines that run off the right edge of the column; the email address in the contact page sits on the same dashed blue baseline. List bullets are short 8px horizontal ink strokes. The fonts panel is the only rounded object (`panel` 8px, with `panel-field` 5px and `panel-item` 4px inside it).
+Small, consistent radii that grow with the size of the object: chips and tags 3px, buttons and inner tree rows 4px, tiles, nav box, panels and photo 6px (`--r`), compare frames 10px, floating cards 12px, lenticular cards 14px. Floating souwère cards are rotated (7°, −9°) and drift on scroll. Icons are inline SVG strokes (1.8px, round caps) at 13–22px.
 
 ## Components
 
-### Buttons and controls
-Square, ruled, inverting.
-- **Shape:** square, 1px rule border, 40px tall, min 40px wide.
-- **Default:** paper background, ink content; language toggle shows the target language in mono; theme toggle shows a 18px stroked moon or sun.
-- **Hover:** full ink inversion (ink fill, paper content). Focus is the global 2px blue outline offset 3px.
+### Buttons
+- **Primary** (`.btn`): black ink block, 4px radius, min 168×44px, two-column grid with the label top-left and a return-arrow icon bottom-right, uppercase label. Hover lifts 2px and adds `--lift`. On night chapters it inverts to white.
+- **Underlined link** (`.ulink`): uppercase label, 1.5px underline at 4px offset, thickening to 3px on hover; used for secondary actions, email, footer links.
 
-### Ruled links
-Primary text actions (open the CV, read the case study, visit the site, back to projects) are set in 18 to 32px Archivo 600 to 700 with a 1px currentColor underline rule and a trailing stroked arrow icon. Hover turns them blue. Navigation links are 15px with no underline until hover.
-
-### Tags and chips
-1px rule (home) or hairline (case study) border, square, 3px by 9px padding, 13px Archivo. Static labels, not interactive.
-
-### Index band
-Four equal cells on warm stock, ruled between, each holding a project name (600, 20 to 30px) with a stroked arrow and a mono category line. Hover inverts to ink and widens the name to width 112. The lead cell (the primary action, DigDash) is filled measurement blue with white text. Only one lead cell per band.
-
-### Project index line
-Each project is a full-width ruled row: the name set at its own width and weight, a meta column with category and its `wdth · wght` values in blue mono, and a plus icon that rotates 45 degrees when open. Hover or focus interpolates the width axis (narrow names widen, wide names narrow) and adds 100 weight, and the printed values update. The open detail shows a stock-matted image, description, tags and ruled links.
-
-### Facts list
-Ruled rows pairing a grey label with a light, condensed tabular figure (Figure style). On the case study, facts become a four-cell stock band with mono labels.
-
-### Fonts panel (signature, sanctioned exception)
-The Figma-style fonts sampler, kept by the user's requirement. Dark Figma chrome in both themes, 8px radius, soft lift shadow, 288px wide. Header with title and a mono count, a rounded search field with a blue focus glow, a scrolling list of faces each previewed in its own face with a check mark on the selected one, and weight and width sliders with mono readouts (disabled for static faces). Selecting a face re-sets and re-fits the display title and rewrites its annotations.
+### Chips
+- **Style:** 28px tall grey chips (3px) inside the black nav box; label type. `.hl` chip is white on black (Contact is always the highlight); `.sq` is a 28px square icon chip (menu, theme).
+- **State:** hover swaps chip and highlight colours; `aria-pressed="true"` shows the highlight state in the menu.
 
 ### Navigation
-Sticky top bar on paper with a bottom rule: identity at left ("Spécimen —" in grey, name in 700), links and square controls at right. Below 760px (640px on the case study) the secondary links hide.
+- **Nav box:** black rounded box (`--box`), clamp 376–440px wide, chips on top, a one-sentence intro beneath, paired with the 82px grey logo tile (clay baobab + "Antoine Diokh" in 11px caps).
+- **Menu overlay:** full-screen black dialog that wipes in from the right (clip-path, 0.6s), giant 700 links on the left, tiles on the right for language/theme, the font sampler (8 faces, weight and width sliders for Bricolage) and the CV. Focus is trapped; Escape closes and focus returns to the opener.
+- **Mini nav:** fixed top-right, slides down after the first viewport.
 
-### Case-study comparison
-Two matted screenshots side by side with a mono tag (terracotta "before", blue "after") and a grey caption; a ruled "proof" paragraph closes each chapter. Tree diagrams use a black spine with hairline-boxed nodes.
+### Cards / Containers
+- **Tile:** `--tile` grey, 6px, 16–20px padding; grey label above body text. On night, tiles are translucent white (`.09`).
+- **Compare frame:** 10px, `--lift`, zoom cursor, lifts 4px on hover. The "before" frame keeps a grey matte (8–14px padding, inner 4px radius); the "after" capture fills its frame. Captions pair a Before/After tag with grey text.
+- **Captures** float on plain generated grounds (indigo ocean or ochre dune gradients), never in device mockups.
+
+### Lenticular Card (signature)
+Two aligned images stacked; the second is revealed through a repeating 6px striped mask whose stripe width (`--s`) follows the card's Y-rotation, with a soft-light sheen sweeping across. Driven in `site.js` by pointer position (desktop), an idle sine wobble (`data-idle`, hero cards), scroll position (`data-scroll`, project and next-project cards), or click/Enter/Space to flip (non-link cards get `role="button"`). `data-flip="neg"` reverses the direction so the "before" appears on the opposite tilt. An optional `.l-tag` swaps "Après"/"Avant" text and colour at the midpoint. Reduced motion holds the card flat unless the user clicks.
+
+### Wave Heading (signature)
+`data-wave` headings are split into words and letters; each letter rises from 108% below with a 12° rotation as the heading scrolls through the lower 42% of the viewport. The original text stays as `aria-label`. Reduced motion leaves the text static.
+
+### Hero
+Sticky stage: headline top-left on case studies (none on home), nav top-right, the hand image with the card balanced on its fingertip at centre, the fitted wordmark behind, and a caps hint with a curved arrow beside the card. Background dusks as the page scrolls. Case studies use `.hero.wide` (landscape 16:10 card, shorter hand).
+
+### Loader
+Home page only, once per session (`sessionStorage ad_seen`), skipped under reduced motion: "Nanga def ? (00→99)" with rolling digits over 1.1s, then wipes up.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set display type to fill the column and annotate it with true measurements in blue Martian Mono.
-- **Do** make hierarchy with Archivo's weight and width axes; condensed heads (width 88 to 90), light condensed figures (300, width 75).
-- **Do** divide content with full-width 1px black rules, and use hairline grey only for subdivisions inside a ruled block.
-- **Do** mat every screenshot on warm stock with no border or radius.
-- **Do** animate only axes (width, weight) and ink inversion, over 320ms with `cubic-bezier(.16,1,.3,1)`; respect reduced motion.
-- **Do** keep every role working in both themes; the dark theme is a value swap, not a new layout.
+- **Do** use the tokens in `site.css` (`var(--ink)`, `var(--tile)`, `var(--r)`, `var(--lift)`) so light and dark both work.
+- **Do** set every display line at 700, −0.04em, ~0.9 line-height, and mark section headings `data-wave`.
+- **Do** keep colour in the imagery; use `--sun` only for small signals (selection, route, active dot, step numbers, bullets).
+- **Do** present captures on plain generated grounds with the grey matte for "before" and full bleed for "after".
+- **Do** give every new string FR and EN versions on the home page, and a reduced-motion fallback for any new motion.
+- **Do** keep copy short: one-sentence ledes, labels in a few words.
 
 ### Don't:
-- **Don't** use cards, rounded boxes or shadows anywhere except the fonts panel.
-- **Don't** use measurement blue as a band, a body-text colour or a decorative accent; one blue-filled lead action per band at most.
-- **Don't** introduce a second text family; other faces appear only as samples inside the fonts panel.
-- **Don't** use Martian Mono for sentences, headings or uppercase labels above headings.
-- **Don't** lay projects out as a grid of equal thumbnail cards.
-- **Don't** use terracotta outside a before/after comparison.
+- **Don't** name the AI tools used for images on any page (provenance lives in `.impeccable/provenance.md` only).
+- **Don't** show or describe the charts' dark mode in the Dataviz case study.
+- **Don't** put captures in device mockups (laptop, phone frames).
+- **Don't** introduce a second typeface outside the font sampler, or colour fills on chrome.
+- **Don't** add `--lift` to flat text tiles, or hard offset shadows anywhere.
+- **Don't** add eyebrow/kicker labels above headings; labels belong in tiles, tags and chips.
