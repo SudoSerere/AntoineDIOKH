@@ -1,5 +1,5 @@
 ---
-name: Antoine Diokh — Portfolio
+name: Antoine Diokh, portfolio
 description: A Black hand holds the work up to the light like a lenticular card; tilt it and it changes.
 colors:
   paper: "#ffffff"
@@ -9,58 +9,126 @@ colors:
   tile-2: "#e4e4e4"
   dusk: "#c9c9c9"
   night: "#000000"
+  night-2: "#1c1c1c"
+  night-3: "#3a3a3a"
   on-night: "#ffffff"
-  on-night-2: "#a9a9a9"
+  on-night-2: "#b8b8b8"
   chip: "#3a3a3a"
   sun: "#f6c445"
+  paper-dark: "#0d0d0d"
+  ink-dark: "#f2f2f2"
+  ink-2-dark: "#a6a6a6"
+  tile-dark: "#1a1a1a"
+  tile-2-dark: "#262626"
+  dusk-dark: "#4a4a4a"
+  chip-dark: "#d2d2d2"
 typography:
-  display:
+  title-1:
     fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(44px, 5.6vw, 90px)"
-    fontWeight: 700
-    lineHeight: 0.9
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(38px, 5.4vw, 82px)"
+    fontSize: "clamp(38px, 5.2vw, 80px)"
     fontWeight: 700
     lineHeight: 0.94
     letterSpacing: "-0.04em"
-  title:
+  title-2:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(28px, 3.1vw, 48px)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  title-3:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(24px, 2.4vw, 36px)"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.025em"
+  title-4:
     fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(22px, 2vw, 28px)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.1
     letterSpacing: "-0.03em"
+  lede:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 500
+    lineHeight: 1.4
   body:
     fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 450
     lineHeight: 1.45
-  lede:
+  caption:
     fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "14px"
     fontWeight: 500
-    lineHeight: 1.45
+    lineHeight: 1.4
   label:
     fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1
     letterSpacing: "0.015em"
+  hero-phone:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(40px, 11.5vw, 64px)"
+    fontWeight: 700
+    lineHeight: 0.9
+    letterSpacing: "-0.04em"
+  menu-link:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(40px, 7vw, 104px)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  loader:
+    fontFamily: "'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 4.6vw, 64px)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.04em"
+  simple-title-1:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif"
+    fontSize: "clamp(1.8rem, 1.2rem + 3vw, 2.7rem)"
+    fontWeight: 800
+    lineHeight: 1.12
+  simple-title-2:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif"
+    fontSize: "clamp(1.5rem, 1.15rem + 1.7vw, 2.05rem)"
+    fontWeight: 800
+    lineHeight: 1.2
+  simple-title-3:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  simple-lede:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  simple-body:
+    fontFamily: "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
+  focus: "2px"
   chip: "3px"
   button: "4px"
   tile: "6px"
   frame: "10px"
   card: "12px"
   lenti: "14px"
+  simple: ".4rem"
+  simple-swatch: ".3rem"
+  simple-switch: "1rem"
 spacing:
-  gap: "8px"
   chip-gap: "4px"
+  gap: "8px"
   pad: "clamp(14px, 1.6vw, 24px)"
   content-max: "1240px"
-  section: "clamp(120px, 20vh, 240px)"
+  chapter: "clamp(110px, 18vh, 190px)"
+  section: "clamp(140px, 22vh, 240px)"
 components:
   chip:
     backgroundColor: "{colors.chip}"
@@ -78,7 +146,12 @@ components:
     backgroundColor: "{colors.night}"
     textColor: "{colors.on-night}"
     rounded: "{rounded.tile}"
-    padding: "7px"
+    padding: "7px 7px 3px"
+  switch:
+    textColor: "{colors.on-night}"
+    typography: "{typography.caption}"
+    height: "38px"
+    padding: "0 4px"
   logo-tile:
     backgroundColor: "{colors.tile}"
     textColor: "{colors.ink}"
@@ -87,159 +160,214 @@ components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    typography: "{typography.label}"
+    typography: "{typography.caption}"
     rounded: "{rounded.button}"
     padding: "9px 9px 8px 12px"
     height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.night}"
   button-on-night:
     backgroundColor: "{colors.on-night}"
     textColor: "{colors.night}"
     rounded: "{rounded.button}"
-  tile:
-    backgroundColor: "{colors.tile}"
-    textColor: "{colors.ink}"
+  panel:
+    backgroundColor: "{colors.night-2}"
+    textColor: "{colors.on-night}"
     rounded: "{rounded.tile}"
-    padding: "16px 18px 18px"
+    padding: "14px 16px 16px"
   lenti-card:
     backgroundColor: "{colors.tile}"
     rounded: "{rounded.lenti}"
+  zoom-chip:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.on-night}"
+    rounded: "{rounded.chip}"
+    size: "28px"
+  zoom-chip-hover:
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.night}"
+  tag-before:
+    backgroundColor: "{colors.tile-2}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.chip}"
+    padding: "5px 7px 4px"
   tag-after:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
+    typography: "{typography.label}"
     rounded: "{rounded.chip}"
     padding: "5px 7px 4px"
 ---
 
-# Design System: Antoine Diokh — Portfolio
+# Design System: Antoine Diokh, portfolio
 
-Shared sources: `assets/site.css` (tokens, chrome, hero, lenticular card, menu, CTA, footer), `assets/site.js` (behaviours), `assets/case.css` (case-study content). Page-local CSS lives inline in `index.html`. Tokens are CSS custom properties on `:root`, overridden in `html.dark`; always use `var(--…)` rather than literals on paper surfaces.
+Sources: `assets/site.css` (tokens, navigation, hero, lenticular card, menu, final call, footer), `assets/case.css` (case-study content), `assets/simple.css` (the simple view, which replaces the other two), `assets/site.js` (behaviours). The home page keeps its own styles inline in `index.html`. Tokens are CSS custom properties on `:root`, overridden in `html.dark`; on paper surfaces always use `var(--…)`, never a literal.
 
 ## Overview
 
 **Creative North Star: "The Card Held to the Light"**
 
-A white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a "before" shows through the "after". The page alternates white paper with full-bleed black night chapters and quiet grey tiles. All chrome is greyscale; colour arrives only through imagery (souwère reverse-glass paintings, Saint-Louis ocean indigo, Lompoul dune ochre) and one sun-yellow accent.
+A white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a "before" shows through the "after". The page alternates white paper with full-bleed black night chapters. The interface is greyscale; colour arrives through imagery and one sun-yellow accent.
 
-One typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights. Furniture is small uppercase labels in black boxes and grey chips. Depth is a single soft lift shadow under cards and media. Wolof touches (loader "Nanga def ?", footer "Jërëjëf", "teranga" in the about copy) tie the voice to Senegal; they stay brief and are marked `lang="wo"`.
+The imagery comes from one real place: Joal-Fadiouth, on Senegal's Petite Côte, where Antoine is from, and the Serer of the Sine. The island of shells, its wooden bridge and its granaries on stilts, the shell gatherers of the mangrove, the wrestlers and their drums, the creeks (bolongs) as a map, and Antoine himself painted as a Bour Sine, king of the Sine. Everything is drawn in the manner of Senegalese reverse-glass painting, with a border of shells. Short touches of Wolof (loader "Nanga def ?", footer "Jërëjëf") are marked `lang="wo"`; the loader counts to 221, Senegal's dialling code.
+
+One typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights.
 
 **Key Characteristics:**
-- White paper, true black night chapters, cool grey tiles; light and dark themes from one token set.
+- White paper and true black night chapters; light and dark themes from one token set.
 - Colour only from imagery, plus the sun accent.
-- One family, display at 700 / −0.04em / ~0.9 line-height.
-- Lenticular tilt card as the signature object, on home and both case studies.
-- Scroll-linked motion everywhere, with complete reduced-motion fallbacks.
+- One family, four title steps, four text sizes.
+- Lenticular tilt card as the signature object, on the home page and both case studies.
+- Content sits on the page: no grid of boxes around text.
+- Scroll-linked motion, with complete reduced-motion fallbacks and a full simple view.
 
 ## Colors
 
-A greyscale interface that lets painted and photographic imagery hold all the colour.
+A greyscale interface that lets painted and photographic imagery hold the colour.
 
 ### Primary
-- **Sun** (`sun`): the only interface colour. Text selection, the route stroke on the contour map, the active city dot and its halo, bullet dots in the experience panel, process step numbers, the AI-panel labels and flow connectors, the utility bar of the "after" tree, the font-sampler range accent. Never a background for large areas or a button fill.
+- **Sun** (`sun`): the only interface colour, always carrying a meaning. It draws the route (city to city on the home map, step to step in the process), lights the windows of Fadiouth, highlights the decision ("Choix") in each reasoning, marks the visible action in the new menu tree, and answers the hand: hover on a button, on the zoom chip of a capture, on a mosaic tile. Text on sun is always black.
 
 ### Neutral
-- **Paper** (`paper`): page ground in light mode (`#0d0d0d` in dark).
-- **Ink** (`ink`): text, primary button fill, "after" tags (`#f2f2f2` in dark).
-- **Grey Ink** (`ink-2`): secondary text, captions, `<em>` second half of chapter headings (`#a6a6a6` in dark).
-- **Tile Grey** (`tile`) and **Deep Tile** (`tile-2`): content tiles, logo tile, media placeholders; `tile-2` for "before" tags and footer rule (`#1a1a1a` / `#262626` in dark).
-- **Dusk** (`dusk`): the hero background mixes from paper toward dusk as you scroll the first viewport away (`--p`).
-- **Night** (`night`, `on-night`, `on-night-2`): black chapters (home path, case intro, case process) stay black in both themes. Translucent white tiles (`rgba(255,255,255,.09)`) sit on night.
-- **Chip Grey** (`chip`): chip fill inside the black nav box. In dark mode the box inverts (`--box:#f2f2f2`, `--chip:#d2d2d2`), and highlight chips swap through `--hl` / `--hl-ink`.
+- **Paper** and **Ink** (`paper`, `ink`): page ground and text. Dark theme: `#0d0d0d` and `#f2f2f2`.
+- **Grey Ink** (`ink-2`): secondary text and captions (`#a6a6a6` in dark).
+- **Tile Grey** and **Deep Tile** (`tile`, `tile-2`): logo tile, the "before" tree, the matte around "before" captures, the "before" tag, the footer rule (`#1a1a1a`, `#262626` in dark).
+- **Dusk** (`dusk`): the hero ground moves from paper toward dusk as the first viewport scrolls away (`--p`). `#4a4a4a` in dark.
+- **Night** (`night`, `on-night`, `on-night-2`): black chapters, the same in both themes. `night-2` fills the opaque panels on the map and the menu; `night-3` draws the hairlines on black.
+- **Chip Grey** (`chip`): chips inside the black navigation box. In dark theme the box inverts (`--box:#f2f2f2`, `--chip:#d2d2d2`) and highlighted chips swap through `--hl` / `--hl-ink`.
+
+The swatches of the Dataviz case study (indigo, orange, turquoise…) are content: they show the palette designed for the charts and never dress the interface. The browser bar follows the theme through `<meta name="theme-color">`.
 
 ### Named Rules
-**The Colour-From-Art Rule.** Interface surfaces are greyscale. Hue enters only through imagery (souwère paintings, indigo ocean and ochre dune grounds behind captures) and the sun accent.
+**The Colour-From-Art Rule.** Surfaces are greyscale. Hue enters through imagery and the sun accent only.
 
 **The Night Stays Night Rule.** `--night` is `#000` in both themes; night chapters do not invert with the theme toggle.
 
+**The Yellow Means Something Rule.** Sun marks a path, a decision or a response to the pointer. It never decorates and never fills a large area.
+
 ## Typography
 
-**Display Font:** Bricolage Grotesque, variable (opsz 12–96, wdth 75–100, wght 200–800), with `ui-sans-serif, system-ui` fallback
-**Body Font:** the same family, `font-optical-sizing:auto`
+**Display and Body Font:** Bricolage Grotesque, variable (opsz 12–96, wdth 75–100, wght 200–800), with `ui-sans-serif, system-ui` fallback
+**Simple view:** Atkinson Hyperlegible Next, drawn for low vision
 
 **Character:** A slightly quirky grotesque used heavy and tight for statements, plain and even at text sizes. One family keeps the page quiet so the imagery speaks.
 
 ### Hierarchy
-- **Display** (700, clamp 44–90px, 0.9, −0.04em): the case-study hero headline only, top-left, max ~16ch. The home page has no visible headline: the fitted wordmark carries the name.
-- **Wordmark** (700, fitted by JS to ~98.5% of the hero width, about 14–15vw, −0.04em): "Antoine Diokh", cut by the bottom edge behind the hand.
-- **Headline** (700, clamp 38–82px, 0.94, −0.04em, balanced, max 15ch): every section heading, centred, with the wave reveal. Case chapter heads use clamp 36–72px; the trailing `<em>` is set upright in grey ink.
-- **Title** (700, clamp 22–28px, −0.03em): project names, process steps, tree headers (24px), AI-panel heads (up to 40px).
-- **Body** (450, 16px, 1.45) and **Lede** (500, 15px, 1.45, 42–54ch): paragraphs. About copy runs 17px.
-- **Label** (600, 12px, +0.015em, uppercase): chips, buttons (12.5px), tags and fact labels (11–11.5px, +0.02em, tabular numerals).
+- **Title 1** (`--t1`, 700, 38–80px, −0.04em, balanced): every section heading, centred, with the wave reveal; case-study heroes, top-left and still.
+- **Title 2** (`--t2`, 700, 28–48px): headings of paired chapters, the AI and feedback blocks, the font preview in the menu.
+- **Title 3** (`--t3`, 600–700, 24–36px): testimonials, the reproducible prompt, names of the extra views.
+- **Title 4** (`--t4`, 700, 22–28px, −0.03em): project names, process steps, tree headers.
+- **Lede** (500, 20px, 1.4, 42–44ch): the sentence under a heading, the lines of a reasoning, the about text. Small bold heads (rules, gains, palette rows, panels) share the 20px size at 700.
+- **Body** (450, 16px, 1.45). **Caption** (14px): legends, dates, codes, buttons.
+- **Label** (600, 12px, +0.015em, uppercase): chips, Before/After tags and the name in the logo tile. Nowhere else.
+- **Outside the scale:** the wordmark, fitted by script to 98.5% of the hero width and cut by the bottom edge; the full-screen menu links; the loader; the case-study hero title on phones.
+
+French typography is part of the system: typographic apostrophes, no-break spaces inside numbers and before double punctuation, opening guillemets hanging in the margin (`text-indent:-.615em`, `-.333em` for English quotes).
 
 ### Named Rules
-**The One Family Rule.** Every line on the site is Bricolage Grotesque. Other faces appear only inside the menu's font sampler, which re-sets the home wordmark (the name) on demand and must survive.
+**The One Family Rule.** Every line is Bricolage Grotesque. Other faces appear only in the menu's font sampler, which re-sets the name on demand and must survive, and in the simple view.
 
-**The Display Recipe Rule.** Any display line is 700, −0.04em, line-height 0.9–0.98. Do not set display at lighter weights or looser tracking.
+**The Four Steps Rule.** A title takes one of the four `--t` tokens. No new clamp.
+
+**The Plain Heading Rule.** Headings are one colour, without a final period, and nothing sits above them.
 
 ## Layout
 
-Single centred column with generous vertical air. Sections open with `clamp(110px…240px)` top padding and a centred wave heading; content grids cap at 1240px and use an 8px gutter (4px between chips). Edge padding is `--pad` (14–24px). Tiles group in 3- or 4-column grids that drop to 2 at 900px and 1 at 640px.
+Centred headings, generous vertical air, content capped at 1240px, an 8px gutter (4px between chips), edges at `--pad`. Text is never boxed to look organised: structure comes from alignment, lines and real images.
 
-The hero is sticky (`100svh`) and the following sections slide over it (`z-index:2`). The nav box sits absolute top-right; a mini nav (Contact + Menu chips) slides in fixed once you scroll past 90% of the viewport. At 760px and below the nav box spans the width and keeps only Contact, language and menu chips, the headline drops under it, and the card moves lower with the hint centred above.
+Home: hero → night chapter with the map of the creeks, the route Joal-Fadiouth → Saint-Louis → Franche-Comté → Aix-en-Provence → Fuveau and two opaque panels → two project cards → portrait → testimonials → mosaic of real captures → final call → footer on a bed of shells.
 
-Home sequence: hero → black night chapter with contour map, sun route and translucent panels → stacked project lenticular cards → about with photo and floating souwère card → quotes in tiles → two drifting mosaic rows → CTA → footer. Case studies: wide-card hero → night intro with fact tiles → chapters with compare frames → black process chapter → CTA with the next project's lenticular card → footer.
+Case studies: hero with a landscape card → night introduction with a line of credits → chapters (heading, one sentence, reasoning, comparison) → black process chapter → result and extra views → next project → footer.
+
+The hero is sticky (`100svh`) and the following sections slide over it. The night chapter arrives with the skyline of Fadiouth on its top edge, whose windows light up one by one. The mini navigation (Contact and Menu) appears after 90% of the first viewport.
+
+Breakpoints: **1240px** the map panels move under the map, so no city is covered; **900px** two-column blocks stack, the process reads top to bottom, the map becomes portrait; **760px** the navigation box spans the width and keeps Contact, language and menu, and the card sits lower; **640px** comparisons and rules go to one column. The simple view has a single step at 48rem.
 
 ## Elevation & Depth
 
-Mostly flat tonal layering (paper, tile, tile-2, night) with one soft lift shadow for objects you could pick up: lenticular cards, compare frames, floating souwère cards, and hovered buttons.
+Flat, with one soft lift shadow for objects you could pick up: lenticular cards, captures and the two floating paintings.
 
 ### Shadow Vocabulary
-- **Lift** (`--lift`: `0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)`; dark: `.4` / `.9`): cards, frames, button hover.
-- **Inset matte** (`0 1px 3px rgba(0,0,0,.08)`): the screenshot inside a "before" frame's grey passe-partout.
-- **Glass** (`rgba(120,120,120,.38)` + `backdrop-filter: blur(10px)`): panels floating over the contour map only.
+- **Lift** (`--lift`: `0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)`; dark: `.4` / `.9`).
+- **Inset matte** (`0 1px 3px rgba(0,0,0,.08)`): the capture inside a "before" frame's grey matte.
+- **Hairline** (`0 0 0 1px var(--tile-2)`): the chart close-ups of the Dataviz rules.
 
 ### Named Rules
-**The Held Object Rule.** Only things that read as physical objects get `--lift`. Text tiles stay flat.
+**The Held Object Rule.** Only physical objects get `--lift`, and nothing rises on hover.
 
 ## Shapes
 
-Small, consistent radii that grow with the size of the object: chips and tags 3px, buttons and inner tree rows 4px, tiles, nav box, panels and photo 6px (`--r`), compare frames 10px, floating cards 12px, lenticular cards 14px. Floating souwère cards are rotated (7°, −9°) and drift on scroll. Icons are inline SVG strokes (1.8px, round caps) at 13–22px.
+Small radii that grow with the object: chips, tags and zoom icon 3px, buttons 4px, panels, trees and tiles 6px (`--r`), captures and close-ups 10px, floating paintings 12px, lenticular cards 14px. The floating paintings are turned (7°, −9°) and drift on scroll. Icons are inline SVG strokes with round caps. The recurring figure is the arc: from city to city on the map, from step to step in the process.
 
 ## Components
 
 ### Buttons
-- **Primary** (`.btn`): black ink block, 4px radius, min 168×44px, two-column grid with the label top-left and a return-arrow icon bottom-right, uppercase label. Hover lifts 2px and adds `--lift`. On night chapters it inverts to white.
-- **Underlined link** (`.ulink`): uppercase label, 1.5px underline at 4px offset, thickening to 3px on hover; used for secondary actions, email, footer links.
+- **Primary** (`.btn`): ink block, 4px radius, at least 168×44px, label top-left, return arrow bottom-right, 14px in sentence case. White on night chapters.
+- **Hover:** the block turns sun and the arrow moves 3px. No lift.
+- **Underlined link** (`.ulink`): 16px, 600, 1.5px underline growing to 3px; secondary actions, email, footer.
 
 ### Chips
-- **Style:** 28px tall grey chips (3px) inside the black nav box; label type. `.hl` chip is white on black (Contact is always the highlight); `.sq` is a 28px square icon chip (menu, theme).
-- **State:** hover swaps chip and highlight colours; `aria-pressed="true"` shows the highlight state in the menu.
+- 28px grey chips in the black navigation box; `.hl` is the white highlight (Contact), `.sq` a square icon chip (menu, theme). Hover swaps chip and highlight colours.
+
+### Simple view switch
+- `role="switch"`, last line of the navigation box and first stop on the keyboard; repeated in the menu. An eye, "Affichage simple", a 36×20px toggle. The choice is kept in `ad_simple`.
 
 ### Navigation
-- **Nav box:** black rounded box (`--box`), clamp 376–440px wide, chips on top, a one-sentence intro beneath, paired with the 82px grey logo tile (clay baobab + "Antoine Diokh" in 11px caps).
-- **Menu overlay:** full-screen black dialog that wipes in from the right (clip-path, 0.6s), giant 700 links on the left, tiles on the right for language/theme, the font sampler (8 faces, weight and width sliders for Bricolage) and the CV. Focus is trapped; Escape closes and focus returns to the opener.
-- **Mini nav:** fixed top-right, slides down after the first viewport.
+- **Navigation box:** black, 376–440px wide: chips, one sentence, the switch. Beside it, the 82px logo tile with the shell of Fadiouth.
+- **Menu:** full-screen black dialog wiping in from the right; large links on the left, language, theme, switch, font sampler and CV on the right. Focus is trapped, Escape closes, focus returns to the opener.
+- **Focus:** a 2px ring in the ink of the surface: ink on paper, white on night, inverted in the box. A "skip to content" link opens the page.
 
-### Cards / Containers
-- **Tile:** `--tile` grey, 6px, 16–20px padding; grey label above body text. On night, tiles are translucent white (`.09`).
-- **Compare frame:** 10px, `--lift`, zoom cursor, lifts 4px on hover. The "before" frame keeps a grey matte (8–14px padding, inner 4px radius); the "after" capture fills its frame. Captions pair a Before/After tag with grey text.
-- **Captures** float on plain generated grounds (indigo ocean or ochre dune gradients), never in device mockups.
+### Lenticular card (signature)
+Two aligned images; the second appears through vertical 6px slats whose width follows the card's rotation, with a soft sheen. Flat, only one image shows. Driven by the pointer, an idle sway (hero), the scroll position (projects, portrait, next project), or click, Enter and Space. `data-flip="neg"` puts the "before" on the opposite tilt; `.l-tag` swaps "Après" and "Avant". On the portrait, one side is the real photograph and the other the painting.
 
-### Lenticular Card (signature)
-Two aligned images stacked; the second is revealed through a repeating 6px striped mask whose stripe width (`--s`) follows the card's Y-rotation, with a soft-light sheen sweeping across. Driven in `site.js` by pointer position (desktop), an idle sine wobble (`data-idle`, hero cards), scroll position (`data-scroll`, project and next-project cards), or click/Enter/Space to flip (non-link cards get `role="button"`). `data-flip="neg"` reverses the direction so the "before" appears on the opposite tilt. An optional `.l-tag` swaps "Après"/"Avant" text and colour at the midpoint. Reduced motion holds the card flat unless the user clicks.
+### Wave heading (signature)
+`data-wave` headings are split into letters that rise and straighten as the heading crosses the lower part of the viewport. The sentence stays available as `aria-label`.
 
-### Wave Heading (signature)
-`data-wave` headings are split into words and letters; each letter rises from 108% below with a 12° rotation as the heading scrolls through the lower 42% of the viewport. The original text stays as `aria-label`. Reduced motion leaves the text static.
+### Reasoning lines
+`.logic`: Constat, Choix, Intention as three lines, term on the left, 20px sentence on the right, "Choix" on sun.
 
-### Hero
-Sticky stage: headline top-left on case studies (none on home), nav top-right, the hand image with the card balanced on its fingertip at centre, the fitted wordmark behind, and a caps hint with a curved arrow beside the card. Background dusks as the page scrolls. Case studies use `.hero.wide` (landscape 16:10 card, shorter hand).
+### Credits line
+`.facts`: role, scope, deliverables and status on one row, like film credits; two by two under 900px.
+
+### Menu tree
+`.trees`: before in grey, after in ink. Trunk and branches are drawn; the visible action sits on sun at the foot of the new tree.
+
+### Process route
+`.process`: four dots joined by the sun arcs of the home map, the last dot in sun. Vertical under 900px. `.flow` uses short sun dashes between steps.
+
+### Captures
+- **Compare:** the "before" keeps a grey matte, the "after" fills its frame on a generated ground: the lagoon at blue hour for the website, the bed of shells for the charts. A permanent zoom icon says that a click enlarges.
+- **Rules:** each rule of the Dataviz study is shown by a close-up of a real chart, never by an icon.
+- **Palette:** wide swatches that touch like series in a chart; reserved statuses stay apart.
+
+### Mosaic
+Two rows of real captures drifting with the scroll. Hover or focus names the destination on a sun label; the focused tile comes to the centre.
+
+### Testimonials
+Large quotes, name and role beside them. No card, no avatar, no stars.
 
 ### Loader
-Home page only, once per session (`sessionStorage ad_seen`), skipped under reduced motion: "Nanga def ? (00→99)" with rolling digits over 1.1s, then wipes up.
+Home page, once per session, skipped under reduced motion: "Nanga def ? (221)", with wheels that turn like an odometer over 1.5s, then a wipe upward.
+
+### Simple view
+`assets/simple.css` replaces the other sheets (`adSimple(on)` switches the `media` of `[data-std]` and `link[data-simple]` before first paint). One column of 48rem, Atkinson Hyperlegible Next at 125%, black on white or white on black, no movement, targets of at least 2.75rem, underlined links that announce a new tab, everything unfolded, a sun ground on the focused control. Same content and order; the mosaic, the floating paintings and the map drawing, which only repeat or decorate, are left out.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the tokens in `site.css` (`var(--ink)`, `var(--tile)`, `var(--r)`, `var(--lift)`) so light and dark both work.
-- **Do** set every display line at 700, −0.04em, ~0.9 line-height, and mark section headings `data-wave`.
-- **Do** keep colour in the imagery; use `--sun` only for small signals (selection, route, active dot, step numbers, bullets).
-- **Do** present captures on plain generated grounds with the grey matte for "before" and full bleed for "after".
-- **Do** give every new string FR and EN versions on the home page, and a reduced-motion fallback for any new motion.
-- **Do** keep copy short: one-sentence ledes, labels in a few words.
+- **Do** use the tokens (`var(--ink)`, `var(--t2)`, `var(--r)`, `var(--lift)`) so that light and dark both work.
+- **Do** show a rule or a decision with the real thing: a capture, a close-up, a drawn tree, a swatch.
+- **Do** draw every new image from Joal-Fadiouth, the Sine or Senegal, in the reverse-glass manner, and record it in `.impeccable/provenance.md`.
+- **Do** give every home-page string its FR and EN versions, every motion a reduced-motion fallback, and every new block a check in the simple view.
+- **Do** keep copy short: one sentence under a heading, labels in a few words.
+- **Do** use hover and focus to say something (where it leads, that it enlarges).
 
 ### Don't:
-- **Don't** name the AI tools used for images on any page (provenance lives in `.impeccable/provenance.md` only).
-- **Don't** show or describe the charts' dark mode in the Dataviz case study.
-- **Don't** put captures in device mockups (laptop, phone frames).
-- **Don't** introduce a second typeface outside the font sampler, or colour fills on chrome.
-- **Don't** add `--lift` to flat text tiles, or hard offset shadows anywhere.
-- **Don't** add eyebrow/kicker labels above headings; labels belong in tiles, tags and chips.
+- **Don't** name the AI tools used for images on any page.
+- **Don't** show or describe the charts' dark mode in the Dataviz study: chart images stay light in both themes.
+- **Don't** put captures in device mockups.
+- **Don't** wrap text in grids of tiles, number the steps as decoration, or set icons above headings.
+- **Don't** use middots or long dashes as separators, translucent blurred panels, two-tone headings, or labels above headings.
+- **Don't** put a lift, a scale or a tilt on hover, except on the lenticular card, whose tilt is its content.

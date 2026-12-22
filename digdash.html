@@ -3,52 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DigDash, refonte de l'architecture et de l'interface du site. Étude de cas d'Antoine Diokh.">
-<title>DigDash — Étude de cas · Antoine Diokh</title>
-<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<meta name="description" content="DigDash, refonte de l’architecture et de l’interface du site. Étude de cas d’Antoine Diokh.">
+<title>Étude de cas DigDash, Antoine Diokh</title>
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0d0d0d'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <meta property="og:type" content="article">
-<meta property="og:title" content="DigDash, refonte du site — Antoine Diokh">
+<meta property="og:title" content="DigDash, refonte du site. Antoine Diokh">
 <meta property="og:description" content="Refonte de l’arborescence et de l’interface du site DigDash.">
 <meta property="og:url" content="https://sudoserere.github.io/AntoineDIOKH/digdash.html">
 <meta property="og:image" content="https://sudoserere.github.io/AntoineDIOKH/assets/digdash-study/cover.jpg">
 <link rel="preload" as="image" href="assets/digdash-study/lenti-apres.jpg">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/case.css">
+<link rel="icon" type="image/png" href="assets/home/icone.png">
+<link rel="stylesheet" href="assets/site.css" data-std>
+<link rel="stylesheet" href="assets/case.css" data-std>
+<link rel="stylesheet" href="assets/simple.css" media="not all" data-simple>
+<script>
+/* affichage simple : une autre feuille de style sur le même contenu, choisie avant le premier affichage */
+function adSimple(on){
+  var d=document,f=d.getElementById('font-simple');
+  d.documentElement.classList.toggle('simple',on);
+  d.querySelectorAll('[data-std]').forEach(function(s){s.media=on?'not all':'all'});
+  d.querySelector('link[data-simple]').media=on?'all':'not all';
+  if(on&&!f){f=d.createElement('link');f.id='font-simple';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap';d.head.appendChild(f)}
+}
+try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-ret" viewBox="0 0 24 24"><path d="M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9 7h8v8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.1A8.7 8.7 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-curve" viewBox="0 0 24 24"><path d="M4 4c8 0 14 5 14 14M14 15l4 4 4-4"/></symbol>
 </svg>
 
+<a class="skip" href="#intro">Aller au contenu</a>
 <div class="mini" id="mini"><a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a><a class="chip hl" href="index.html#contact">Contact</a></div>
 
 <main>
 <div class="lift">
 <section class="hero wide" id="top" aria-labelledby="titre">
   <div class="hero-h">
-  <h1 class="hero-t" id="titre"><span class="sr">DigDash, étude de cas. </span>Rendre l’offre<br>lisible</h1>
-  <p class="hero-sub caps">Étude de cas · Site web · 2026</p>
+  <h1 class="hero-t" id="titre"><span class="sr">DigDash, étude de cas. </span>Rendre l’offre <br>lisible</h1>
+  <p class="hero-sub note">Étude de cas, site web, 2026</p>
   </div>
   <div class="hd">
     <div class="navbox">
-      <nav class="chips" aria-label="Navigation de l'étude">
+      <button class="switch" type="button" role="switch" aria-checked="false" data-simple-btn><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Affichage simple</span><i aria-hidden="true"></i></button>
+      <nav class="chips" aria-label="Navigation de l’étude">
         <a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a>
         <a class="chip wide-only" href="#decisions">Décisions</a>
         <a class="chip wide-only" href="#processus">Processus</a>
         <a class="chip hl" href="index.html#contact">Contact</a>
-        <button class="chip sq" type="button" data-theme-btn aria-pressed="false" aria-label="Mode sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
+        <button class="chip sq" type="button" data-theme-btn aria-pressed="false" aria-label="Thème sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span class="long">Thème sombre</span></button>
       </nav>
-      <p class="navbox-p"><strong>Étude de cas · Site web · 2026.</strong> Refonte de l’arborescence et de l’interface du site DigDash.</p>
+      <p class="navbox-p"><strong>Étude de cas, site web, 2026.</strong> Refonte de l’arborescence et de l’interface du site DigDash.</p>
     </div>
-    <a class="logo" href="index.html" aria-label="Antoine Diokh, accueil"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+    <a class="logo" href="index.html" aria-label="Antoine Diokh, accueil"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   </div>
   <div class="stage" data-tilt-zone>
     <div class="lenti" data-lenti data-idle data-flip="neg" aria-label="Carte avant/après : touchez-la pour revoir l’ancien accueil">
@@ -58,15 +75,15 @@
     </div>
     <img class="hand" src="assets/home/main.webp" srcset="assets/home/main-s.webp 400w, assets/home/main.webp 668w" sizes="300px" width="668" height="1500" alt="">
   </div>
-  <p class="hint caps"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span>Inclinez la carte : l’ancien site réapparaît</span></p>
+  <p class="hint note"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span>Inclinez la carte : l’ancien site réapparaît</span></p>
   <p class="wordmark" aria-hidden="true">DigDash</p>
 </section>
 
-<section class="night" aria-labelledby="intro-t">
+<section class="night" id="intro" aria-labelledby="intro-t">
   <h2 class="wave" id="intro-t" data-wave>Un site riche, une offre difficile à saisir</h2>
   <p class="night-p">J’ai repensé l’arborescence et l’interface pour qu’on comprenne vite les produits.</p>
   <dl class="facts" aria-label="Repères du projet">
-    <div><dt class="mono">Rôle</dt><dd>Architecture · UX/UI · identité produit</dd></div>
+    <div><dt class="mono">Rôle</dt><dd>Architecture, UX/UI, identité produit</dd></div>
     <div><dt class="mono">Livrables</dt><dd>Maquettes Figma et composants d’intégration</dd></div>
     <div><dt class="mono">Collaboration</dt><dd>Développeur WordPress</dd></div>
     <div><dt class="mono">Résultat visible</dt><dd><a href="https://www.digdash.com/fr/" target="_blank" rel="noopener noreferrer">Site actuel<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></dd></div>
@@ -76,125 +93,125 @@
 
 
   <section class="ch" id="decisions" aria-labelledby="nav-title">
-    <div class="head"><h2 class="wave" data-wave id="nav-title">Trouver son chemin <em>avant de chercher.</em></h2></div>
-    <p class="summary">Le menu « Solutions » mélangeait secteurs, produit, services et formation.</p>
+    <div class="head"><h2 class="wave" data-wave id="nav-title">Trouver son chemin avant de chercher</h2></div>
+    <p class="summary">Le menu « Solutions » mélangeait secteurs, produit, services et formation.</p>
     <dl class="logic">
       <div><dt>Constat</dt><dd>Deux barres et des rubriques concurrentes compliquaient le balayage.</dd></div>
-      <div><dt>Choix</dt><dd>Cinq familles visibles : Solutions, Secteurs, Ressources, À propos et Accompagnement.</dd></div>
+      <div><dt>Choix</dt><dd>Cinq familles visibles : Solutions, Secteurs, Ressources, À propos et Accompagnement.</dd></div>
       <div><dt>Intention</dt><dd>Regrouper par question du visiteur et rendre les destinations reconnaissables.</dd></div>
     </dl>
     <div class="compare">
-      <figure><a class="frame" href="assets/digdash-study/menu-before.jpg" target="_blank" aria-label="Agrandir l'ancien menu DigDash"><img src="assets/digdash-study/menu-before.jpg" alt="Ancien menu : plusieurs niveaux et liens serrés" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Secteurs et services sont imbriqués sous « Solutions ».</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-study/menu-before.jpg" target="_blank" aria-label="Agrandir l’ancien menu DigDash"><img src="assets/digdash-study/menu-before.jpg" alt="Ancien menu : plusieurs niveaux et liens serrés" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Secteurs et services sont imbriqués sous « Solutions ».</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-study/menu-after.jpg" target="_blank" aria-label="Agrandir le nouveau menu DigDash"><img src="assets/digdash-study/menu-after.jpg" alt="Nouveau menu : familles visibles et trois produits identifiés" loading="lazy"></a><figcaption><span class="tag after">Après</span><span>Le menu expose les produits et les décrit en quelques mots.</span></figcaption></figure>
     </div>
-    <p class="proof"><b>Architecture de l’information · loi de Jakob :</b> des rubriques familières orientent mieux qu’une liste hétérogène.</p>
+    <p class="proof"><b>Architecture de l’information, loi de Jakob :</b> des rubriques familières orientent mieux qu’une liste hétérogène.</p>
   </section>
 
   <section class="ch" aria-labelledby="map-title">
-    <div class="head"><h2 class="wave" data-wave id="map-title">L’arborescence, <em>mise à plat.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="map-title">L’arborescence, mise à plat</h2></div>
     <p class="summary">Vue simplifiée des grandes entrées de navigation.</p>
     <div class="trees">
       <div class="tree-p">
-        <div class="tree-h"><b>Avant</b><span class="mono">Deux barres · sujets dispersés</span></div>
-        <div class="util"><b>Barre utilitaire</b>Forum · Événements · Ressources · Support</div>
+        <div class="tree-h"><b>Avant</b><span class="mono">Deux barres, sujets dispersés</span></div>
+        <div class="util"><b>Barre utilitaire</b>Forum, Événements, Ressources, Support</div>
         <ul class="tree">
-          <li><b>Solutions</b><ul class="branch"><li>Secteurs → 4 sous-pages au 3ᵉ niveau</li><li>Produit · HDS · Connecteurs</li><li>Services · Formation · Cloud</li><li>Démo en ligne</li></ul></li>
+          <li><b>Solutions</b><ul class="branch"><li>Secteurs → 4 sous-pages au 3ᵉ niveau</li><li>Produit, HDS, Connecteurs</li><li>Services, Formation, Cloud</li><li>Démo en ligne</li></ul></li>
           <li><b>Clients</b></li>
-          <li><b>À propos</b><span>Entreprise · Carrières · Partenaires · Presse</span></li>
+          <li><b>À propos</b><span>Entreprise, Carrières, Partenaires, Presse</span></li>
           <li><b>Blog</b></li>
           <li><b>Démonstration</b></li>
         </ul>
       </div>
       <div class="tree-p new">
-        <div class="tree-h"><b>Après</b><span class="mono">Cinq familles · accès directs</span></div>
+        <div class="tree-h"><b>Après</b><span class="mono">Cinq familles, accès directs</span></div>
         <ul class="tree">
-          <li><b>Solutions</b><span>DigDash DS · DigDash BI · DigDash AI</span></li>
-          <li><b>Secteurs</b><span>Public · Santé · Industrie et commerce · Banque…</span></li>
-          <li><b>Ressources</b><span>Blog · Livres blancs · Témoignages · Événements</span></li>
-          <li><b>À propos</b><span>Entreprise · Partenaires · Carrières · Presse</span></li>
-          <li><b>Accompagnement</b><span>Formations · Services · Tutoriels · Forum · Documentation · Support</span></li>
+          <li><b>Solutions</b><span>DigDash DS, DigDash BI, DigDash AI</span></li>
+          <li><b>Secteurs</b><span>Public, Santé, Industrie et commerce, Banque…</span></li>
+          <li><b>Ressources</b><span>Blog, Livres blancs, Témoignages, Événements</span></li>
+          <li><b>À propos</b><span>Entreprise, Partenaires, Carrières, Presse</span></li>
+          <li><b>Accompagnement</b><span>Formations, Services, Tutoriels, Forum, Documentation, Support</span></li>
         </ul>
         <div class="util" style="margin:14px 0 0"><b>Action visible</b>Démonstration</div>
       </div>
     </div>
     <div class="gains">
-      <div><b>Produit identifiable</b>« Produit » devient trois offres nommées, chacune avec sa fonction.</div>
-      <div><b>Secteurs remontés</b>Le secteur n’est plus enfoui sous « Solutions ».</div>
-      <div><b>Aide rassemblée</b>Services, formation, documentation et support se retrouvent sous « Accompagnement ».</div>
+      <div><b>Produit identifiable</b>« Produit » devient trois offres nommées, chacune avec sa fonction.</div>
+      <div><b>Secteurs remontés</b>Le secteur n’est plus enfoui sous « Solutions ».</div>
+      <div><b>Aide rassemblée</b>Services, formation, documentation et support se retrouvent sous « Accompagnement ».</div>
     </div>
   </section>
 
   <section class="ch" aria-labelledby="home-title">
-    <div class="head"><h2 class="wave" data-wave id="home-title">Montrer le produit <em>dès l’accueil.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="home-title">Montrer le produit dès l’accueil</h2></div>
     <p class="summary">Une photo d’ambiance ne montrait pas le produit.</p>
     <div class="compare">
-      <figure><a class="frame" href="assets/digdash-study/home-before.jpg" target="_blank" aria-label="Agrandir l'ancien accueil"><img src="assets/digdash-study/home-before.jpg" alt="Ancien accueil : titre superposé à une photo de montagne" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Photographie générique, proposition de valeur et interface du produit séparées.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-study/home-before.jpg" target="_blank" aria-label="Agrandir l’ancien accueil"><img src="assets/digdash-study/home-before.jpg" alt="Ancien accueil : titre superposé à une photo de montagne" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Photographie générique, proposition de valeur et interface du produit séparées.</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-study/home-after.jpg" target="_blank" aria-label="Agrandir le nouvel accueil"><img src="assets/digdash-study/home-after.jpg" alt="Nouvel accueil : titre, action principale et tableau de bord" loading="lazy"></a><figcaption><span class="tag after">Après</span><span>Titre, démonstration et aperçu du tableau de bord partagent le premier écran.</span></figcaption></figure>
     </div>
-    <p class="proof"><b>Hiérarchie visuelle :</b> promesse, interface et démo dans le premier écran.</p>
+    <p class="proof"><b>Hiérarchie visuelle :</b> promesse, interface et démo dans le premier écran.</p>
   </section>
 
   <section class="ch" aria-labelledby="family-title">
-    <div class="head"><h2 class="wave" data-wave id="family-title">Trois produits. <em>Une famille.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="family-title">Trois produits, une famille</h2></div>
     <p class="summary">Trois produits, trois identités, une présentation commune.</p>
     <div class="family">
       <a class="frame" href="assets/digdash-study/menu-after.jpg" target="_blank" aria-label="Agrandir la présentation des trois produits"><img src="assets/digdash-study/menu-after.jpg" alt="Le méga-menu montre les identités de DigDash DS, BI et AI" loading="lazy"></a>
       <div>
         <h3>Décision d’identité</h3>
         <ul>
-          <li><b>Un socle commun</b> : les trois entrées appartiennent visiblement au même ensemble.</li>
-          <li><b>Des repères distincts</b> : icônes et couleurs permettent de différencier DS, BI et AI.</li>
-          <li><b>Un rôle compréhensible</b> : « unifier », « piloter » et « travailler avec l’assistant » expliquent chaque produit.</li>
+          <li><b>Un socle commun</b> : les trois entrées appartiennent visiblement au même ensemble.</li>
+          <li><b>Des repères distincts</b> : icônes et couleurs permettent de différencier DS, BI et AI.</li>
+          <li><b>Un rôle compréhensible</b> : « unifier », « piloter » et « travailler avec l’assistant » expliquent chaque produit.</li>
         </ul>
         <p class="fine">Les identités dans le menu livré.</p>
       </div>
     </div>
-    <p class="proof"><b>Principes de similarité et de proximité :</b> même forme, couleur et nom distincts.</p>
+    <p class="proof"><b>Principes de similarité et de proximité :</b> même forme, couleur et nom distincts.</p>
   </section>
 
   <section class="ch" aria-labelledby="product-title">
-    <div class="head"><h2 class="wave" data-wave id="product-title">Une page produit qui <em>répond tout de suite.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="product-title">Une page produit qui répond tout de suite</h2></div>
     <p class="summary">La page DigDash BI commence désormais par le produit.</p>
     <div class="compare">
-      <figure><a class="frame" href="assets/digdash-study/produit-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page produit"><img src="assets/digdash-study/produit-before.jpg" alt="Ancienne page produit avec bandeau décoratif" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Le bandeau occupe l’espace où le visiteur cherche à comprendre l’offre.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-study/produit-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page produit"><img src="assets/digdash-study/produit-before.jpg" alt="Ancienne page produit avec bandeau décoratif" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Le bandeau occupe l’espace où le visiteur cherche à comprendre l’offre.</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-study/produit-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page produit"><img src="assets/digdash-study/produit-after.jpg" alt="Nouvelle page DigDash BI avec capture du produit et actions" loading="lazy"></a><figcaption><span class="tag after">Après</span><span>Nom, fonction, aperçu de l’interface et deux niveaux d’action sont réunis.</span></figcaption></figure>
     </div>
-    <p class="proof"><b>Loi de proximité :</b> nom, fonction, aperçu et actions forment un seul groupe.</p>
+    <p class="proof"><b>Loi de proximité :</b> nom, fonction, aperçu et actions forment un seul groupe.</p>
   </section>
 
   <div class="duo" style="padding:0 var(--pad)">
     <section class="ch" aria-labelledby="client-title">
-      <div class="head"><h2 class="wave" data-wave id="client-title">Les références <em>à portée de vue.</em></h2></div>
+      <div class="head"><h2 class="wave" data-wave id="client-title">Les références à portée de vue</h2></div>
       <p class="summary">Les filtres clients passent de listes déroulantes à des catégories directement visibles.</p>
       <div class="compare">
-        <figure><a class="frame" href="assets/digdash-study/clients-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page clients"><img src="assets/digdash-study/clients-before.jpg" alt="Ancienne page clients avec filtres sur la photo" loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
+        <figure><a class="frame" href="assets/digdash-study/clients-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page clients"><img src="assets/digdash-study/clients-before.jpg" alt="Ancienne page clients avec filtres sur la photo" loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
         <figure><a class="frame" href="assets/digdash-study/clients-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page clients"><img src="assets/digdash-study/clients-after.jpg" alt="Nouvelle page clients et catégories visibles" loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure>
       </div>
-      <p class="proof"><b>Reconnaissance plutôt que rappel :</b> les catégories sont visibles sans ouvrir de liste.</p>
+      <p class="proof"><b>Reconnaissance plutôt que rappel :</b> les catégories sont visibles sans ouvrir de liste.</p>
     </section>
     <section class="ch" aria-labelledby="resource-title">
-      <div class="head"><h2 class="wave" data-wave id="resource-title">Le contenu <em>avant le décor.</em></h2></div>
+      <div class="head"><h2 class="wave" data-wave id="resource-title">Le contenu avant le décor</h2></div>
       <p class="summary">Sur les ressources, la navigation et les documents sont rapprochés du haut de page.</p>
       <div class="compare">
         <figure><a class="frame" href="assets/digdash-study/livres-before.jpg" target="_blank" aria-label="Agrandir les anciennes ressources"><img src="assets/digdash-study/livres-before.jpg" alt="Ancienne page de livres blancs" loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
         <figure><a class="frame" href="assets/digdash-study/livres-after.jpg" target="_blank" aria-label="Agrandir les nouvelles ressources"><img src="assets/digdash-study/livres-after.jpg" alt="Nouvelle page de livres blancs" loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure>
       </div>
-      <p class="proof"><b>Priorisation du contenu :</b> les contenus remontent, le visuel recule.</p>
+      <p class="proof"><b>Priorisation du contenu :</b> les contenus remontent, le visuel recule.</p>
     </section>
   </div>
 
   <section class="ch tall" aria-labelledby="mobile-title">
-    <div class="head"><h2 class="wave" data-wave id="mobile-title">Prioriser <em>sur mobile.</em></h2></div>
-    <p class="summary">Des icônes sans texte deviennent : marque, démo, langue, menu.</p>
+    <div class="head"><h2 class="wave" data-wave id="mobile-title">Prioriser sur mobile</h2></div>
+    <p class="summary">Des icônes sans texte deviennent : marque, démo, langue, menu.</p>
     <div class="compare">
-      <figure><a class="frame" href="assets/digdash-study/mobile-before.jpg" target="_blank" aria-label="Agrandir l'ancien mobile"><img src="assets/digdash-study/mobile-before.jpg" alt="Ancienne version mobile avec icônes et photographie" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Quatre icônes sans libellé précèdent le menu.</span></figcaption></figure>
-      <figure><a class="frame" href="assets/digdash-study/mobile-after.jpg" target="_blank" aria-label="Agrandir le nouveau mobile"><img src="assets/digdash-study/mobile-after.jpg" alt="Nouvelle version mobile avec bouton Démo visible" loading="lazy"></a><figcaption><span class="tag after">Après</span><span>« Démo » est nommée dans l’en-tête.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-study/mobile-before.jpg" target="_blank" aria-label="Agrandir l’ancien mobile"><img src="assets/digdash-study/mobile-before.jpg" alt="Ancienne version mobile avec icônes et photographie" loading="lazy"></a><figcaption><span class="tag">Avant</span><span>Quatre icônes sans libellé précèdent le menu.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-study/mobile-after.jpg" target="_blank" aria-label="Agrandir le nouveau mobile"><img src="assets/digdash-study/mobile-after.jpg" alt="Nouvelle version mobile avec bouton Démo visible" loading="lazy"></a><figcaption><span class="tag after">Après</span><span>« Démo » est nommée dans l’en-tête.</span></figcaption></figure>
     </div>
-    <p class="proof"><b>Loi de Fitts :</b> « Démo » devient une cible large et nommée.</p>
+    <p class="proof"><b>Loi de Fitts :</b> « Démo » devient une cible large et nommée.</p>
   </section>
 
   <section class="ch" id="processus" aria-labelledby="process-title">
-    <div class="head"><h2 class="wave" data-wave id="process-title">Du diagnostic <em>à la livraison.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="process-title">Du diagnostic à la livraison</h2></div>
     <p class="summary">De l’analyse de l’existant aux composants livrés.</p>
     <ol class="process">
       <li><h3><span class="n">1</span>Observer</h3><p>Repérer les niveaux de navigation, la place du contenu et les points de friction visibles.</p></li>
@@ -204,39 +221,39 @@
     </ol>
 
     <aside class="ai" aria-labelledby="ai-title">
-      <div class="ai-h"><h3 id="ai-title">Des écrans au système.</h3><span class="mono">Atelier rétrospectif · IA + design system</span></div>
-      <p>Après la refonte, l’IA a inventorié les motifs récurrents des captures : couleurs, boutons, cartes, navigation.</p>
-      <div class="prompt"><span class="mono">Consigne reproductible</span><p>« Relève les motifs visuels répétés et rattache chacun à un écran. »</p></div>
+      <div class="ai-h"><h3 id="ai-title">Des écrans au système</h3><span class="mono">Atelier rétrospectif, IA et design system</span></div>
+      <p>Après la refonte, l’IA a inventorié les motifs récurrents des captures : couleurs, boutons, cartes, navigation.</p>
+      <div class="prompt"><span class="mono">Consigne reproductible</span><p>« Relève les motifs visuels répétés et rattache chacun à un écran. »</p></div>
       <ol class="flow" aria-label="Flux de formalisation du système visuel"><li>Captures du site livré</li><li>Inventaire proposé par l’IA</li><li>Tri sur les écrans</li><li>Composants à documenter</li></ol>
       <div class="board" aria-label="Extrait de l’inventaire assisté">
-        <div class="board-h"><b>Extrait du tri</b><span class="mono">Observation visuelle · pas de tokens Figma extraits</span></div>
+        <div class="board-h"><b>Extrait du tri</b><span class="mono">Observation visuelle, pas de tokens Figma extraits</span></div>
         <div class="board-g">
-          <div><h4>Rôles de couleur</h4><div class="sw" aria-hidden="true"><i style="background:#1d286e"></i><i style="background:#f36b21"></i><i style="background:#20b5c2"></i><i style="background:#9a3db9"></i></div><p>Bleu pour les produits, orange pour l’action, un accent par produit.</p><em>Captures : accueil, menu, page BI</em></div>
-          <div><h4>Familles de composants</h4><ul class="chips"><li>Navigation</li><li>CTA</li><li>Entrée produit</li><li>Carte ressource</li></ul><p>Regrouper les occurrences avant de décider quelles variantes méritent un composant commun.</p><em>Captures : menu, page BI, livres blancs</em></div>
-          <div><h4>Points à contrôler</h4><p>Valeurs exactes et états survol, focus, désactivé : à vérifier dans Figma.</p></div>
+          <div><h4>Rôles de couleur</h4><div class="sw" aria-hidden="true"><i style="background:#1d286e"></i><i style="background:#f36b21"></i><i style="background:#20b5c2"></i><i style="background:#9a3db9"></i></div><p>Bleu pour les produits, orange pour l’action, un accent par produit.</p><em>Captures : accueil, menu, page BI</em></div>
+          <div><h4>Familles de composants</h4><ul class="chips"><li>Navigation</li><li>CTA</li><li>Entrée produit</li><li>Carte ressource</li></ul><p>Regrouper les occurrences avant de décider quelles variantes méritent un composant commun.</p><em>Captures : menu, page BI, livres blancs</em></div>
+          <div><h4>Points à contrôler</h4><p>Valeurs exactes et états survol, focus, désactivé : à vérifier dans Figma.</p></div>
         </div>
       </div>
     </aside>
   </section>
 
   <section class="ch out" aria-labelledby="outcome-title">
-    <div class="head"><h2 class="wave" data-wave id="outcome-title">Ce que montre <em>le résultat.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="outcome-title">Ce que montre le résultat</h2></div>
     <p class="summary">Trois offres identifiables, une navigation claire, le produit montré plus tôt.</p>
-    <a class="big" href="https://www.digdash.com/fr/" target="_blank" rel="noopener noreferrer">Voir le site actuel<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="btn" href="https://www.digdash.com/fr/" target="_blank" rel="noopener noreferrer"><span>Voir le site actuel</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
   </section>
 
   <section class="ch" aria-labelledby="more-title">
-    <div class="head"><h2 class="wave" data-wave id="more-title">La cohérence, <em>page après page.</em></h2><span class="mono">Quatre vues de plus</span></div>
+    <div class="head"><h2 class="wave" data-wave id="more-title">La cohérence, page après page</h2></div>
     <p class="summary">Les mêmes choix sur quatre autres pages.</p>
     <ul class="more">
-      <li><h3>Page secteur public</h3><p>Le contexte métier et l’action « Démonstration » apparaissent dès le premier écran.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/secteur-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page secteur public"><img src="assets/digdash-study/secteur-before.jpg" alt="Ancienne page secteur public : titre sur une photo générique." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/secteur-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page secteur public"><img src="assets/digdash-study/secteur-after.jpg" alt="Nouvelle page secteur public : promesse ciblée et bouton de démonstration." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Accompagnement</h3><p>Le service est formulé comme une aide concrète, avec une action de contact identifiable.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/services-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page Accompagnement"><img src="assets/digdash-study/services-before.jpg" alt="Ancienne page services : grand visuel et titre générique." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/services-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Accompagnement"><img src="assets/digdash-study/services-after.jpg" alt="Nouvelle page accompagnement : proposition claire et bouton Nous contacter." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Blog</h3><p>Catégories visibles, articles remontés.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/blog-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page Blog"><img src="assets/digdash-study/blog-before.jpg" alt="Ancien blog : recherche et filtre posés sur une grande photo." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/blog-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Blog"><img src="assets/digdash-study/blog-after.jpg" alt="Nouveau blog : catégories visibles et cartes d’articles." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Carrières</h3><p>L’offre d’emploi est accessible dès l’entrée, accompagnée d’une photo de l’équipe.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/carriere-before.jpg" target="_blank" aria-label="Agrandir l'ancienne page Carrières"><img src="assets/digdash-study/carriere-before.jpg" alt="Ancienne page carrières : photographie générique et contenu plus bas." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/carriere-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Carrières"><img src="assets/digdash-study/carriere-after.jpg" alt="Nouvelle page carrières : bouton offres d’emploi et photographie de l’équipe." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Page secteur public</h3><p>Le contexte métier et l’action « Démonstration » apparaissent dès le premier écran.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/secteur-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page secteur public"><img src="assets/digdash-study/secteur-before.jpg" alt="Ancienne page secteur public : titre sur une photo générique." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/secteur-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page secteur public"><img src="assets/digdash-study/secteur-after.jpg" alt="Nouvelle page secteur public : promesse ciblée et bouton de démonstration." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Accompagnement</h3><p>Le service est formulé comme une aide concrète, avec une action de contact identifiable.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/services-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page Accompagnement"><img src="assets/digdash-study/services-before.jpg" alt="Ancienne page services : grand visuel et titre générique." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/services-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Accompagnement"><img src="assets/digdash-study/services-after.jpg" alt="Nouvelle page accompagnement : proposition claire et bouton Nous contacter." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Blog</h3><p>Catégories visibles, articles remontés.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/blog-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page Blog"><img src="assets/digdash-study/blog-before.jpg" alt="Ancien blog : recherche et filtre posés sur une grande photo." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/blog-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Blog"><img src="assets/digdash-study/blog-after.jpg" alt="Nouveau blog : catégories visibles et cartes d’articles." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Carrières</h3><p>L’offre d’emploi est accessible dès l’entrée, accompagnée d’une photo de l’équipe.</p><div class="compare"><figure><a class="frame" href="assets/digdash-study/carriere-before.jpg" target="_blank" aria-label="Agrandir l’ancienne page Carrières"><img src="assets/digdash-study/carriere-before.jpg" alt="Ancienne page carrières : photographie générique et contenu plus bas." loading="lazy"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-study/carriere-after.jpg" target="_blank" aria-label="Agrandir la nouvelle page Carrières"><img src="assets/digdash-study/carriere-after.jpg" alt="Nouvelle page carrières : bouton offres d’emploi et photographie de l’équipe." loading="lazy"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
     </ul>
   </section>
 <section class="cta" id="suite" aria-labelledby="hNext">
-  <h2 class="wave" id="hNext" data-wave>Projet suivant : les graphiques</h2>
+  <h2 class="wave" id="hNext" data-wave>Projet suivant : les graphiques</h2>
   <a class="lenti next-card" href="digdash-dataviz.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash Dataviz : lire l’étude de cas">
     <img class="l-a" src="assets/digdash-dataviz/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
     <img class="l-b" src="assets/digdash-dataviz/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
@@ -251,14 +268,15 @@
 </main>
 
 <footer class="ft">
-  <a class="logo" href="index.html"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+  <a class="logo" href="index.html"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   <div class="ft-cols">
     <div><h2>Suivre</h2><a class="ulink" href="https://www.linkedin.com/in/antoinengordiokh/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="ulink" href="https://github.com/SudoSerere" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     <div><h2>Contact</h2><a class="ulink" href="mailto:antoinediokh@gmail.com">antoinediokh@gmail.com</a></div>
     <div><h2>Projets</h2><a class="ulink" href="digdash.html">DigDash</a><a class="ulink" href="digdash-dataviz.html">DigDash Dataviz</a></div>
     <div><h2>Basé à</h2><span class="ulink" style="text-decoration:none">Fuveau, Provence</span></div>
   </div>
-  <p class="ft-b"><span><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh · Tous droits renversés.</span></p>
+  <p class="ft-b"><span><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh. Tous droits renversés.</span></p>
+  <img class="shore" src="assets/home/lit-coquillages.webp" alt="" width="2400" height="474" loading="lazy">
 </footer>
 
 <script src="assets/site.js"></script>

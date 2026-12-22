@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T00:00:00Z",
-  "title": "Design System: Antoine Diokh — Portfolio",
+  "generatedAt": "2026-12-22T00:00:00Z",
+  "title": "Design System: Antoine Diokh, portfolio",
   "extensions": {
     "colorMeta": {
       "sun": {
@@ -97,7 +97,7 @@
       "dusk": {
         "role": "neutral",
         "displayName": "Dusk",
-        "canonical": "#c9c9c9 (dark: #262626)",
+        "canonical": "#c9c9c9 (dark: #4a4a4a)",
         "tonalRamp": [
           "#141414",
           "#2b2b2b",
@@ -142,7 +142,7 @@
       "on-night-2": {
         "role": "neutral",
         "displayName": "On Night Grey",
-        "canonical": "#a9a9a9",
+        "canonical": "#b8b8b8",
         "tonalRamp": [
           "#141414",
           "#2b2b2b",
@@ -168,89 +168,183 @@
           "#cfcfcf",
           "#f4f4f4"
         ]
+      },
+      "night-2": {
+        "role": "neutral",
+        "displayName": "Night Panel",
+        "canonical": "#1c1c1c (both themes)",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
+        ]
+      },
+      "night-3": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#3a3a3a (both themes)",
+        "tonalRamp": [
+          "#141414",
+          "#2b2b2b",
+          "#454545",
+          "#5f5f5f",
+          "#7c7c7c",
+          "#a3a3a3",
+          "#cfcfcf",
+          "#f4f4f4"
+        ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Hero headline only, top-left."
+      "title-1": {
+        "displayName": "Title 1",
+        "purpose": "Section headings, chapters and case-study heroes."
       },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Section headings, centred, with the wave letter reveal."
+      "title-2": {
+        "displayName": "Title 2",
+        "purpose": "Paired chapters, AI and feedback blocks, font preview in the menu."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Project names, process steps, tree and panel heads."
+      "title-3": {
+        "displayName": "Title 3",
+        "purpose": "Testimonials, the reproducible prompt, names of the extra views."
+      },
+      "title-4": {
+        "displayName": "Title 4",
+        "purpose": "Project names, process steps, tree headers."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One sentence under a heading, lines of a reasoning, about text; small bold heads at 700."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Running text."
       },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "One-sentence intros under headings, 42-54ch."
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Legends, dates, colour codes, buttons."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase furniture: chips, buttons, tags, fact labels."
+        "purpose": "Uppercase chips, Before/After tags, name in the logo tile."
+      },
+      "hero-phone": {
+        "displayName": "Hero on phones",
+        "purpose": "Case-study hero title under 760px."
+      },
+      "menu-link": {
+        "displayName": "Menu link",
+        "purpose": "Large links of the full-screen menu."
+      },
+      "loader": {
+        "displayName": "Loader",
+        "purpose": "Greeting and counter that stops on 221."
+      },
+      "simple-title-1": {
+        "displayName": "Simple view, title 1",
+        "purpose": "Page title of the simple view."
+      },
+      "simple-title-2": {
+        "displayName": "Simple view, title 2",
+        "purpose": "Section headings of the simple view."
+      },
+      "simple-title-3": {
+        "displayName": "Simple view, title 3",
+        "purpose": "Sub-headings of the simple view."
+      },
+      "simple-lede": {
+        "displayName": "Simple view, lede",
+        "purpose": "Intro sentences and small heads of the simple view."
+      },
+      "simple-body": {
+        "displayName": "Simple view, body",
+        "purpose": "Running text at 125% of the browser size."
       }
     },
     "shadows": [
       {
         "name": "lift",
         "value": "0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)",
-        "purpose": "Held objects: lenticular cards, compare frames, floating cards, button hover. Dark: .4 / .9 alphas."
+        "purpose": "Held objects only: lenticular cards, captures, floating paintings. Dark: .4 / .9 alphas. Never on hover."
       },
       {
         "name": "matte-inner",
         "value": "0 1px 3px rgba(0,0,0,.08)",
-        "purpose": "Screenshot inside a 'before' frame's grey matte."
+        "purpose": "Capture inside a 'before' frame's grey matte."
       },
       {
-        "name": "glass-panel",
-        "value": "background: rgba(120,120,120,.38); backdrop-filter: blur(10px)",
-        "purpose": "Panels over the contour map only."
+        "name": "hairline",
+        "value": "0 0 0 1px #e4e4e4",
+        "purpose": "Chart close-ups of the Dataviz rules."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "All transitions (chips .3s, buttons .4s, frames .5s, menu wipe .6s, loader wipe .8s)."
+        "purpose": "All transitions (chips, buttons and zoom icon .3s, menu wipe .6s, loader wipe .8s)."
       },
       {
         "name": "wave",
-        "value": "letters translate 108% + rotate 12deg -> 0, cubic ease-out, over the lower 42% of the viewport",
+        "value": "letters translate 108% + rotate 12deg -> 0, cubic ease-out, over 42% of the viewport height",
         "purpose": "Scroll-linked heading reveal."
       },
       {
         "name": "lenti-follow",
-        "value": "rotation lerp 0.09 per frame; stripe width smoothstep(-2deg..7deg) * 6px",
-        "purpose": "Lenticular tilt response."
+        "value": "rotation lerp 0.09 per frame; slat width smoothstep(1deg..9deg) * 6px",
+        "purpose": "Lenticular tilt response; flat, only one image shows."
+      },
+      {
+        "name": "route",
+        "value": "stroke-dashoffset follows the scroll over 78% of the map height; cities wait at 50% opacity",
+        "purpose": "The route draws itself from city to city."
+      },
+      {
+        "name": "fadiouth",
+        "value": "skyline rises over the first 34% of the hero scroll, windows light from 30% to 66%",
+        "purpose": "Arrival of the night chapter."
+      },
+      {
+        "name": "drift",
+        "value": "row offset follows the scroll, lerp 0.16; the focused tile is centred",
+        "purpose": "Mosaic."
+      },
+      {
+        "name": "odometer",
+        "value": "0 -> 221 in 1.5s, quartic ease-out, a wheel moves only when the previous one passes 9",
+        "purpose": "Loader, once per session."
       },
       {
         "name": "reduced-motion",
-        "value": "transitions 0s, animations off; wave static, drift/float off, cards flat unless clicked, loader skipped",
+        "value": "transitions 0s, animations off; wave static, route drawn, mosaic scrolls by hand, cards flat unless clicked, loader skipped",
         "purpose": "Required fallback for every motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "mobile",
-        "value": "760px"
+        "name": "map-panels",
+        "value": "1240px"
       },
       {
         "name": "tablet",
         "value": "900px"
       },
       {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
         "name": "small",
         "value": "640px"
       },
       {
-        "name": "hero-mid",
-        "value": "761px-1240px"
+        "name": "simple-view",
+        "value": "48rem"
       }
     ]
   },
@@ -264,68 +358,85 @@
       "css": ".ds-box{display:flex;gap:4px;background:#000;padding:7px;border-radius:6px}.ds-chip{height:28px;padding:0 9px;display:inline-flex;align-items:center;background:#3a3a3a;color:#fff;border:0;border-radius:3px;font:600 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;text-decoration:none;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s cubic-bezier(.16,1,.3,1)}.ds-chip:hover,.ds-hl{background:#fff;color:#000}.ds-hl:hover{background:#3a3a3a;color:#fff}.ds-chip:focus-visible{outline:2px solid #fff;outline-offset:3px}"
     },
     {
+      "name": "Simple View Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "role=\"switch\" on the last line of the navigation box; swaps the whole stylesheet for a plain, large, high-contrast one.",
+      "html": "<button class=\"ds-sw\" role=\"switch\" aria-checked=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg><span>Affichage simple</span><i></i></button>",
+      "css": ".ds-sw{display:flex;align-items:center;gap:8px;width:300px;min-height:38px;padding:0 11px;background:#000;color:#fff;border:0;border-radius:6px;font:600 14px/1.2 'Bricolage Grotesque',sans-serif;text-align:left;cursor:pointer}.ds-sw i{position:relative;width:36px;height:20px;margin-left:auto;border:2px solid;border-radius:10px;box-sizing:border-box}.ds-sw i::before{content:'';position:absolute;left:2px;top:2px;border:6px solid;border-radius:50%;transition:translate .3s cubic-bezier(.16,1,.3,1)}.ds-sw:hover i::before{translate:3px 0}.ds-sw:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+    },
+    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Black block with label top-left and return arrow bottom-right.",
-      "html": "<a class=\"ds-btn\" href=\"#\"><span>Lire l'étude de cas</span><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4\"/></svg></a>",
-      "css": ".ds-btn{display:inline-grid;grid-template-columns:1fr auto;align-items:end;gap:28px;min-width:168px;min-height:44px;padding:9px 9px 8px 12px;background:#0b0b0b;color:#fff;border-radius:4px;text-decoration:none;font:600 12.5px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s cubic-bezier(.16,1,.3,1)}.ds-btn span{align-self:start}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42)}.ds-btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+      "description": "Ink block, label top-left, return arrow bottom-right. Hover turns it sun and nudges the arrow; it never lifts.",
+      "html": "<a class=\"ds-btn\" href=\"#\"><span>Lire l’étude de cas</span><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn{display:inline-grid;grid-template-columns:1fr auto;align-items:end;gap:28px;min-width:168px;min-height:44px;box-sizing:border-box;padding:9px 9px 8px 12px;background:#0b0b0b;color:#fff;border-radius:4px;text-decoration:none;font:600 14px/1.2 'Bricolage Grotesque',sans-serif;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s cubic-bezier(.16,1,.3,1)}.ds-btn span{align-self:start}.ds-btn svg{transition:translate .4s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#f6c445;color:#000}.ds-btn:hover svg{translate:3px 0}.ds-btn:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
     },
     {
       "name": "Underlined Link",
       "kind": "custom",
       "refersTo": "ulink",
-      "description": "Secondary action: uppercase label with a thick underline.",
+      "description": "Secondary action in sentence case; the underline thickens on hover.",
       "html": "<a class=\"ds-ulink\" href=\"#\">Site en ligne</a>",
-      "css": ".ds-ulink{color:#0b0b0b;font:600 12.5px/1.2 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-ulink:hover{text-decoration-thickness:3px}.ds-ulink:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+      "css": ".ds-ulink{padding:3px 0;color:#0b0b0b;font:600 16px/1.25 'Bricolage Grotesque',sans-serif;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-ulink:hover{text-decoration-thickness:3px}.ds-ulink:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
     },
     {
-      "name": "Nav Box + Logo Tile",
+      "name": "Navigation Box and Logo Tile",
       "kind": "nav",
       "refersTo": "navbox",
-      "description": "Black box of chips with a one-line intro, beside the grey baobab logo tile.",
-      "html": "<div class=\"ds-hd\"><div class=\"ds-nb\"><div class=\"ds-ch\"><span class=\"ds-c\">Projets</span><span class=\"ds-c\">Parcours</span><span class=\"ds-c ds-w\">Contact</span></div><p>Je conçois des produits intuitifs. Actuellement <b>Product Designer chez DigDash</b>.</p></div><div class=\"ds-logo\">Antoine<br>Diokh</div></div>",
-      "css": ".ds-hd{display:flex;gap:8px;font-family:'Bricolage Grotesque',sans-serif}.ds-nb{background:#000;color:#fff;border-radius:6px;padding:7px;width:380px;display:flex;flex-direction:column;gap:44px}.ds-ch{display:flex;gap:4px}.ds-c{height:28px;padding:0 9px;display:inline-flex;align-items:center;background:#3a3a3a;border-radius:3px;font:600 12px/1 inherit;letter-spacing:.015em;text-transform:uppercase}.ds-w{background:#fff;color:#000}.ds-nb p{font-size:14px;line-height:1.36;font-weight:500;padding:0 4px 3px}.ds-logo{background:#f1f1f1;color:#0b0b0b;border-radius:6px;width:82px;display:flex;align-items:flex-end;justify-content:center;padding:10px 6px 9px;text-align:center;font:700 11px/1.12 inherit;letter-spacing:.02em;text-transform:uppercase}"
-    },
-    {
-      "name": "Tile",
-      "kind": "card",
-      "refersTo": "tile",
-      "description": "Flat grey text tile with an uppercase label.",
-      "html": "<div class=\"ds-tile\"><span>Rôle</span><p>Architecture · UX/UI · identité produit</p></div>",
-      "css": ".ds-tile{background:#f1f1f1;border-radius:6px;padding:16px 18px 18px;font-family:'Bricolage Grotesque',sans-serif;max-width:320px}.ds-tile span{display:block;font:600 11.5px/1.2 inherit;letter-spacing:.02em;text-transform:uppercase;color:#575757;margin-bottom:8px}.ds-tile p{font-size:16px;font-weight:500;line-height:1.4;color:#0b0b0b}"
+      "description": "Black box of chips, one sentence and the switch, beside the grey logo tile (a shell of Fadiouth on the site).",
+      "html": "<div class=\"ds-hd\"><div class=\"ds-nb\"><div class=\"ds-ch\"><span class=\"ds-c\">Projets</span><span class=\"ds-c\">Parcours</span><span class=\"ds-c ds-w\">Contact</span></div><p>Je conçois des produits intuitifs pour les utilisateurs et clairs pour les développeurs.</p></div><div class=\"ds-logo\">Antoine<br>Diokh</div></div>",
+      "css": ".ds-hd{display:flex;gap:8px;font-family:'Bricolage Grotesque',sans-serif}.ds-nb{background:#000;color:#fff;border-radius:6px;padding:7px 7px 3px;width:376px;box-sizing:border-box}.ds-ch{display:flex;gap:4px}.ds-c{height:28px;padding:0 9px;display:inline-flex;align-items:center;background:#3a3a3a;border-radius:3px;font-size:12px;font-weight:600;letter-spacing:.015em;text-transform:uppercase}.ds-w{background:#fff;color:#000}.ds-nb p{font-size:14px;line-height:1.36;font-weight:500;margin:0;padding:26px 4px 10px;max-width:36ch}.ds-logo{background:#f1f1f1;color:#0b0b0b;border-radius:6px;width:82px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;padding:10px 6px 9px;text-align:center;font-size:12px;font-weight:700;line-height:1.12;letter-spacing:.015em;text-transform:uppercase}"
     },
     {
       "name": "Lenticular Card",
       "kind": "custom",
       "refersTo": "lenti-card",
-      "description": "Two aligned images; the second shows through a 6px striped mask as the card tilts. Hover to tilt here.",
+      "description": "Two aligned images; the second shows through 6px vertical slats as the card tilts. Hover to tilt here.",
       "html": "<div class=\"ds-lenti\"><i class=\"ds-a\"></i><i class=\"ds-b\"></i><span class=\"ds-tag\">Après</span></div>",
-      "css": ".ds-lenti{position:relative;width:300px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#f1f1f1;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42);transform:perspective(1200px) rotateY(0deg);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-lenti i{position:absolute;inset:0}.ds-a{background:linear-gradient(135deg,#1d2f6b,#2f8f9d)}.ds-b{background:linear-gradient(135deg,#c98b3c,#e8c37a);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px)}.ds-lenti:hover{transform:perspective(1200px) rotateY(8deg)}.ds-lenti:hover .ds-b{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px)}.ds-tag{position:absolute;left:10px;top:10px;background:#000;color:#fff;border-radius:3px;padding:5px 7px 4px;font:600 11px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;text-transform:uppercase}"
+      "css": ".ds-lenti{position:relative;width:300px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#f1f1f1;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42);transform:perspective(1200px) rotateY(0deg);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.16,1,.3,1)}.ds-lenti i{position:absolute;inset:0}.ds-a{background:linear-gradient(135deg,#1d2f6b,#2f8f9d)}.ds-b{background:linear-gradient(135deg,#c98b3c,#e8c37a);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 0px,transparent 0px 6px)}.ds-lenti:hover{transform:perspective(1200px) rotateY(8deg)}.ds-lenti:hover .ds-b{-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px);mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 6px)}.ds-tag{position:absolute;left:10px;top:10px;background:#000;color:#fff;border-radius:3px;padding:5px 7px 4px;font:600 12px/1 'Bricolage Grotesque',sans-serif;letter-spacing:.015em;text-transform:uppercase}"
     },
     {
-      "name": "Night Fact Tile",
+      "name": "Reasoning Lines",
+      "kind": "custom",
+      "refersTo": "logic",
+      "description": "Finding, decision, intention as three lines; the decision is highlighted in sun. No box.",
+      "html": "<dl class=\"ds-lg\"><div><dt>Constat</dt><dd>Chaque composant avait ses couleurs, formats et libellés.</dd></div><div><dt>Choix</dt><dd>Un socle partagé : en-tête, formats, palette, survol, vue tableau.</dd></div><div><dt>Intention</dt><dd>Passer d’un graphique à l’autre sans réapprendre à lire.</dd></div></dl>",
+      "css": ".ds-lg{display:grid;gap:14px;max-width:640px;margin:0;font-family:'Bricolage Grotesque',sans-serif;color:#0b0b0b}.ds-lg div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:20px;align-items:baseline}.ds-lg dt{justify-self:start;font-size:16px;font-weight:600;color:#575757}.ds-lg dd{margin:0;font-size:20px;font-weight:500;line-height:1.35}.ds-lg div:nth-child(2) dt{margin-left:-8px;padding:2px 8px;border-radius:3px;background:#f6c445;color:#000}"
+    },
+    {
+      "name": "Process Route",
+      "kind": "custom",
+      "refersTo": "process",
+      "description": "Four steps on night, joined by the sun arcs of the home map; the last stop is sun.",
+      "html": "<div class=\"ds-nt\"><ol class=\"ds-pr\"><li><h3>Observer</h3><p>Relever ce qui gêne la lecture.</p></li><li><h3>Concevoir</h3><p>Repos, survol et documentation.</p></li><li><h3>Itérer</h3><p>Intégrer les retours.</p></li></ol></div>",
+      "css": ".ds-nt{background:#000;color:#fff;padding:72px 24px 28px;font-family:'Bricolage Grotesque',sans-serif}.ds-pr{--g:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g);margin:0;padding:0;list-style:none}.ds-pr li{position:relative;padding-top:26px}.ds-pr li::before{content:'';position:absolute;z-index:1;left:0;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #000}.ds-pr li:last-child::before{background:#f6c445}.ds-pr li:not(:last-child)::after{content:'';position:absolute;box-sizing:border-box;left:6px;top:-46px;width:calc(100% + var(--g));height:46px;border:2px solid #f6c445;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}.ds-pr h3{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}.ds-pr p{margin:0;font-size:16px;line-height:1.45;color:#b8b8b8}"
+    },
+    {
+      "name": "Capture with Zoom Icon",
       "kind": "card",
-      "refersTo": "night",
-      "description": "Translucent white tile on a black night chapter, with a sun step number.",
-      "html": "<div class=\"ds-night\"><div class=\"ds-nt\"><h3><span>01</span>Diagnostic</h3><p>Captures et inventaire de l'existant.</p></div></div>",
-      "css": ".ds-night{background:#000;padding:24px;font-family:'Bricolage Grotesque',sans-serif}.ds-nt{background:rgba(255,255,255,.09);border-radius:6px;padding:16px 18px 20px;color:#fff;max-width:260px}.ds-nt h3{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:0 0 6px}.ds-nt h3 span{color:#f6c445;margin-right:.3em;font-variant-numeric:tabular-nums}.ds-nt p{font-size:14.5px;color:#cfcfcf;line-height:1.45;margin:0}"
+      "refersTo": "zoom-chip",
+      "description": "A capture floating on its ground. The icon always says that a click enlarges; it turns sun on hover and focus.",
+      "html": "<a class=\"ds-fr\" href=\"#\" aria-label=\"Agrandir\"><i></i><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7\"/></svg></a>",
+      "css": ".ds-fr{position:relative;display:block;width:320px;aspect-ratio:1.52;border-radius:10px;overflow:hidden;background:linear-gradient(#1f4f86,#0f2c52);box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 44px -18px rgba(0,0,0,.42);cursor:zoom-in}.ds-fr i{position:absolute;inset:14% 12%;background:#fff;border-radius:4px}.ds-fr svg{position:absolute;right:10px;bottom:10px;box-sizing:content-box;padding:6.5px;border-radius:3px;background:#000;color:#fff;transition:background .3s cubic-bezier(.16,1,.3,1)}.ds-fr:hover svg,.ds-fr:focus-visible svg{background:#f6c445;color:#000}.ds-fr:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "The Card Held to the Light",
-    "overview": "**Creative North Star: \"The Card Held to the Light\"**\n\nA white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a \"before\" shows through the \"after\". The page alternates white paper with full-bleed black night chapters and quiet grey tiles. All chrome is greyscale; colour arrives only through imagery (souwère reverse-glass paintings, Saint-Louis ocean indigo, Lompoul dune ochre) and one sun-yellow accent.\n\nOne typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights. Furniture is small uppercase labels in black boxes and grey chips. Depth is a single soft lift shadow under cards and media. Wolof touches (loader \"Nanga def ?\", footer \"Jërëjëf\", \"teranga\" in the about copy) tie the voice to Senegal; they stay brief and are marked `lang=\"wo\"`.",
+    "overview": "**Creative North Star: \"The Card Held to the Light\"**\n\nA white-paper portfolio where the work is an object you handle, not a thumbnail you scan. A Black hand rises from the bottom of the first viewport with a lenticular card on its fingertip; tilt the card and day turns to night, or a \"before\" shows through the \"after\". The page alternates white paper with full-bleed black night chapters. The interface is greyscale; colour arrives through imagery and one sun-yellow accent.\n\nThe imagery comes from one real place: Joal-Fadiouth, on Senegal's Petite Côte, where Antoine is from, and the Serer of the Sine. The island of shells, its wooden bridge and its granaries on stilts, the shell gatherers of the mangrove, the wrestlers and their drums, the creeks (bolongs) as a map, and Antoine himself painted as a Bour Sine, king of the Sine. Everything is drawn in the manner of Senegalese reverse-glass painting, with a border of shells. Short touches of Wolof (loader \"Nanga def ?\", footer \"Jërëjëf\") are marked `lang=\"wo\"`; the loader counts to 221, Senegal's dialling code.\n\nOne typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked display lines that write themselves letter by letter on scroll, and the same family at text weights.",
     "keyCharacteristics": [
-      "White paper, true black night chapters, cool grey tiles; light and dark themes from one token set.",
+      "White paper and true black night chapters; light and dark themes from one token set.",
       "Colour only from imagery, plus the sun accent.",
-      "One family, display at 700 / −0.04em / ~0.9 line-height.",
-      "Lenticular tilt card as the signature object, on home and both case studies.",
-      "Scroll-linked motion everywhere, with complete reduced-motion fallbacks."
+      "One family, four title steps, four text sizes.",
+      "Lenticular tilt card as the signature object, on the home page and both case studies.",
+      "Content sits on the page: no grid of boxes around text.",
+      "Scroll-linked motion, with complete reduced-motion fallbacks and a full simple view."
     ],
     "rules": [
       {
         "name": "The Colour-From-Art Rule",
-        "body": "Interface surfaces are greyscale. Hue enters only through imagery (souwère paintings, indigo ocean and ochre dune grounds behind captures) and the sun accent.",
+        "body": "Surfaces are greyscale. Hue enters through imagery and the sun accent only.",
         "section": "colors"
       },
       {
@@ -334,36 +445,46 @@
         "section": "colors"
       },
       {
+        "name": "The Yellow Means Something Rule",
+        "body": "Sun marks a path, a decision or a response to the pointer. It never decorates and never fills a large area.",
+        "section": "colors"
+      },
+      {
         "name": "The One Family Rule",
-        "body": "Every line on the site is Bricolage Grotesque. Other faces appear only inside the menu's font sampler, which re-sets the home headline on demand and must survive.",
+        "body": "Every line is Bricolage Grotesque. Other faces appear only in the menu's font sampler, which re-sets the name on demand and must survive, and in the simple view.",
         "section": "typography"
       },
       {
-        "name": "The Display Recipe Rule",
-        "body": "Any display line is 700, −0.04em, line-height 0.9–0.98. Do not set display at lighter weights or looser tracking.",
+        "name": "The Four Steps Rule",
+        "body": "A title takes one of the four `--t` tokens. No new clamp.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Heading Rule",
+        "body": "Headings are one colour, without a final period, and nothing sits above them.",
         "section": "typography"
       },
       {
         "name": "The Held Object Rule",
-        "body": "Only things that read as physical objects get `--lift`. Text tiles stay flat.",
+        "body": "Only physical objects get `--lift`, and nothing rises on hover.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** use the tokens in `site.css` (`var(--ink)`, `var(--tile)`, `var(--r)`, `var(--lift)`) so light and dark both work.",
-      "**Do** set every display line at 700, −0.04em, ~0.9 line-height, and mark section headings `data-wave`.",
-      "**Do** keep colour in the imagery; use `--sun` only for small signals (selection, route, active dot, step numbers, bullets).",
-      "**Do** present captures on plain generated grounds with the grey matte for \"before\" and full bleed for \"after\".",
-      "**Do** give every new string FR and EN versions on the home page, and a reduced-motion fallback for any new motion.",
-      "**Do** keep copy short: one-sentence ledes, labels in a few words."
+      "**Do** use the tokens (`var(--ink)`, `var(--t2)`, `var(--r)`, `var(--lift)`) so that light and dark both work.",
+      "**Do** show a rule or a decision with the real thing: a capture, a close-up, a drawn tree, a swatch.",
+      "**Do** draw every new image from Joal-Fadiouth, the Sine or Senegal, in the reverse-glass manner, and record it in `.impeccable/provenance.md`.",
+      "**Do** give every home-page string its FR and EN versions, every motion a reduced-motion fallback, and every new block a check in the simple view.",
+      "**Do** keep copy short: one sentence under a heading, labels in a few words.",
+      "**Do** use hover and focus to say something (where it leads, that it enlarges)."
     ],
     "donts": [
-      "**Don't** name the AI tools used for images on any page (provenance lives in `.impeccable/provenance.md` only).",
-      "**Don't** show or describe the charts' dark mode in the Dataviz case study.",
-      "**Don't** put captures in device mockups (laptop, phone frames).",
-      "**Don't** introduce a second typeface outside the font sampler, or colour fills on chrome.",
-      "**Don't** add `--lift` to flat text tiles, or hard offset shadows anywhere.",
-      "**Don't** add eyebrow/kicker labels above headings; labels belong in tiles, tags and chips."
+      "**Don't** name the AI tools used for images on any page.",
+      "**Don't** show or describe the charts' dark mode in the Dataviz study: chart images stay light in both themes.",
+      "**Don't** put captures in device mockups.",
+      "**Don't** wrap text in grids of tiles, number the steps as decoration, or set icons above headings.",
+      "**Don't** use middots or long dashes as separators, translucent blurred panels, two-tone headings, or labels above headings.",
+      "**Don't** put a lift, a scale or a tilt on hover, except on the lenticular card, whose tilt is its content."
     ]
   }
 }

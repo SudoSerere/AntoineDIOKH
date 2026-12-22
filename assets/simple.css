@@ -1,0 +1,154 @@
+/* Antoine Diokh : affichage simple
+   Même contenu, autre feuille de style : elle remplace site.css et case.css, elle ne s'y ajoute pas.
+   Une colonne, grands caractères, contraste maximal, aucun décor, aucun mouvement. Tout est en rem :
+   la taille suit le réglage du navigateur. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#ffffff;--ink:#0b0b0b;--sun:#f6c445;color-scheme:light}
+html.dark{--paper:#0b0b0b;--ink:#ffffff;color-scheme:dark}
+html{font-size:125%;-webkit-text-size-adjust:100%}
+body{max-width:48rem;margin:0 auto;padding:1.25rem 1.25rem 4rem;background:var(--paper);color:var(--ink);font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',Verdana,sans-serif;font-size:1rem;font-weight:400;line-height:1.6;overflow-wrap:break-word}
+
+/* ── texte ── */
+p,li,dd,blockquote,figcaption,.util{max-width:36rem}
+p+p{margin-top:1em}
+h1,h2,h3,h4{line-height:1.2;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(1.8rem,1.2rem + 3vw,2.7rem);line-height:1.12}
+h2{font-size:clamp(1.5rem,1.15rem + 1.7vw,2.05rem);margin-bottom:1rem}
+h3{font-size:1.3rem;margin:2rem 0 .5rem}
+h4{font-size:1.1rem;margin:1.5rem 0 .25rem}
+em,i{font-style:normal}
+b,strong{font-weight:700}
+code{font:inherit}
+ul,ol{padding-left:1.3rem}
+li{margin-top:.5rem}
+dt{margin-top:1rem;font-weight:700}
+img{display:block;max-width:100%;height:auto;border-radius:.4rem}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── liens, boutons, repère du clavier ── */
+a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.chip,.switch,.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:.4rem;font-weight:700;line-height:1.25}
+.btn,.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btn{margin-top:1.25rem;text-decoration:none}
+.btn:hover{text-decoration:underline;text-decoration-thickness:3px}
+.ulink{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font-weight:700;overflow-wrap:anywhere}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:.2rem}
+:is(a,button,summary):focus-visible{background:var(--sun);color:#000}
+.lenti:focus-visible,.frame:focus-visible{background:none;color:var(--ink)}
+.ulink[target=_blank]::after,.btn[target=_blank]::after,.facts a::after{content:" (nouvel onglet)";font-weight:400}
+:lang(en) .ulink[target=_blank]::after,:lang(en) .btn[target=_blank]::after{content:" (new tab)"}
+:is(.ulink,.btn,.facts a)[target=_blank] .icon{display:none}
+.skip{position:fixed;left:1rem;top:-10rem;z-index:9;padding:.7rem 1rem;background:var(--sun);color:#000;font-weight:700}
+.skip:focus{top:1rem}
+
+/* ── interrupteur ── */
+.switch .icon{display:none}
+.switch i{position:relative;width:3.1rem;height:1.7rem;border:2px solid;border-radius:1rem;flex:none}
+.switch i::before{content:'';position:absolute;left:.18rem;top:50%;border:.5rem solid;border-radius:50%;translate:0 -50%}
+.switch[aria-checked=true] i{background:var(--ink)}
+.switch[aria-checked=true] i::before{left:auto;right:.18rem;border-color:var(--paper)}
+.switch[aria-checked=true] i::after{content:'';position:absolute;left:.55rem;top:.26rem;width:.4rem;height:.7rem;border:solid var(--paper);border-width:0 .18rem .18rem 0;rotate:42deg}
+.switch:focus-visible i{color:#000}
+
+/* ── haut de page : interrupteur, navigation, titre, présentation ── */
+.hero{display:grid;gap:1.25rem 2.5rem;align-items:start}
+.hd,.navbox{display:contents}
+.switch{order:1;justify-self:start}
+.chips{order:2;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.hero-h{order:3;margin-top:1.5rem}
+.navbox-p{order:4;font-size:1.1rem}
+.stage{order:5}
+/* le nom du projet reste lu par les lecteurs d'écran : la phrase d'après le redit à l'écran */
+.hero-t .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-t br{display:none}
+/* libellé fixe « Thème sombre » : la lune reste, le bouton se remplit quand il est actif */
+.chip .i-sun{display:none}
+
+/* ── chapitres ── */
+.night,main>section,.ch{margin-top:3.5rem;padding-top:2.25rem;border-top:3px solid var(--ink)}
+.duo,.lift{display:block}
+.head,.ai-h{margin-bottom:1rem}
+:is(.head,.ai-h) :is(h2,h3){margin-bottom:.35rem}
+:is(.head,.ai-h,.board-h,.tree-h) .mono{display:block}
+.proof,.fine{margin-top:1rem}
+.lede,.summary,.night-p{font-size:1.1rem}
+.panel h3,.about-v,.compare,.solo,.trees,.gains,.rules,.process,.family,.pal,.ai,.iter,.board{margin-top:2rem}
+.stack,.q-row,.more,.panel>ul,.process,.rules,.sw8{list-style:none;padding:0}
+.stack>li,.q-row>li,.more>li{margin-top:3rem}
+.lenti+:is(h3,p){margin-top:1rem}
+.work-l,.cta-a{display:flex;flex-wrap:wrap;align-items:end;gap:0 1.5rem}
+.lenti,.frame{display:block}
+.lenti img,.frame img{width:100%;border:1px solid var(--ink)}
+.hero:not(.wide) .stage .lenti img,.about-i .lenti img{border:0}
+.about-i .lenti{display:grid;gap:1rem}
+.about-i .lenti .l-b{display:block}
+.about-p{margin-top:1.5rem}
+
+/* parcours : la carte devient une ligne de villes, et tout est déplié */
+.map-art{margin-top:1.25rem}
+.dots{display:flex;flex-wrap:wrap;gap:0 .5rem;padding:0;list-style:none;font-weight:700}
+.dot{margin:0}
+.dot+.dot::before{content:"→ "}
+.panel li{margin-top:1.25rem}
+.panel details li{margin-top:.35rem}
+.panel details ul{margin-top:.5rem}
+.panel :is(b,.yr){display:block}
+.panel b{font-size:1.1rem;line-height:1.3}
+summary{display:block;pointer-events:none;list-style:none}
+summary::-webkit-details-marker{display:none}
+li ul{list-style:disc}
+.cert{margin-top:1.25rem}
+
+/* témoignages, figures, études de cas */
+blockquote{font-size:1.1rem}
+.q-row figcaption :is(b,span){display:block}
+figure+figure{margin-top:2rem}
+figcaption{margin-top:.6rem}
+/* « Avant : … » s'annonce au-dessus de l'image */
+.compare figure,.iter figure,.solo{display:flex;flex-direction:column}
+:is(.compare,.iter) figcaption,.solo figcaption{order:-1;margin:0 0 .6rem}
+.tag{font-weight:700}
+.tag:not(:only-child)::after{content:"\00a0: "}
+.frame::after{content:attr(aria-label);display:flex;align-items:center;min-height:2.75rem;font-weight:700}
+.gains div,.logic div,.board-g>div,.tree-p,.pal-row{margin-top:1.5rem}
+.rules li{display:flex;flex-direction:column;margin-top:2.5rem}
+.rules img{order:1;width:100%;border:1px solid var(--ink);margin-top:.75rem}
+.rules b{font-size:1.1rem}
+.rules b,.gains b,.util b,.tree b,.threads :is(b,span,em){display:block}
+.tree-h b,.board-h b{display:block;font-size:1.3rem;line-height:1.3}
+.process .n{margin-right:.4em}
+.util,.prompt{margin-top:1.25rem}
+.prompt .mono,.board-g em{display:block;font-weight:700}
+.flow{margin-top:1.25rem}
+.sw8 li{display:flex;align-items:center;gap:1rem}
+.sw8 i{width:3rem;height:2.4rem;border:2px solid var(--ink);border-radius:.3rem;flex:none}
+.sw8 span{font-weight:700}
+
+/* ── pied de page ── */
+.ft{margin-top:3.5rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.ft .logo{display:inline-flex;align-items:center;gap:.8rem;min-height:3rem;font-weight:700}
+.ft .logo img{width:3.4rem}
+.ft .logo br{display:none}
+.ft .logo span::first-line{word-spacing:.1em}
+.ft-cols{display:grid;gap:1.5rem;margin:1.5rem 0}
+.ft-cols h2{font-size:1.1rem;margin:0}
+.ft-cols .ulink{display:flex}
+.ft-b span{display:block}
+.ft-b span span{display:inline}
+
+/* ce qui n'est que décor, effet ou doublon : en dernier, pour passer devant les règles au-dessus */
+.mini,.menu,.loader,.hand,.hint,.wordmark,.hero-sub,.hd .logo,[data-menu],.map-art img,.route,summary .icon,.card,.wild,.shore,.l-b,.l-sheen,.l-tag,.sw,.short,.fx{display:none}
+
+@media (min-width:48rem){
+  .hero:not(.wide){grid-template-columns:minmax(0,1fr) 13.5rem;grid-template-rows:auto auto auto 1fr}
+  .hero:not(.wide)>*,.hero:not(.wide) :is(.switch,.chips){grid-column:1/-1}
+  .hero:not(.wide) :is(.hero-h,.navbox-p){grid-column:1}
+  .hero:not(.wide) .stage{grid-column:2;grid-row:3/5;margin-top:1.5rem}
+  .about-i .lenti{grid-template-columns:1fr 1fr}
+  .ft-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:47.99rem){
+  .hero:not(.wide) .stage{display:none}
+}

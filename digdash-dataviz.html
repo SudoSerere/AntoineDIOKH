@@ -3,52 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DigDash Dataviz, refonte des 37 composants de visualisation du logiciel de BI DigDash. Étude de cas d'Antoine Diokh.">
-<title>DigDash Dataviz — Étude de cas · Antoine Diokh</title>
-<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<meta name="description" content="DigDash Dataviz, refonte des 37 composants de visualisation du logiciel de BI DigDash. Étude de cas d’Antoine Diokh.">
+<title>Étude de cas DigDash Dataviz, Antoine Diokh</title>
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0d0d0d'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <meta property="og:type" content="article">
-<meta property="og:title" content="DigDash Dataviz, 37 graphiques — Antoine Diokh">
+<meta property="og:title" content="DigDash Dataviz, 37 graphiques. Antoine Diokh">
 <meta property="og:description" content="Refonte des 37 graphiques du logiciel DigDash autour de règles communes.">
 <meta property="og:url" content="https://sudoserere.github.io/AntoineDIOKH/digdash-dataviz.html">
 <meta property="og:image" content="https://sudoserere.github.io/AntoineDIOKH/assets/digdash-dataviz/cover.jpg">
 <link rel="preload" as="image" href="assets/digdash-dataviz/lenti-apres.jpg">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/case.css">
+<link rel="icon" type="image/png" href="assets/home/icone.png">
+<link rel="stylesheet" href="assets/site.css" data-std>
+<link rel="stylesheet" href="assets/case.css" data-std>
+<link rel="stylesheet" href="assets/simple.css" media="not all" data-simple>
+<script>
+/* affichage simple : une autre feuille de style sur le même contenu, choisie avant le premier affichage */
+function adSimple(on){
+  var d=document,f=d.getElementById('font-simple');
+  d.documentElement.classList.toggle('simple',on);
+  d.querySelectorAll('[data-std]').forEach(function(s){s.media=on?'not all':'all'});
+  d.querySelector('link[data-simple]').media=on?'all':'not all';
+  if(on&&!f){f=d.createElement('link');f.id='font-simple';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap';d.head.appendChild(f)}
+}
+try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
+</script>
 </head>
 <body class="dv">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-ret" viewBox="0 0 24 24"><path d="M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4"/></symbol>
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9 7h8v8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.1A8.7 8.7 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-curve" viewBox="0 0 24 24"><path d="M4 4c8 0 14 5 14 14M14 15l4 4 4-4"/></symbol>
 </svg>
 
+<a class="skip" href="#intro">Aller au contenu</a>
 <div class="mini" id="mini"><a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a><a class="chip hl" href="index.html#contact">Contact</a></div>
 
 <main>
 <div class="lift">
 <section class="hero wide" id="top" aria-labelledby="titre">
   <div class="hero-h">
-  <h1 class="hero-t" id="titre"><span class="sr">DigDash Dataviz, étude de cas. </span>Lire un graphique<br>sans l’ouvrir</h1>
-  <p class="hero-sub caps">Étude de cas · Logiciel DigDash BI · 2026</p>
+  <h1 class="hero-t" id="titre"><span class="sr">DigDash Dataviz, étude de cas. </span>Lire un graphique <br>sans l’ouvrir</h1>
+  <p class="hero-sub note">Étude de cas, logiciel DigDash BI, 2026</p>
   </div>
   <div class="hd">
     <div class="navbox">
-      <nav class="chips" aria-label="Navigation de l'étude">
+      <button class="switch" type="button" role="switch" aria-checked="false" data-simple-btn><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Affichage simple</span><i aria-hidden="true"></i></button>
+      <nav class="chips" aria-label="Navigation de l’étude">
         <a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a>
         <a class="chip wide-only" href="#decisions">Décisions</a>
         <a class="chip wide-only" href="#processus">Processus</a>
         <a class="chip hl" href="index.html#contact">Contact</a>
-        <button class="chip sq" type="button" data-theme-btn aria-pressed="false" aria-label="Mode sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
+        <button class="chip sq" type="button" data-theme-btn aria-pressed="false" aria-label="Thème sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span class="long">Thème sombre</span></button>
       </nav>
-      <p class="navbox-p"><strong>Étude de cas · Logiciel DigDash BI · 2026.</strong> Refonte des 37 graphiques du logiciel autour de règles communes.</p>
+      <p class="navbox-p"><strong>Étude de cas, logiciel DigDash BI, 2026.</strong> Refonte des 37 graphiques du logiciel autour de règles communes.</p>
     </div>
-    <a class="logo" href="index.html" aria-label="Antoine Diokh, accueil"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+    <a class="logo" href="index.html" aria-label="Antoine Diokh, accueil"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   </div>
   <div class="stage" data-tilt-zone>
     <div class="lenti" data-lenti data-idle data-flip="neg" aria-label="Carte avant/après : touchez-la pour revoir l’ancien graphique">
@@ -58,15 +75,15 @@
     </div>
     <img class="hand" src="assets/home/main.webp" srcset="assets/home/main-s.webp 400w, assets/home/main.webp 668w" sizes="300px" width="668" height="1500" alt="">
   </div>
-  <p class="hint caps"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span>Inclinez la carte : l’ancien graphique réapparaît</span></p>
+  <p class="hint note"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span>Inclinez la carte : l’ancien graphique réapparaît</span></p>
   <p class="wordmark" aria-hidden="true">Dataviz</p>
 </section>
 
-<section class="night" aria-labelledby="intro-t">
+<section class="night" id="intro" aria-labelledby="intro-t">
   <h2 class="wave" id="intro-t" data-wave>Chaque graphique avait évolué seul</h2>
   <p class="night-p">J’ai redessiné les 37 composants autour de règles communes, pour qu’un tableau de bord se lise d’un coup d’œil.</p>
   <dl class="facts" aria-label="Repères du projet">
-    <div><dt class="mono">Rôle</dt><dd>Audit · UX/UI · data visualisation</dd></div>
+    <div><dt class="mono">Rôle</dt><dd>Audit, UX/UI, data visualisation</dd></div>
     <div><dt class="mono">Périmètre</dt><dd>37 composants en 5 familles</dd></div>
     <div><dt class="mono">Livrables</dt><dd>Maquettes Figma, palette, références D3.js</dd></div>
     <div><dt class="mono">Statut</dt><dd>Itération 1, après retours des développeurs</dd></div>
@@ -76,44 +93,44 @@
 
 
   <section class="ch" id="decisions" aria-labelledby="sys-title">
-    <div class="head"><h2 class="wave" data-wave id="sys-title">Une règle, <em>trente-sept graphiques.</em></h2><span class="mono">Comparaison · cartes · tableaux · indicateurs · divers</span></div>
-    <p class="summary">Les mêmes défauts revenaient partout : ils appelaient des règles communes, pas des retouches au cas par cas.</p>
+    <div class="head"><h2 class="wave" data-wave id="sys-title">Une règle, trente-sept graphiques</h2><span class="mono">Comparaison, cartes, tableaux, indicateurs, divers</span></div>
+    <p class="summary">Les mêmes défauts revenaient partout : ils appelaient des règles communes, pas des retouches au cas par cas.</p>
     <dl class="logic">
       <div><dt>Constat</dt><dd>Chaque composant avait ses couleurs, formats et libellés.</dd></div>
-      <div><dt>Choix</dt><dd>Un socle partagé : en-tête, formats, palette, survol, vue tableau.</dd></div>
+      <div><dt>Choix</dt><dd>Un socle partagé : en-tête, formats, palette, survol, vue tableau.</dd></div>
       <div><dt>Intention</dt><dd>Passer d’un graphique à l’autre sans réapprendre à lire.</dd></div>
     </dl>
-    <ol class="rules" aria-label="Règles communes">
-      <li><b>Titre et filtres lisibles</b>On sait ce qu’on regarde sans ouvrir la configuration.</li>
-      <li><b>Libellés horizontaux</b>Faute de place, le graphique défile.</li>
-      <li><b>Nombres à la bonne échelle</b>« 300 k » plutôt que « 300 000,00 ».</li>
-      <li><b>Des repères, pas tous les chiffres</b>Maximum, minimum et moyenne.</li>
-      <li><b>La couleur n’est jamais seule</b>Un signe, une icône ou un libellé la double.</li>
-      <li><b>Les chiffres exacts en un clic</b>Vue tableau et infobulle.</li>
-    </ol>
+    <ul class="rules" aria-label="Règles communes">
+      <li><img src="assets/digdash-dataviz/regle-titre.webp" width="800" height="450" alt="Gros plan : titre « Chiffre d’affaires par famille », total et filtres Date, Famille, Produit" loading="lazy"><b>Titre et filtres lisibles</b>On sait ce qu’on regarde sans ouvrir la configuration.</li>
+      <li><img src="assets/digdash-dataviz/regle-libelles.webp" width="800" height="450" alt="Gros plan : les noms Sport &amp; loisir, Multimédia, Puériculture et Viande écrits à plat sous leurs colonnes" loading="lazy"><b>Libellés horizontaux</b>Faute de place, le graphique défile.</li>
+      <li><img src="assets/digdash-dataviz/regle-echelle.webp" width="800" height="450" alt="Gros plan : axe gradué 200 k, 300 k, 400 k et valeur 323 k" loading="lazy"><b>Nombres à la bonne échelle</b>« 300 k » plutôt que « 300 000,00 ».</li>
+      <li><img src="assets/digdash-dataviz/regle-reperes.webp" width="800" height="450" alt="Gros plan : la moyenne de 185 k en pointillé et le minimum de 48 k" loading="lazy"><b>Des repères, pas tous les chiffres</b>Maximum, minimum et moyenne.</li>
+      <li><img src="assets/digdash-dataviz/regle-couleur.webp" width="800" height="450" alt="Gros plan : une hausse bleue marquée +57 k, une baisse orange marquée −38 k" loading="lazy"><b>La couleur n’est jamais seule</b>Un signe, une icône ou un libellé la double.</li>
+      <li><img src="assets/digdash-dataviz/regle-exact.webp" width="800" height="450" alt="Gros plan : infobulle Entrée, 253 000, 9,8 % du total, rang 3 sur 14" loading="lazy"><b>Les chiffres exacts en un clic</b>Vue tableau et infobulle.</li>
+    </ul>
   </section>
 
   <section class="ch" aria-labelledby="col-title">
-    <div class="head"><h2 class="wave" data-wave id="col-title">Comparer des hauteurs, <em>pas des aplats.</em></h2><span class="mono">Comparaison · Colonnes</span></div>
-    <p class="summary">Le modèle des autres graphiques : les règles y ont été posées.</p>
+    <div class="head"><h2 class="wave" data-wave id="col-title">Comparer des hauteurs, pas des aplats</h2><span class="mono">Comparaison : colonnes</span></div>
+    <p class="summary">Le modèle des autres graphiques : les règles y ont été posées.</p>
     <div class="compare ba">
-      <figure><a class="frame" href="assets/digdash-dataviz/colonnes-avant.jpg" target="_blank" aria-label="Agrandir l'ancien graphique en colonnes"><img src="assets/digdash-dataviz/colonnes-avant.jpg" alt="Ancien graphique en colonnes : blocs bleu marine collés, libellés inclinés, axe en 400 000,00" loading="lazy" width="958" height="642"></a><figcaption><span class="tag">Avant</span><span>Ordre alphabétique, libellés inclinés, décimales.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-dataviz/colonnes-avant.jpg" target="_blank" aria-label="Agrandir l’ancien graphique en colonnes"><img src="assets/digdash-dataviz/colonnes-avant.jpg" alt="Ancien graphique en colonnes : blocs bleu marine collés, libellés inclinés, axe en 400 000,00" loading="lazy" width="958" height="642"></a><figcaption><span class="tag">Avant</span><span>Ordre alphabétique, libellés inclinés, décimales.</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-dataviz/colonnes-apres.jpg" target="_blank" aria-label="Agrandir le nouveau graphique en colonnes"><img src="assets/digdash-dataviz/colonnes-apres.jpg" alt="Nouveau graphique en colonnes : tri par valeur, colonnes fines, moyenne en pointillé et filtres lisibles" loading="lazy" width="2400" height="1156"></a><figcaption><span class="tag after">Après</span><span>Tri par valeur, repères min, max et moyenne.</span></figcaption></figure>
     </div>
-    <figure class="solo wide"><a class="frame" href="assets/digdash-dataviz/colonnes-survol.jpg" target="_blank" aria-label="Agrandir le survol du graphique en colonnes"><img src="assets/digdash-dataviz/colonnes-survol.jpg" alt="Survol de la colonne Entrée : les autres colonnes s’estompent, l’infobulle donne 253 000, 9,8 % du total, rang 3 sur 14" loading="lazy" width="2400" height="1156"></a><figcaption><span class="tag after">Survol</span><span>Valeur exacte, part du total et rang au survol.</span></figcaption></figure>
+    <figure class="solo wide"><a class="frame" href="assets/digdash-dataviz/colonnes-survol.jpg" target="_blank" aria-label="Agrandir le survol du graphique en colonnes"><img src="assets/digdash-dataviz/colonnes-survol.jpg" alt="Survol de la colonne Entrée : les autres colonnes s’estompent, l’infobulle donne 253 000, 9,8 % du total, rang 3 sur 14" loading="lazy" width="2400" height="1156"></a><figcaption><span class="tag after">Survol</span><span>Valeur exacte, part du total et rang au survol.</span></figcaption></figure>
   </section>
 
   <section class="ch" aria-labelledby="cas-title">
-    <div class="head"><h2 class="wave" data-wave id="cas-title">Le sens d’une variation <em>sans lire l’axe.</em></h2><span class="mono">Comparaison · Cascade</span></div>
+    <div class="head"><h2 class="wave" data-wave id="cas-title">Le sens d’une variation sans lire l’axe</h2><span class="mono">Comparaison : cascade</span></div>
     <p class="summary">Les cumuls étaient en rouge, comme une alerte. Chaque couleur a désormais un seul rôle.</p>
     <div class="compare ba">
-      <figure><a class="frame" href="assets/digdash-dataviz/cascade-avant.jpg" target="_blank" aria-label="Agrandir l'ancienne cascade"><img src="assets/digdash-dataviz/cascade-avant.jpg" alt="Ancienne cascade : barres bleu marine, cumuls en rouge, libellés inclinés" loading="lazy" width="840" height="670"></a><figcaption><span class="tag">Avant</span><span>Hausses et baisses de la même couleur.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-dataviz/cascade-avant.jpg" target="_blank" aria-label="Agrandir l’ancienne cascade"><img src="assets/digdash-dataviz/cascade-avant.jpg" alt="Ancienne cascade : barres bleu marine, cumuls en rouge, libellés inclinés" loading="lazy" width="840" height="670"></a><figcaption><span class="tag">Avant</span><span>Hausses et baisses de la même couleur.</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-dataviz/cascade-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle cascade"><img src="assets/digdash-dataviz/cascade-apres.jpg" alt="Nouvelle cascade : hausses en indigo, baisses en orange, cumuls en gris ardoise, valeurs signées" loading="lazy" width="2400" height="1192"></a><figcaption><span class="tag after">Après</span><span>Hausses en indigo, baisses en orange, le signe double la couleur.</span></figcaption></figure>
     </div>
   </section>
 
   <section class="ch" aria-labelledby="pal-title">
-    <div class="head"><h2 class="wave" data-wave id="pal-title">Une palette <em>faite pour la donnée.</em></h2><span class="mono">Palette DigDash · V2</span></div>
+    <div class="head"><h2 class="wave" data-wave id="pal-title">Une palette faite pour la donnée</h2><span class="mono">Palette DigDash, V2</span></div>
     <p class="summary">Les couleurs de la marque, recalibrées pour la donnée et testées pour les daltonismes.</p>
     <div class="pal">
       <div class="pal-row">
@@ -158,39 +175,39 @@
         </ul>
       </div>
     </div>
-    <p class="proof"><b>Une couleur, un rôle :</b> un vert ne veut jamais dire à la fois « une série » et « bon résultat ».</p>
+    <p class="proof"><b>Une couleur, un rôle :</b> un vert ne veut jamais dire à la fois « une série » et « bon résultat ».</p>
   </section>
 
   <div class="duo" style="padding:0 var(--pad)">
     <section class="ch" aria-labelledby="map-title">
-      <div class="head"><h2 class="wave" data-wave id="map-title">Une carte <em>qui se lit.</em></h2></div>
+      <div class="head"><h2 class="wave" data-wave id="map-title">Une carte qui se lit</h2></div>
       <p class="summary">Des couleurs sans légende deviennent des tranches nommées.</p>
       <div class="compare">
-        <figure><a class="frame" href="assets/digdash-dataviz/carte-avant.jpg" target="_blank" aria-label="Agrandir l'ancienne carte géographique"><img src="assets/digdash-dataviz/carte-avant.jpg" alt="Ancienne carte des régions : couleurs sans légende, DROM grisés" loading="lazy" width="919" height="692"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
+        <figure><a class="frame" href="assets/digdash-dataviz/carte-avant.jpg" target="_blank" aria-label="Agrandir l’ancienne carte géographique"><img src="assets/digdash-dataviz/carte-avant.jpg" alt="Ancienne carte des régions : couleurs sans légende, DROM grisés" loading="lazy" width="919" height="692"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
         <figure><a class="frame" href="assets/digdash-dataviz/carte-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle carte géographique"><img src="assets/digdash-dataviz/carte-apres.jpg" alt="Nouvelle carte des régions : palette séquentielle indigo, légende par tranches et montants en k" loading="lazy" width="2400" height="1434"></a><figcaption><span class="tag after">Après</span></figcaption></figure>
       </div>
     </section>
     <section class="ch" aria-labelledby="tab-title">
-      <div class="head"><h2 class="wave" data-wave id="tab-title">Le tableau <em>sans la grille.</em></h2></div>
+      <div class="head"><h2 class="wave" data-wave id="tab-title">Le tableau sans la grille</h2></div>
       <p class="summary">Des filets remplacent les blocs marine.</p>
       <div class="compare">
-        <figure><a class="frame" href="assets/digdash-dataviz/tableau-avant.jpg" target="_blank" aria-label="Agrandir l'ancien tableau"><img src="assets/digdash-dataviz/tableau-avant.jpg" alt="Ancien tableau : en-tête en blocs marine et bordure autour de chaque cellule" loading="lazy" width="975" height="698"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
+        <figure><a class="frame" href="assets/digdash-dataviz/tableau-avant.jpg" target="_blank" aria-label="Agrandir l’ancien tableau"><img src="assets/digdash-dataviz/tableau-avant.jpg" alt="Ancien tableau : en-tête en blocs marine et bordure autour de chaque cellule" loading="lazy" width="975" height="698"></a><figcaption><span class="tag">Avant</span></figcaption></figure>
         <figure><a class="frame" href="assets/digdash-dataviz/tableau-apres.jpg" target="_blank" aria-label="Agrandir le nouveau tableau"><img src="assets/digdash-dataviz/tableau-apres.jpg" alt="Nouveau tableau : filets horizontaux, chiffres alignés à droite, colonne triée signalée et total" loading="lazy" width="2400" height="1326"></a><figcaption><span class="tag after">Après</span></figcaption></figure>
       </div>
     </section>
   </div>
 
   <section class="ch" aria-labelledby="gauge-title">
-    <div class="head"><h2 class="wave" data-wave id="gauge-title">La valeur <em>avant l’aiguille.</em></h2><span class="mono">Indicateurs · Jauge</span></div>
+    <div class="head"><h2 class="wave" data-wave id="gauge-title">La valeur avant l’aiguille</h2><span class="mono">Indicateurs : jauge</span></div>
     <p class="summary">Un arc de valeur et trois zones nommées remplacent l’aiguille.</p>
     <div class="compare ba">
-      <figure><a class="frame" href="assets/digdash-dataviz/jauge-avant.jpg" target="_blank" aria-label="Agrandir l'ancienne jauge"><img src="assets/digdash-dataviz/jauge-avant.jpg" alt="Ancienne jauge : aiguille noire et zones vert, jaune, rouge saturées" loading="lazy" width="886" height="619"></a><figcaption><span class="tag">Avant</span><span>Il faut chercher l’aiguille pour situer la valeur.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/digdash-dataviz/jauge-avant.jpg" target="_blank" aria-label="Agrandir l’ancienne jauge"><img src="assets/digdash-dataviz/jauge-avant.jpg" alt="Ancienne jauge : aiguille noire et zones vert, jaune, rouge saturées" loading="lazy" width="886" height="619"></a><figcaption><span class="tag">Avant</span><span>Il faut chercher l’aiguille pour situer la valeur.</span></figcaption></figure>
       <figure><a class="frame" href="assets/digdash-dataviz/jauge-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle jauge"><img src="assets/digdash-dataviz/jauge-apres.jpg" alt="Nouvelle jauge : arc bleu proportionnel à la valeur, zones favorable, vigilance et critique nommées" loading="lazy" width="2400" height="1119"></a><figcaption><span class="tag after">Après</span><span>Le chiffre et sa zone se lisent ensemble.</span></figcaption></figure>
     </div>
   </section>
 
   <section class="ch" id="processus" aria-labelledby="process-title">
-    <div class="head"><h2 class="wave" data-wave id="process-title">De l’audit <em>à l’itération.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="process-title">De l’audit à l’itération</h2></div>
     <p class="summary">Des captures existantes aux composants prêts à intégrer.</p>
     <ol class="process">
       <li><h3><span class="n">1</span>Observer</h3><p>Relever ce qui gêne la lecture.</p></li>
@@ -200,56 +217,56 @@
     </ol>
 
     <aside class="ai" aria-labelledby="ai-title">
-      <div class="ai-h"><h3 id="ai-title">L’IA dans la boucle UX.</h3><span class="mono">Assistant IA · Figma · D3.js</span></div>
+      <div class="ai-h"><h3 id="ai-title">L’IA dans la boucle UX</h3><span class="mono">Assistant IA, Figma, D3.js</span></div>
       <p>L’IA a servi à auditer, documenter et vérifier, reliée au fichier Figma.</p>
-      <div class="prompt"><span class="mono">Consigne reproductible</span><p>« Compare la capture et la maquette, nomme chaque changement et son bénéfice en une phrase. »</p></div>
+      <div class="prompt"><span class="mono">Consigne reproductible</span><p>« Compare la capture et la maquette, nomme chaque changement et son bénéfice en une phrase. »</p></div>
       <ol class="flow" aria-label="Workflow UX assisté par l’IA"><li>Captures de l’existant</li><li>Audit assisté</li><li>Règles et maquettes Figma</li><li>Annotations rédigées</li><li>Contrôle de la palette</li><li>Synthèse des retours</li></ol>
       <div class="board" aria-label="Où l’IA est intervenue">
-        <div class="board-h"><b>Où l’IA est intervenue</b><span class="mono">Proposition par l’IA · relue avant usage</span></div>
+        <div class="board-h"><b>Où l’IA est intervenue</b><span class="mono">Proposition par l’IA, relue avant usage</span></div>
         <div class="board-g">
-          <div><h4>Documenter</h4><p>Un tableau « Ce qui change » par maquette, relu et resserré.</p><em>Fichier Figma · 37 composants</em></div>
-          <div><h4>Vérifier</h4><div class="sw" aria-hidden="true"><i style="background:#2c4bc4"></i><i style="background:#f06a22"></i><i style="background:#1aa6b3"></i><i style="background:#9a3db9"></i></div><p>Palette testée : contraste et daltonismes.</p><em>Distance entre voisines ≥ 8</em></div>
-          <div><h4>Synthétiser</h4><p>Les retours des développeurs regroupés en une note.</p><em>Synthèse des commentaires · Figma</em></div>
+          <div><h4>Documenter</h4><p>Un tableau « Ce qui change » par maquette, relu et resserré.</p><em>Fichier Figma, 37 composants</em></div>
+          <div><h4>Vérifier</h4><div class="sw" aria-hidden="true"><i style="background:#2c4bc4"></i><i style="background:#f06a22"></i><i style="background:#1aa6b3"></i><i style="background:#9a3db9"></i></div><p>Palette testée : contraste et daltonismes.</p><em>Distance entre voisines ≥ 8</em></div>
+          <div><h4>Synthétiser</h4><p>Les retours des développeurs regroupés en une note.</p><em>Synthèse des commentaires, Figma</em></div>
         </div>
       </div>
     </aside>
 
     <aside class="ai" aria-labelledby="iter-title">
-      <div class="ai-h"><h3 id="iter-title">Écouter le développement.</h3><span class="mono">Itération 1 · cinq fils de commentaires</span></div>
+      <div class="ai-h"><h3 id="iter-title">Écouter le développement</h3><span class="mono">Itération 1, cinq fils de commentaires</span></div>
       <p>Cinq composants commentés dans Figma, une itération proposée pour chacun.</p>
       <ul class="threads" aria-label="Synthèse des retours">
         <li><b>Tableau</b><span>Le design à plat convient.</span><em>Titres détachés, total repérable.</em></li>
-        <li><b>Indicateur</b><span>Le rendu ressemble trop à une tuile.</span><em>Trois pistes : anneau, point et valeur, pastille compacte.</em></li>
+        <li><b>Indicateur</b><span>Le rendu ressemble trop à une tuile.</span><em>Trois pistes : anneau, point et valeur, pastille compacte.</em></li>
         <li><b>Tuiles</b><span>Même question que pour les tableaux.</span><em>Aperçu fidèle, baisse lisible sans rouge.</em></li>
         <li><b>Barre de progression</b><span>Le texte au-dessus prend trop de place.</span><em>Affichage sur une ligne.</em></li>
         <li><b>Infographies</b><span>Faire varier la taille selon la valeur.</span><em>L’aire suit la valeur.</em></li>
       </ul>
       <div class="iter">
-        <figure><a class="frame" href="assets/digdash-dataviz/indicateur-apres.jpg" target="_blank" aria-label="Agrandir l'indicateur avant retours"><img src="assets/digdash-dataviz/indicateur-apres.jpg" alt="Indicateur proposé en V2 : valeur, statut favorable et seuils" loading="lazy" width="2400" height="815"></a><figcaption><span class="tag">V2</span><span>Jugé trop proche d’une tuile.</span></figcaption></figure>
-        <figure><a class="frame" href="assets/digdash-dataviz/indicateur-iteration.jpg" target="_blank" aria-label="Agrandir les trois pistes de l'indicateur"><img src="assets/digdash-dataviz/indicateur-iteration.jpg" alt="Trois pistes d'indicateur : anneau, point et valeur, pastille compacte" loading="lazy" width="2400" height="864"></a><figcaption><span class="tag after">Itération</span><span>Anneau, point ou pastille.</span></figcaption></figure>
+        <figure><a class="frame" href="assets/digdash-dataviz/indicateur-apres.jpg" target="_blank" aria-label="Agrandir l’indicateur avant retours"><img src="assets/digdash-dataviz/indicateur-apres.jpg" alt="Indicateur proposé en V2 : valeur, statut favorable et seuils" loading="lazy" width="2400" height="815"></a><figcaption><span class="tag">V2</span><span>Jugé trop proche d’une tuile.</span></figcaption></figure>
+        <figure><a class="frame" href="assets/digdash-dataviz/indicateur-iteration.jpg" target="_blank" aria-label="Agrandir les trois pistes de l’indicateur"><img src="assets/digdash-dataviz/indicateur-iteration.jpg" alt="Trois pistes d’indicateur : anneau, point et valeur, pastille compacte" loading="lazy" width="2400" height="864"></a><figcaption><span class="tag after">Itération</span><span>Anneau, point ou pastille.</span></figcaption></figure>
       </div>
     </aside>
   </section>
 
   <section class="ch out" aria-labelledby="outcome-title">
-    <div class="head"><h2 class="wave" data-wave id="outcome-title">Ce que montre <em>la proposition.</em></h2></div>
+    <div class="head"><h2 class="wave" data-wave id="outcome-title">Ce que montre la proposition</h2></div>
     <p class="summary">37 composants, un même socle. L’effet sur l’usage sera mesuré après intégration.</p>
   </section>
 
   <section class="ch" aria-labelledby="more-title">
-    <div class="head"><h2 class="wave" data-wave id="more-title">La cohérence, <em>graphique après graphique.</em></h2><span class="mono">Six composants de plus</span></div>
+    <div class="head"><h2 class="wave" data-wave id="more-title">La cohérence, graphique après graphique</h2></div>
     <p class="summary">Les mêmes règles, sur six autres types.</p>
     <ul class="more">
       <li><h3>Courbes</h3><p>La tendance avant les points.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/courbes-avant.jpg" target="_blank" aria-label="Agrandir les anciennes courbes"><img src="assets/digdash-dataviz/courbes-avant.jpg" alt="Anciennes courbes : losanges turquoise et libellés inclinés" loading="lazy" width="956" height="724"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/courbes-apres.jpg" target="_blank" aria-label="Agrandir les nouvelles courbes"><img src="assets/digdash-dataviz/courbes-apres.jpg" alt="Nouvelles courbes : trimestres alignés, maximum, minimum, dernière valeur et moyenne" loading="lazy" width="2400" height="1081"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Treemap</h3><p>Un libellé n’apparaît que s’il tient en entier.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/treemap-avant.jpg" target="_blank" aria-label="Agrandir l'ancienne treemap"><img src="assets/digdash-dataviz/treemap-avant.jpg" alt="Ancienne treemap : mots coupés en syllabes et montants avec décimales" loading="lazy" width="961" height="666"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/treemap-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle treemap"><img src="assets/digdash-dataviz/treemap-apres.jpg" alt="Nouvelle treemap : une couleur par pays, nom et valeur en k dans chaque tuile" loading="lazy" width="2400" height="1345"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Sankey</h3><p>Moins de croisements, valeurs lisibles sans survol.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/sankey-avant.jpg" target="_blank" aria-label="Agrandir l'ancien Sankey"><img src="assets/digdash-dataviz/sankey-avant.jpg" alt="Ancien Sankey : flux en dégradé qui se croisent" loading="lazy" width="1040" height="759"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/sankey-apres.jpg" target="_blank" aria-label="Agrandir le nouveau Sankey"><img src="assets/digdash-dataviz/sankey-apres.jpg" alt="Nouveau Sankey : flux semi-transparents ordonnés, étiquettes avec valeur et part" loading="lazy" width="2400" height="1369"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Calendrier mois</h3><p>Des filets fins remplacent les cellules alternées.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/calendrier-avant.jpg" target="_blank" aria-label="Agrandir l'ancien calendrier"><img src="assets/digdash-dataviz/calendrier-avant.jpg" alt="Ancien calendrier mensuel : cellules grises et blanches alternées" loading="lazy" width="917" height="563"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/calendrier-apres.jpg" target="_blank" aria-label="Agrandir le nouveau calendrier"><img src="assets/digdash-dataviz/calendrier-apres.jpg" alt="Nouveau calendrier mensuel : filets fins, catégories colorées et légende" loading="lazy" width="2400" height="1436"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Boîte à moustaches</h3><p>La couleur n’est plus associée à un genre.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/moustaches-avant.jpg" target="_blank" aria-label="Agrandir l'ancienne boîte à moustaches"><img src="assets/digdash-dataviz/moustaches-avant.jpg" alt="Ancienne boîte à moustaches : symboles de genre, rose et bleu" loading="lazy" width="884" height="701"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/moustaches-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle boîte à moustaches"><img src="assets/digdash-dataviz/moustaches-apres.jpg" alt="Nouvelle boîte à moustaches : médiane en trait épais, moyenne en losange et légende" loading="lazy" width="2400" height="1130"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
-      <li><h3>Heatmap</h3><p>Nouveau type : une teinte, des plages écrites.</p><figure class="solo wide"><a class="frame" href="assets/digdash-dataviz/heatmap-apres.jpg" target="_blank" aria-label="Agrandir la heatmap"><img src="assets/digdash-dataviz/heatmap-apres.jpg" alt="Heatmap par jour et par créneau, palette séquentielle indigo et légende par plages" loading="lazy" width="2400" height="1111"></a><figcaption><span class="tag after">Nouveau</span><span>Les deux repères utiles sont écrits, sans afficher 84 nombres.</span></figcaption></figure></li>
+      <li><h3>Treemap</h3><p>Un libellé n’apparaît que s’il tient en entier.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/treemap-avant.jpg" target="_blank" aria-label="Agrandir l’ancienne treemap"><img src="assets/digdash-dataviz/treemap-avant.jpg" alt="Ancienne treemap : mots coupés en syllabes et montants avec décimales" loading="lazy" width="961" height="666"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/treemap-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle treemap"><img src="assets/digdash-dataviz/treemap-apres.jpg" alt="Nouvelle treemap : une couleur par pays, nom et valeur en k dans chaque tuile" loading="lazy" width="2400" height="1345"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Sankey</h3><p>Moins de croisements, valeurs lisibles sans survol.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/sankey-avant.jpg" target="_blank" aria-label="Agrandir l’ancien Sankey"><img src="assets/digdash-dataviz/sankey-avant.jpg" alt="Ancien Sankey : flux en dégradé qui se croisent" loading="lazy" width="1040" height="759"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/sankey-apres.jpg" target="_blank" aria-label="Agrandir le nouveau Sankey"><img src="assets/digdash-dataviz/sankey-apres.jpg" alt="Nouveau Sankey : flux semi-transparents ordonnés, étiquettes avec valeur et part" loading="lazy" width="2400" height="1369"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Calendrier mois</h3><p>Des filets fins remplacent les cellules alternées.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/calendrier-avant.jpg" target="_blank" aria-label="Agrandir l’ancien calendrier"><img src="assets/digdash-dataviz/calendrier-avant.jpg" alt="Ancien calendrier mensuel : cellules grises et blanches alternées" loading="lazy" width="917" height="563"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/calendrier-apres.jpg" target="_blank" aria-label="Agrandir le nouveau calendrier"><img src="assets/digdash-dataviz/calendrier-apres.jpg" alt="Nouveau calendrier mensuel : filets fins, catégories colorées et légende" loading="lazy" width="2400" height="1436"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Boîte à moustaches</h3><p>La couleur n’est plus associée à un genre.</p><div class="compare ba"><figure><a class="frame" href="assets/digdash-dataviz/moustaches-avant.jpg" target="_blank" aria-label="Agrandir l’ancienne boîte à moustaches"><img src="assets/digdash-dataviz/moustaches-avant.jpg" alt="Ancienne boîte à moustaches : symboles de genre, rose et bleu" loading="lazy" width="884" height="701"></a><figcaption><span class="tag">Avant</span></figcaption></figure><figure><a class="frame" href="assets/digdash-dataviz/moustaches-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle boîte à moustaches"><img src="assets/digdash-dataviz/moustaches-apres.jpg" alt="Nouvelle boîte à moustaches : médiane en trait épais, moyenne en losange et légende" loading="lazy" width="2400" height="1130"></a><figcaption><span class="tag after">Après</span></figcaption></figure></div></li>
+      <li><h3>Heatmap</h3><p>Nouveau type : une teinte, des plages écrites.</p><figure class="solo wide"><a class="frame" href="assets/digdash-dataviz/heatmap-apres.jpg" target="_blank" aria-label="Agrandir la heatmap"><img src="assets/digdash-dataviz/heatmap-apres.jpg" alt="Heatmap par jour et par créneau, palette séquentielle indigo et légende par plages" loading="lazy" width="2400" height="1111"></a><figcaption><span class="tag after">Nouveau</span><span>Les deux repères utiles sont écrits, sans afficher 84 nombres.</span></figcaption></figure></li>
     </ul>
   </section>
 <section class="cta" id="suite" aria-labelledby="hNext">
-  <h2 class="wave" id="hNext" data-wave>Projet suivant : le site web</h2>
+  <h2 class="wave" id="hNext" data-wave>Projet suivant : le site web</h2>
   <a class="lenti next-card" href="digdash.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash, site web : lire l’étude de cas">
     <img class="l-a" src="assets/digdash-study/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
     <img class="l-b" src="assets/digdash-study/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
@@ -264,14 +281,15 @@
 </main>
 
 <footer class="ft">
-  <a class="logo" href="index.html"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+  <a class="logo" href="index.html"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   <div class="ft-cols">
     <div><h2>Suivre</h2><a class="ulink" href="https://www.linkedin.com/in/antoinengordiokh/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="ulink" href="https://github.com/SudoSerere" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     <div><h2>Contact</h2><a class="ulink" href="mailto:antoinediokh@gmail.com">antoinediokh@gmail.com</a></div>
     <div><h2>Projets</h2><a class="ulink" href="digdash.html">DigDash</a><a class="ulink" href="digdash-dataviz.html">DigDash Dataviz</a></div>
     <div><h2>Basé à</h2><span class="ulink" style="text-decoration:none">Fuveau, Provence</span></div>
   </div>
-  <p class="ft-b"><span><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh · Tous droits renversés.</span></p>
+  <p class="ft-b"><span><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh. Tous droits renversés.</span></p>
+  <img class="shore" src="assets/home/lit-coquillages.webp" alt="" width="2400" height="474" loading="lazy">
 </footer>
 
 <script src="assets/site.js"></script>

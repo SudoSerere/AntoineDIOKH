@@ -3,76 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Antoine Diokh, Product Designer chez DigDash. De Saint-Louis du Sénégal à la Provence : des interfaces que personne n'a besoin d'expliquer.">
-<meta property="og:title" content="Antoine Diokh — Product Designer">
-<meta property="og:description" content="Product Designer chez DigDash. Des interfaces que personne n'a besoin d'expliquer.">
+<meta name="description" content="Antoine Diokh, Product Designer chez DigDash. De Saint-Louis du Sénégal à la Provence : des interfaces que personne n’a besoin d’expliquer.">
+<meta property="og:title" content="Antoine Diokh, Product Designer">
+<meta property="og:description" content="Product Designer chez DigDash. Des interfaces que personne n’a besoin d’expliquer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sudoserere.github.io/AntoineDIOKH/">
 <meta property="og:image" content="https://sudoserere.github.io/AntoineDIOKH/assets/digdash-study/cover.jpg">
-<title>Antoine Diokh — Product Designer</title>
-<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<title>Antoine Diokh, Product Designer</title>
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0d0d0d'}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/home/sous-verre-jour.webp">
-<link rel="stylesheet" href="assets/site.css">
-<style>
+<link rel="preload" as="image" href="assets/home/fadiouth-jour.webp">
+<link rel="icon" type="image/png" href="assets/home/icone.png">
+<link rel="stylesheet" href="assets/site.css" data-std>
+<style data-std>
 /* ── parcours : la nuit et la carte ── */
 .night{position:relative;z-index:2;background:var(--night);color:var(--on-night);padding:clamp(120px,22vh,230px) 0 0;text-align:center}
-.night-p{max-width:46ch;margin:26px auto 0;padding:0 var(--pad);font-size:15px;font-weight:500;line-height:1.45;color:var(--on-night-2)}
+.night-p{max-width:46ch;margin:26px auto 0;padding:0 var(--pad);font-size:20px;font-weight:500;line-height:1.4;color:var(--on-night-2);text-wrap:balance}
+/* le chapitre n'a pas de marge latérale (la carte va d'un bord à l'autre) : son titre garde la sienne */
+.night .wave{max-width:min(15ch,100% - 2*var(--pad))}
 .map{position:relative;margin-top:clamp(40px,8vh,90px)}
 .map-art{position:relative;aspect-ratio:16/9;max-height:96svh;width:100%;overflow:hidden}
 .map-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
 .route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.route path{fill:none;stroke:var(--sun);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.route path{fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round}
 .dots{list-style:none}
-.dot{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:8px;translate:-5px -50%;font-size:13px;font-weight:600;white-space:nowrap;color:#d9d9d9}
+.dot{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:6px;translate:-5px -50%;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .5s var(--ease)}
+.dot span{background:#000;border-radius:3px;padding:3px 6px}
+.dot.wait{opacity:.5}
 .dot i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14);transition:background .3s var(--ease),box-shadow .3s var(--ease),scale .3s var(--ease)}
 .dot.l{flex-direction:row-reverse;translate:calc(-100% + 5px) -50%}
 .dot.on i{background:var(--sun);box-shadow:0 0 0 7px rgba(246,196,69,.28);scale:1.3}
-.dot.on{color:#fff}
-.panel{position:absolute;text-align:left;width:min(400px,36%);background:rgba(120,120,120,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:var(--r);padding:11px 14px 14px;color:#fff}
-.panel h3{font:600 11px/1.2 var(--font);letter-spacing:.02em;text-transform:uppercase;color:#e6e6e6;margin-bottom:8px}
+.panel{position:absolute;text-align:left;width:min(400px,36%);background:var(--night-2);border-radius:var(--r);padding:14px 16px 16px;color:#fff}
+.panel h3{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-bottom:8px}
 .panel ul{list-style:none}
-.panel li{padding:5px 0;border-top:1px solid rgba(255,255,255,.14)}
+.panel li{padding:8px 0;border-top:1px solid var(--night-3)}
 .panel li:first-child{border-top:0}
 .panel b{display:block;font-size:16px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
-.panel .yr{font-size:12px;font-weight:600;color:#d6d6d6;font-variant-numeric:tabular-nums}
+.panel :is(.yr,.cert){font-size:14px;color:var(--on-night-2)}
+.panel .yr{font-variant-numeric:tabular-nums}
 .panel summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
 .panel summary::-webkit-details-marker{display:none}
 .panel summary .icon{width:16px;height:16px;margin-top:3px;transition:rotate .3s var(--ease)}
 .panel details[open] summary .icon{rotate:45deg}
-.panel details ul{margin:6px 0 4px;font-size:13.5px;line-height:1.4;color:#e8e8e8}
+.panel details ul{margin:6px 0 4px;font-size:14px;line-height:1.4}
 .panel details li{border:0;padding:2px 0 2px 14px;position:relative}
 .panel details li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--sun)}
-.panel .cert{margin-top:8px;font-size:13px;color:#e0e0e0}
+.panel .cert{margin-top:8px}
 .p-edu{left:var(--pad);top:6%}
 .p-job{right:var(--pad);bottom:6%}
 .p-job .btn{margin-top:12px}
 /* ── projets : cartes empilées ── */
 .works{position:relative;z-index:2;background:var(--paper);padding:clamp(120px,20vh,220px) var(--pad) 0;text-align:center}
-.lede{max-width:42ch;margin:24px auto 0;font-size:15px;font-weight:500;line-height:1.45}
+.lede{max-width:42ch;margin:24px auto 0;font-size:20px;font-weight:500;line-height:1.4;text-wrap:balance}
 .stack{list-style:none;display:grid;justify-items:center;gap:clamp(90px,16vh,150px);margin-top:clamp(80px,13vh,130px)}
 .work .lenti{width:min(660px,88vw);aspect-ratio:16/10}
-.work h3{margin-top:28px;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
-.work h3 span{color:var(--ink-2);font-weight:500}
-.work p{max-width:44ch;margin:10px auto 0;font-size:15px;font-weight:500;color:var(--ink-2)}
+.work h3{margin-top:28px;font-size:var(--t4);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.work p{max-width:44ch;margin:8px auto 0;font-size:16px;font-weight:500;color:var(--ink-2)}
 .work-l{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin-top:22px}
 /* ── à propos ── */
 .about{position:relative;z-index:2;background:var(--paper);padding:clamp(140px,22vh,240px) var(--pad) 0;text-align:center}
-.about-v{position:relative;width:min(760px,86vw);margin:clamp(56px,9vh,90px) auto 0}
-.about-v figure img{border-radius:var(--r);width:100%;aspect-ratio:3/2;object-fit:cover}
-.about-v .card{position:absolute;right:-13%;top:14%;width:clamp(120px,17vw,236px);aspect-ratio:3/4;rotate:7deg;border-radius:12px;overflow:hidden;box-shadow:var(--lift)}
-.about-v .card img{width:100%;height:100%;object-fit:cover}
-.about-p{max-width:54ch;margin:44px auto 0;font-size:17px;line-height:1.5;font-weight:500}
+.about-v{width:min(760px,86vw);margin:clamp(56px,9vh,90px) auto 0}
+.about-i{position:relative}
+.about-i .lenti{aspect-ratio:3/2;cursor:grab}
+.about-i .card{position:absolute;right:max(-22%,calc((100% - 100vw)/2 + 40px));top:30%;width:clamp(120px,17vw,236px);aspect-ratio:3/4;rotate:7deg;border-radius:12px;overflow:hidden;box-shadow:var(--lift)}
+.about-i .card img{width:100%;height:100%;object-fit:cover}
+.about-p{max-width:52ch;margin:clamp(44px,7vh,68px) auto 0;font-size:20px;line-height:1.45;font-weight:500;text-wrap:pretty}
 .about-p i{font-style:italic}
 /* ── témoignages ── */
 .quotes{position:relative;z-index:2;background:var(--paper);padding:clamp(140px,22vh,240px) var(--pad) 0;text-align:center}
-.q-row{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:clamp(50px,8vh,80px);text-align:left}
-.q-row li{background:var(--tile);border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.q-row blockquote{font-size:clamp(17px,1.35vw,19px);line-height:1.4;font-weight:500;letter-spacing:-.005em}
-.q-row figcaption b{display:block;font-size:15px}
-.q-row figcaption span{font-size:13px;color:var(--ink-2)}
+.q-row{list-style:none;display:grid;gap:clamp(52px,9vh,96px);max-width:1060px;margin:clamp(64px,11vh,120px) auto 0;text-align:left}
+.q-row figure{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:baseline}
+.q-row figcaption{order:-1;font-size:16px;line-height:1.35}
+.q-row figcaption b,.q-row figcaption span{display:block}
+.q-row figcaption span{color:var(--ink-2)}
+/* le guillemet sort de la marge : les lignes s'alignent sur la première lettre */
+.q-row blockquote{font-size:var(--t3);line-height:1.3;font-weight:600;letter-spacing:-.025em;text-indent:var(--q,-.615em);text-wrap:pretty}
+.q-row:lang(en){--q:-.333em}
 /* ── dans le détail : mosaïque ── */
 .wild{position:relative;z-index:2;background:var(--paper);padding:clamp(140px,22vh,240px) 0 0;text-align:center;overflow:clip}
 .wild-h{position:relative;width:min(900px,92vw);margin:0 auto}
@@ -82,19 +91,53 @@
 .rows{margin-top:clamp(60px,10vh,100px);display:grid;gap:8px}
 .row{display:flex;gap:8px;width:max-content;padding:0 8px;will-change:transform}
 .tile{flex:none;height:clamp(150px,18vw,250px);border-radius:var(--r);overflow:hidden;background:var(--tile);display:block}
-.tile img{height:100%;width:auto;max-width:none;transition:scale .6s var(--ease)}
-a.tile:hover img{scale:1.04}
+.tile{position:relative}
+.tile img{height:100%;width:auto;max-width:none}
+/* au survol ou au clavier, la vignette dit où elle mène */
+a.tile::after{content:attr(aria-label);position:absolute;left:8px;bottom:8px;padding:6px 8px;border-radius:3px;background:var(--sun);color:#000;font-size:14px;font-weight:600;line-height:1.2;opacity:0;transition:opacity .2s var(--ease)}
+a.tile:hover::after,a.tile:focus-visible::after{opacity:1}
+a.tile:focus-visible{outline-offset:-4px;outline-color:var(--sun)}
+/* sans animation, la mosaïque se fait défiler à la main */
+@media (prefers-reduced-motion:reduce){.rows{overflow-x:auto}.row{will-change:auto}}
+/* sous 1240 px, les panneaux passent sous la carte : ils ne cachent plus aucune ville */
+@media (max-width:1240px){
+  .night{padding-bottom:clamp(48px,9vh,90px)}
+  .map{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+  .map-art{grid-column:1/-1}
+  .panel{position:static;width:auto}
+  .p-edu{margin-left:var(--pad)}
+  .p-job{margin-right:var(--pad)}
+}
 @media (max-width:900px){
-  .panel{position:static;width:auto;margin:8px var(--pad) 0}
+  .map{grid-template-columns:minmax(0,1fr)}
+  .panel{margin:0 var(--pad)}
   .map-art{aspect-ratio:4/5}
-  .q-row{grid-template-columns:1fr}
-  .about-v .card{right:-6%;top:auto;bottom:-14%;width:30vw}
+  .map-art>img{object-position:30% 50%}
+  .dot{left:var(--mx);top:var(--my)}
+  .about-i .card{right:-3%;top:auto;bottom:-14%;width:27vw}
+  .about-p{margin-top:16vw}
 }
 @media (max-width:760px){
   .dot{font-size:12px}
-  .wild-h .card{top:-46%;right:-4%}
+  .q-row figure{grid-template-columns:minmax(0,1fr);gap:14px}
+  .q-row figcaption{order:0}
+  .q-row blockquote{text-indent:0}
+  .wild-h{display:flex;flex-direction:column;align-items:center}
+  .wild-h .card{position:relative;order:-1;top:auto;right:auto;width:36vw;margin-bottom:44px}
 }
 </style>
+<link rel="stylesheet" href="assets/simple.css" media="not all" data-simple>
+<script>
+/* affichage simple : une autre feuille de style sur le même contenu, choisie avant le premier affichage */
+function adSimple(on){
+  var d=document,f=d.getElementById('font-simple');
+  d.documentElement.classList.toggle('simple',on);
+  d.querySelectorAll('[data-std]').forEach(function(s){s.media=on?'not all':'all'});
+  d.querySelector('link[data-simple]').media=on?'all':'not all';
+  if(on&&!f){f=d.createElement('link');f.id='font-simple';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap';d.head.appendChild(f)}
+}
+try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -103,11 +146,13 @@ a.tile:hover img{scale:1.04}
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.1A8.7 8.7 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-curve" viewBox="0 0 24 24"><path d="M4 4c8 0 14 5 14 14M14 15l4 4 4-4"/></symbol>
 </svg>
 
+<a class="skip" href="#parcours" data-i18n="skip">Aller au contenu</a>
 <div class="mini" id="mini"><a class="chip hl" href="#contact" data-i18n="nav_contact">Contact</a><button class="chip sq" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button></div>
 
 <main>
@@ -115,47 +160,49 @@ a.tile:hover img{scale:1.04}
 <section class="hero" id="top" aria-labelledby="title">
   <div class="hero-h">
     <h1 class="sr" data-i18n="h1">Antoine Diokh, Product Designer chez DigDash</h1>
-    <p class="hero-sub caps" data-i18n="sub">Product Designer chez DigDash</p>
+    <p class="hero-sub note" data-i18n="sub">Product Designer chez DigDash</p>
   </div>
   <div class="hd">
     <div class="navbox">
+      <button class="switch" type="button" role="switch" aria-checked="false" data-simple-btn><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="simple_t">Affichage simple</span><i aria-hidden="true"></i></button>
       <nav class="chips" aria-label="Principale" data-i18n-aria="nav_aria">
         <a class="chip wide-only" href="#projets" data-i18n="nav_work">Projets</a>
         <a class="chip wide-only" href="#parcours" data-i18n="nav_cv">Parcours</a>
         <a class="chip hl" href="#contact" data-i18n="nav_contact">Contact</a>
-        <button class="chip" type="button" id="langBtn" aria-label="Switch to English">EN</button>
-        <button class="chip wide-only" type="button" data-theme-btn aria-pressed="false" aria-label="Mode sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
+        <button class="chip" type="button" id="langBtn" aria-label="Switch to English"><span class="short">EN</span><span class="long" lang="en">English</span></button>
+        <button class="chip wide-only" type="button" data-theme-btn aria-pressed="false" data-i18n-aria="theme_d" aria-label="Thème sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span class="long" data-i18n="theme_d">Thème sombre</span></button>
         <button class="chip sq" type="button" data-menu aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
       </nav>
       <p class="navbox-p" data-i18n="box_p">Je conçois des produits intuitifs pour les utilisateurs et clairs pour les développeurs. Actuellement <strong>Product Designer chez DigDash</strong>.</p>
     </div>
-    <a class="logo" href="#top"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+    <a class="logo" href="#top"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   </div>
   <div class="stage" data-tilt-zone>
     <div class="lenti" data-lenti data-idle data-i18n-aria="card_aria" aria-label="Carte sous-verre : touchez-la pour passer du jour à la nuit">
-      <img class="l-a" src="assets/home/sous-verre-jour.webp" width="840" height="1123" data-i18n-alt="card_alt" alt="Peinture sous-verre : pirogues peintes sur la plage de Guet Ndar, à Saint-Louis du Sénégal, sous un baobab">
-      <img class="l-b" src="assets/home/sous-verre-nuit.webp" width="840" height="1123" alt="">
+      <img class="l-a" src="assets/home/fadiouth-jour.webp" width="840" height="1123" data-i18n-alt="card_alt" alt="Peinture sous-verre : l’île de Fadiouth au bout de son pont de bois, ses greniers sur pilotis et une plage de coquillages">
+      <img class="l-b" src="assets/home/fadiouth-nuit.webp" width="840" height="1123" alt="">
       <span class="l-sheen"></span>
     </div>
     <img class="hand" src="assets/home/main.webp" srcset="assets/home/main-s.webp 400w, assets/home/main.webp 668w" sizes="300px" width="668" height="1500" alt="">
   </div>
-  <p class="hint caps"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span data-i18n="hint">Inclinez la carte : le jour devient nuit</span></p>
+  <p class="hint note"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span data-i18n="hint">Inclinez la carte : le jour devient nuit</span></p>
   <p class="wordmark" id="wm" aria-hidden="true">Antoine Diokh</p>
 </section>
 
 <section class="night" id="parcours" aria-labelledby="hN">
   <h2 class="wave" id="hN" data-wave data-i18n="n_t">De Saint-Louis du Sénégal à la Provence</h2>
-  <p class="night-p" data-i18n="n_p">Une licence et un master à Saint-Louis, un master en Franche-Comté, puis le design produit près d'Aix-en-Provence.</p>
+  <p class="night-p" data-i18n="n_p">Une licence et un master à Saint-Louis, un master en Franche-Comté, puis le design produit près d’Aix-en-Provence.</p>
   <div class="map">
     <div class="map-art">
-      <img src="assets/home/contour.webp" alt="" width="2400" height="1355" loading="lazy">
-      <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-route pathLength="1" d="M20 76 C 38 72, 52 34, 66 21 C 71 27, 65 36, 60 42 L 65 46"/></svg>
-      <ul class="dots" aria-hidden="true">
-        <li class="dot" style="--x:20%;--y:76%" data-k="stl"><i></i><span data-i18n="d_stl">Saint-Louis, Sénégal</span></li>
-        <li class="dot" style="--x:66%;--y:21%" data-k="fc"><i></i><span>Franche-Comté</span></li>
-        <li class="dot l" style="--x:60%;--y:42%" data-k="aix"><i></i><span>Aix-en-Provence</span></li>
-        <li class="dot" style="--x:65%;--y:46%" data-k="fuv"><i></i><span>Fuveau</span></li>
-      </ul>
+      <img src="assets/home/bolongs.webp" alt="" width="2400" height="1355" loading="lazy">
+      <svg class="route" aria-hidden="true"><path data-route/></svg>
+      <ol class="dots" data-i18n-aria="dots_aria" aria-label="Étapes du parcours">
+        <li class="dot" style="--x:26.3%;--y:79%;--mx:22%;--my:79%" data-k="joal"><i></i><span>Joal-Fadiouth</span></li>
+        <li class="dot" style="--x:19.5%;--y:62.5%;--mx:12%;--my:62%" data-k="stl" data-bend=".32"><i></i><span data-i18n="d_stl">Saint-Louis, Sénégal</span></li>
+        <li class="dot" style="--x:56%;--y:16%;--mx:60%;--my:17%" data-k="fc" data-bend=".2"><i></i><span>Franche-Comté</span></li>
+        <li class="dot l" style="--x:54.5%;--y:42%;--mx:58%;--my:39%" data-k="aix" data-bend=".24"><i></i><span>Aix-en-Provence</span></li>
+        <li class="dot" style="--x:60%;--y:49%;--mx:68%;--my:44%" data-k="fuv" data-bend=".3"><i></i><span>Fuveau</span></li>
+      </ol>
     </div>
     <div class="panel p-edu">
       <h3 data-i18n="p_edu">Formation</h3>
@@ -164,15 +211,15 @@ a.tile:hover img{scale:1.04}
         <li data-k="stl" tabindex="0"><span class="yr">2018 → 20</span><b data-i18n="e2">Master 2 Communication des technologies numériques</b><span class="yr">Université Gaston Berger, Saint-Louis</span></li>
         <li data-k="stl" tabindex="0"><span class="yr">2014 → 17</span><b data-i18n="e3">Licence en Infographie</b><span class="yr">Université Gaston Berger, Saint-Louis</span></li>
       </ul>
-      <p class="cert"><span data-i18n="p_cert">Certifications</span> : ANSSI SecNumacadémie · Dataviz (Udemy)</p>
+      <p class="cert"><span data-i18n="p_cert">Certifications :</span> ANSSI SecNumacadémie, Dataviz (Udemy)</p>
     </div>
     <div class="panel p-job">
       <h3 data-i18n="p_job">Expérience</h3>
       <ul>
         <li data-k="fuv"><details open><summary><span><span class="yr" data-i18n="j1d">2023 → auj.</span><b>Product Designer</b><span class="yr">DigDash, Fuveau</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <ul><li data-i18n="j1_1">Recherche utilisateur (entretiens, tests, observations) pour orienter les évolutions produit</li><li data-i18n="j1_2">Participation au nouveau thème visuel DigDash Enterprise (Figma)</li><li data-i18n="j1_3">Design de tableaux de bord livrés aux clients : prototypes, user flows et wireframes</li><li data-i18n="j1_4">Collaboration avec les développeurs ; print et motion (salons, tutoriels, webinaires)</li></ul></details></li>
+          <ul><li data-i18n="j1_1">Recherche utilisateur (entretiens, tests, observations) pour orienter les évolutions produit</li><li data-i18n="j1_2">Participation au nouveau thème visuel DigDash Enterprise (Figma)</li><li data-i18n="j1_3">Design de tableaux de bord livrés aux clients : prototypes, user flows et wireframes</li><li data-i18n="j1_4">Collaboration avec les développeurs ; print et motion (salons, tutoriels, webinaires)</li></ul></details></li>
         <li data-k="aix"><details><summary><span><span class="yr">2023</span><b data-i18n="j2">UX Designer, stage</b><span class="yr">Biopooltech, Aix-en-Provence</span></span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <ul><li data-i18n="j2_1">Refonte de l'ergonomie du site et de l'arborescence du menu</li><li data-i18n="j2_2">Icônes de l'application mobile BiopoolConnect et prototypage 3D (3ds Max)</li><li data-i18n="j2_3">Print et motion : plaquettes, étiquettes produits, animations 2D</li></ul></details></li>
+          <ul><li data-i18n="j2_1">Refonte de l’ergonomie du site et de l’arborescence du menu</li><li data-i18n="j2_2">Icônes de l’application mobile BiopoolConnect et prototypage 3D (3ds Max)</li><li data-i18n="j2_3">Print et motion : plaquettes, étiquettes produits, animations 2D</li></ul></details></li>
       </ul>
       <a class="btn" href="assets/CV_Antoine_DIOKH.pdf" target="_blank" rel="noopener"><span data-i18n="cv_l">Ouvrir le CV</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a>
     </div>
@@ -181,28 +228,28 @@ a.tile:hover img{scale:1.04}
 </div>
 
 <section class="works" id="projets" aria-labelledby="hW">
-  <h2 class="wave" id="hW" data-wave data-i18n="w_t">Des interfaces que personne n'a besoin d'expliquer</h2>
-  <p class="lede" data-i18n="w_p">Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. Faites défiler ou inclinez une carte pour revoir l'avant.</p>
+  <h2 class="wave" id="hW" data-wave data-i18n="w_t">Des interfaces que personne n’a besoin d’expliquer</h2>
+  <p class="lede" data-i18n="w_p">Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. <span class="fx">Faites défiler ou inclinez une carte pour revoir l’avant.</span></p>
   <ul class="stack">
     <li class="work">
-      <a class="lenti" href="digdash.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash, site web : lire l'étude de cas" data-i18n-aria="w1_aria">
+      <a class="lenti" href="digdash.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash, site web : lire l’étude de cas" data-i18n-aria="w1_aria">
         <img class="l-a" src="assets/digdash-study/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
         <img class="l-b" src="assets/digdash-study/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
         <span class="l-sheen"></span><span class="l-tag" data-a="Après" data-b="Avant">Après</span>
       </a>
-      <h3>DigDash <span data-i18n="w1_k">— Site web</span></h3>
-      <p data-i18n="w1_d">Refonte de l'arborescence et de l'interface du site DigDash.</p>
-      <div class="work-l"><a class="btn" href="digdash.html"><span data-i18n="pf_case">Lire l'étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a><a class="ulink" href="https://www.digdash.com/fr/" target="_blank" rel="noopener noreferrer"><span data-i18n="pf_live">Site en ligne</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <h3>DigDash<span data-i18n="w1_k">, site web</span></h3>
+      <p data-i18n="w1_d">Refonte de l’arborescence et de l’interface du site DigDash.</p>
+      <div class="work-l"><a class="btn" href="digdash.html"><span data-i18n="pf_case">Lire l’étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a><a class="ulink" href="https://www.digdash.com/fr/" target="_blank" rel="noopener noreferrer"><span data-i18n="pf_live">Site en ligne</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
     </li>
     <li class="work">
-      <a class="lenti" href="digdash-dataviz.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash Dataviz : lire l'étude de cas" data-i18n-aria="w2_aria">
+      <a class="lenti" href="digdash-dataviz.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash Dataviz : lire l’étude de cas" data-i18n-aria="w2_aria">
         <img class="l-a" src="assets/digdash-dataviz/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
         <img class="l-b" src="assets/digdash-dataviz/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
         <span class="l-sheen"></span><span class="l-tag" data-a="Après" data-b="Avant">Après</span>
       </a>
-      <h3>DigDash Dataviz <span data-i18n="w2_k">— Graphiques du logiciel</span></h3>
+      <h3>DigDash Dataviz<span data-i18n="w2_k">, graphiques du logiciel</span></h3>
       <p data-i18n="w2_d">Refonte des 37 graphiques du logiciel DigDash autour de règles communes.</p>
-      <div class="work-l"><a class="btn" href="digdash-dataviz.html"><span data-i18n="pf_case">Lire l'étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a></div>
+      <div class="work-l"><a class="btn" href="digdash-dataviz.html"><span data-i18n="pf_case">Lire l’étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a></div>
     </li>
   </ul>
 </section>
@@ -210,18 +257,24 @@ a.tile:hover img{scale:1.04}
 <section class="about" id="apropos" aria-labelledby="hA">
   <h2 class="wave" id="hA" data-wave data-i18n="a_t">Concevoir comme on reçoit</h2>
   <div class="about-v">
-    <figure><img src="assets/home/antoine.webp" width="1600" height="1067" loading="lazy" data-i18n-alt="photo_alt" alt="Antoine Diokh, souriant, devant le logo DigDash sur un mur végétal"></figure>
-    <div class="card" data-float><img src="assets/home/sous-verre-femme.webp" width="840" height="1123" loading="lazy" data-i18n-alt="femme_alt" alt="Peinture sous-verre : une femme en boubou porte un panier sous un baobab, au coucher du soleil"></div>
+    <div class="about-i">
+      <div class="lenti" data-lenti data-scroll data-flip="neg" data-i18n-aria="por_aria" aria-label="Antoine Diokh dessiné en Bour Sine, roi du Sine, façon peinture sous-verre. Touchez le portrait pour revoir la photo">
+        <img class="l-a" src="assets/home/bour-sine.webp" width="1500" height="1000" data-i18n-alt="por_alt" alt="Antoine Diokh dessiné en Bour Sine, roi sérère du Sine, façon peinture sous-verre" loading="lazy">
+        <img class="l-b" src="assets/home/antoine-cadre.webp" width="1500" height="1000" data-i18n-alt="photo_alt" alt="Photo d’Antoine Diokh, souriant" loading="lazy">
+        <span class="l-sheen"></span>
+      </div>
+      <div class="card" data-float><img src="assets/home/cueilleuses.webp" width="840" height="1123" loading="lazy" data-i18n-alt="peche_alt" alt="Peinture sous-verre : une femme porte une bassine de coquillages dans la mangrove, au coucher du soleil"></div>
+    </div>
   </div>
-  <p class="about-p" data-i18n="a_p">Au Sénégal, la <i lang="wo">teranga</i> est l'art de bien recevoir. Antoine conçoit ses interfaces dans cet esprit : personne ne devrait avoir besoin de les expliquer. Depuis 2023, il est <strong>Product Designer chez DigDash</strong> : thème visuel de la plateforme BI et tableaux de bord clients.</p>
+  <p class="about-p" data-i18n="a_p">Au Sénégal, la <i lang="wo">teranga</i> est l’art de bien recevoir. Antoine conçoit ses interfaces dans cet esprit : personne ne devrait avoir besoin de les expliquer. Depuis 2023, il est <strong>Product Designer chez DigDash</strong> : thème visuel de la plateforme BI et tableaux de bord clients.</p>
 </section>
 
 <section class="quotes" id="temoignages" aria-labelledby="hQ">
-  <h2 class="wave" id="hQ" data-wave data-i18n="tm">Ce qu'on en dit</h2>
+  <h2 class="wave" id="hQ" data-wave data-i18n="tm">Ce qu’on en dit</h2>
   <ul class="q-row">
-    <li><figure><blockquote data-i18n="q1">« Antoine possède un talent avéré pour le graphisme. Il a su par ses compétences dépasser les attentes et fournir un travail de qualité. Vous pouvez compter sur Antoine. »</blockquote></figure><figcaption><b>Anouk Spitz</b><span data-i18n="q1r">Développeuse de réseau</span></figcaption></li>
-    <li><figure><blockquote data-i18n="q2">« Je recommande Antoine vivement. Quelqu'un de très agréable au travail, qui sait travailler en équipe et définir ses priorités. Rapide, avec beaucoup de compétences dans divers domaines. »</blockquote></figure><figcaption><b>Carla Rossi</b><span data-i18n="q2r">Responsable Communication</span></figcaption></li>
-    <li><figure><blockquote data-i18n="q3">« Excellent collaborateur, toujours à l'écoute, très efficace et totalement engagé. »</blockquote></figure><figcaption><b>Emmanuel Berthod</b><span>Business Unit Executive</span></figcaption></li>
+    <li><figure><blockquote data-i18n="q1">« Antoine possède un talent avéré pour le graphisme. Il a su par ses compétences dépasser les attentes et fournir un travail de qualité. Vous pouvez compter sur Antoine. »</blockquote><figcaption><b>Anouk Spitz</b><span data-i18n="q1r">Développeuse de réseau</span></figcaption></figure></li>
+    <li><figure><blockquote data-i18n="q2">« Je recommande Antoine vivement. Quelqu’un de très agréable au travail, qui sait travailler en équipe et définir ses priorités. Rapide, avec beaucoup de compétences dans divers domaines. »</blockquote><figcaption><b>Carla Rossi</b><span data-i18n="q2r">Responsable Communication</span></figcaption></figure></li>
+    <li><figure><blockquote data-i18n="q3">« Excellent collaborateur, toujours à l’écoute, très efficace et totalement engagé. »</blockquote><figcaption><b>Emmanuel Berthod</b><span>Business Unit Executive</span></figcaption></figure></li>
   </ul>
 </section>
 
@@ -229,14 +282,14 @@ a.tile:hover img{scale:1.04}
   <div class="wild-h">
     <h2 class="wave" id="hD" data-wave data-i18n="wd_t">Dans le détail</h2>
     <p class="lede" data-i18n="wd_p">Écrans livrés et graphiques redessinés, du menu du site au tableau de bord.</p>
-    <div class="card" data-float><img src="assets/home/sous-verre-car.webp" width="840" height="1123" loading="lazy" data-i18n-alt="car_alt" alt="Peinture sous-verre : un car rapide jaune et bleu dans une rue de Dakar"></div>
+    <div class="card" data-float><img src="assets/home/lutte.webp" width="840" height="1123" loading="lazy" data-i18n-alt="lutte_alt" alt="Peinture sous-verre : deux lutteurs sérères face à face sous un baobab, au son des tambours"></div>
   </div>
   <div class="rows">
     <div class="row" data-drift="1">
       <a class="tile" href="digdash.html#decisions" aria-label="DigDash : nouveau menu" data-i18n-aria="mt1"><img src="assets/home/m-menu-after.webp" width="1208" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : colonnes" data-i18n-aria="mt2"><img src="assets/home/m-colonnes-apres.webp" width="1270" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : accueil" data-i18n-aria="mt3"><img src="assets/home/m-home-after.webp" width="832" height="520" alt="" loading="lazy"></a>
-      <span class="tile"><img src="assets/home/sous-verre-jour.webp" width="840" height="1123" alt="" loading="lazy"></span>
+      <span class="tile"><img src="assets/home/fadiouth-nuit.webp" width="840" height="1123" alt="" loading="lazy"></span>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : carte" data-i18n-aria="mt4"><img src="assets/home/m-carte-apres.webp" width="961" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : page produit" data-i18n-aria="mt5"><img src="assets/home/m-produit-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : sankey" data-i18n-aria="mt6"><img src="assets/home/m-sankey-apres.webp" width="1018" height="520" alt="" loading="lazy"></a>
@@ -246,7 +299,7 @@ a.tile:hover img{scale:1.04}
       <a class="tile" href="digdash.html" aria-label="DigDash : page secteur" data-i18n-aria="mt8"><img src="assets/home/m-secteur-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : mobile" data-i18n-aria="mt9"><img src="assets/home/m-mobile-after.webp" width="240" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : jauge" data-i18n-aria="mt10"><img src="assets/home/m-jauge-apres.webp" width="1328" height="520" alt="" loading="lazy"></a>
-      <span class="tile"><img src="assets/home/sous-verre-femme.webp" width="840" height="1123" alt="" loading="lazy"></span>
+      <span class="tile"><img src="assets/home/cueilleuses.webp" width="840" height="1123" alt="" loading="lazy"></span>
       <a class="tile" href="digdash.html" aria-label="DigDash : accompagnement" data-i18n-aria="mt11"><img src="assets/home/m-services-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : treemap" data-i18n-aria="mt12"><img src="assets/home/m-treemap-apres.webp" width="1042" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : blog" data-i18n-aria="mt13"><img src="assets/home/m-blog-after.webp" width="832" height="520" alt="" loading="lazy"></a>
@@ -265,14 +318,15 @@ a.tile:hover img{scale:1.04}
 </main>
 
 <footer class="ft">
-  <a class="logo" href="#top"><img src="assets/home/baobab.webp" alt="" width="246" height="200"><span>Antoine<br>Diokh</span></a>
+  <a class="logo" href="#top"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
   <div class="ft-cols">
     <div><h2 data-i18n="ft_follow">Suivre</h2><a class="ulink" href="https://www.linkedin.com/in/antoinengordiokh/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="ulink" href="https://github.com/SudoSerere" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     <div><h2 data-i18n="ft_contact">Contact</h2><a class="ulink" href="mailto:antoinediokh@gmail.com">antoinediokh@gmail.com</a></div>
     <div><h2>CV</h2><a class="ulink" href="assets/CV_Antoine_DIOKH.pdf" target="_blank" rel="noopener" data-i18n="cv_s">Ouvrir le CV (PDF)</a></div>
-    <div><h2 data-i18n="ft_based">Basé à</h2><span class="ulink" style="text-decoration:none">Fuveau, Provence · <span id="clock">--:--</span></span></div>
+    <div><h2 data-i18n="ft_based">Basé à</h2><span class="ulink" style="text-decoration:none">Fuveau, Provence <span id="clock">--:--</span></span></div>
   </div>
-  <p class="ft-b"><span data-i18n="ft_thanks"><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh · <span data-i18n="rights">Tous droits renversés.</span></span></p>
+  <p class="ft-b"><span data-i18n="ft_thanks"><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh. <span data-i18n="rights">Tous droits renversés.</span></span></p>
+  <img class="shore" src="assets/home/lit-coquillages.webp" alt="" width="2400" height="474" loading="lazy">
 </footer>
 
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
@@ -285,12 +339,14 @@ a.tile:hover img{scale:1.04}
   <div class="menu-r">
     <div class="menu-top"><button class="chip sq" type="button" data-close data-i18n-aria="close" aria-label="Fermer le menu"><svg class="icon"><use href="#i-x"/></svg></button></div>
     <div class="m-tile">
-      <h2 data-i18n="lang_t">Langue et thème</h2>
+      <h2 data-i18n="lang_t">Langue et affichage</h2>
       <div class="m-row">
         <button class="chip" type="button" data-lang="fr" aria-pressed="true">Français</button>
         <button class="chip" type="button" data-lang="en" aria-pressed="false">English</button>
-        <button class="chip" type="button" data-theme-btn aria-pressed="false" aria-label="Mode sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span data-i18n="theme_t">Thème</span></button>
+        <button class="chip" type="button" data-theme-btn aria-pressed="false" data-i18n-aria="theme_d" aria-label="Thème sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span data-i18n="theme_t">Thème</span></button>
       </div>
+      <button class="switch" type="button" role="switch" aria-checked="false" data-simple-btn><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="simple_t">Affichage simple</span><i aria-hidden="true"></i></button>
+      <p class="fp-note" data-i18n="simple_p">Textes agrandis, contraste renforcé, sans animation.</p>
     </div>
     <div class="m-tile fp">
       <h2 data-i18n="fp_title">Essayer une police sur le nom</h2>
@@ -310,55 +366,56 @@ a.tile:hover img{scale:1.04}
 <script>
 (function(){
 var T={
-fr:{nav_aria:'Principale',mt1:'DigDash : nouveau menu',mt2:'Dataviz : colonnes',mt3:'DigDash : accueil',mt4:'Dataviz : carte',mt5:'DigDash : page produit',mt6:'Dataviz : sankey',mt7:'Dataviz : carte de chaleur',mt8:'DigDash : page secteur',mt9:'DigDash : mobile',mt10:'Dataviz : jauge',mt11:'DigDash : accompagnement',mt12:'Dataviz : treemap',mt13:'DigDash : blog',
+fr:{nav_aria:'Principale',mt1:'DigDash : nouveau menu',mt2:'Dataviz : colonnes',mt3:'DigDash : accueil',mt4:'Dataviz : carte',mt5:'DigDash : page produit',mt6:'Dataviz : sankey',mt7:'Dataviz : carte de chaleur',mt8:'DigDash : page secteur',mt9:'DigDash : mobile',mt10:'Dataviz : jauge',mt11:'DigDash : accompagnement',mt12:'Dataviz : treemap',mt13:'DigDash : blog',
 nav_work:'Projets',nav_cv:'Parcours',nav_about:'À propos',nav_contact:'Contact',
 box_p:'Je conçois des produits intuitifs pour les utilisateurs et clairs pour les développeurs. Actuellement <strong>Product Designer chez DigDash</strong>.',
-h1:'Antoine Diokh, Product Designer chez DigDash',sub:'Product Designer chez DigDash',hint:'Inclinez la carte : le jour devient nuit',
-card_aria:'Carte sous-verre : touchez-la pour passer du jour à la nuit',
-card_alt:'Peinture sous-verre : pirogues peintes sur la plage de Guet Ndar, à Saint-Louis du Sénégal, sous un baobab',
+h1:'Antoine Diokh, Product Designer chez DigDash',sub:'Product Designer chez DigDash',hint:'Inclinez la carte : le jour devient nuit',
+card_aria:'Carte sous-verre : touchez-la pour passer du jour à la nuit',
+card_alt:"Peinture sous-verre : l’île de Fadiouth au bout de son pont de bois, ses greniers sur pilotis et une plage de coquillages",
 n_t:'De Saint-Louis du Sénégal à la Provence',
-n_p:"Une licence et un master à Saint-Louis, un master en Franche-Comté, puis le design produit près d'Aix-en-Provence.",
-d_stl:'Saint-Louis, Sénégal',p_edu:'Formation',p_job:'Expérience',p_cert:'Certifications',
+n_p:"Une licence et un master à Saint-Louis, un master en Franche-Comté, puis le design produit près d’Aix-en-Provence.",
+dots_aria:'Étapes du parcours',d_stl:'Saint-Louis, Sénégal',p_edu:'Formation',p_job:'Expérience',p_cert:'Certifications :',
 e1:'Master Design de Produits et Services Multimédias',e2:'Master 2 Communication des technologies numériques',e3:'Licence en Infographie',
 j1d:'2023 → auj.',
 j1_1:'Recherche utilisateur (entretiens, tests, observations) pour orienter les évolutions produit',
 j1_2:'Participation au nouveau thème visuel DigDash Enterprise (Figma)',
-j1_3:'Design de tableaux de bord livrés aux clients : prototypes, user flows et wireframes',
-j1_4:'Collaboration avec les développeurs ; print et motion (salons, tutoriels, webinaires)',
-j2:'UX Designer, stage',j2_1:"Refonte de l'ergonomie du site et de l'arborescence du menu",
-j2_2:"Icônes de l'application mobile BiopoolConnect et prototypage 3D (3ds Max)",j2_3:'Print et motion : plaquettes, étiquettes produits, animations 2D',
+j1_3:'Design de tableaux de bord livrés aux clients : prototypes, user flows et wireframes',
+j1_4:'Collaboration avec les développeurs ; print et motion (salons, tutoriels, webinaires)',
+j2:'UX Designer, stage',j2_1:"Refonte de l’ergonomie du site et de l’arborescence du menu",
+j2_2:"Icônes de l’application mobile BiopoolConnect et prototypage 3D (3ds Max)",j2_3:'Print et motion : plaquettes, étiquettes produits, animations 2D',
 cv_l:'Ouvrir le CV',cv_s:'Ouvrir le CV (PDF)',
-w_t:"Des interfaces que personne n'a besoin d'expliquer",
-w_p:"Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. Faites défiler ou inclinez une carte pour revoir l'avant.",
-w1_k:'— Site web',w1_d:"Refonte de l'arborescence et de l'interface du site DigDash.",w1_aria:"DigDash, site web : lire l'étude de cas",
-w2_k:'— Graphiques du logiciel',w2_d:'Refonte des 37 graphiques du logiciel DigDash autour de règles communes.',w2_aria:"DigDash Dataviz : lire l'étude de cas",
-pf_case:"Lire l'étude de cas",pf_live:'Site en ligne',tag_a:'Après',tag_b:'Avant',
+w_t:"Des interfaces que personne n’a besoin d’expliquer",
+w_p:"Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. <span class=\"fx\">Faites défiler ou inclinez une carte pour revoir l’avant.</span>",
+w1_k:', site web',w1_d:"Refonte de l’arborescence et de l’interface du site DigDash.",w1_aria:"DigDash, site web : lire l’étude de cas",
+w2_k:', graphiques du logiciel',w2_d:'Refonte des 37 graphiques du logiciel DigDash autour de règles communes.',w2_aria:"DigDash Dataviz : lire l’étude de cas",
+pf_case:"Lire l’étude de cas",pf_live:'Site en ligne',tag_a:'Après',tag_b:'Avant',
 a_t:'Concevoir comme on reçoit',
-a_p:"Au Sénégal, la <i lang=\"wo\">teranga</i> est l'art de bien recevoir. Antoine conçoit ses interfaces dans cet esprit : personne ne devrait avoir besoin de les expliquer. Depuis 2023, il est <strong>Product Designer chez DigDash</strong> : thème visuel de la plateforme BI et tableaux de bord clients.",
-photo_alt:'Antoine Diokh, souriant, devant le logo DigDash sur un mur végétal',
-femme_alt:'Peinture sous-verre : une femme en boubou porte un panier sous un baobab, au coucher du soleil',
-car_alt:'Peinture sous-verre : un car rapide jaune et bleu dans une rue de Dakar',
-tm:"Ce qu'on en dit",
-q1:"« Antoine possède un talent avéré pour le graphisme. Il a su par ses compétences dépasser les attentes et fournir un travail de qualité. Vous pouvez compter sur Antoine. »",q1r:'Développeuse de réseau',
-q2:"« Je recommande Antoine vivement. Quelqu'un de très agréable au travail, qui sait travailler en équipe et définir ses priorités. Rapide, avec beaucoup de compétences dans divers domaines. »",q2r:'Responsable Communication',
-q3:"« Excellent collaborateur, toujours à l'écoute, très efficace et totalement engagé. »",
+a_p:"Au Sénégal, la <i lang=\"wo\">teranga</i> est l’art de bien recevoir. Antoine conçoit ses interfaces dans cet esprit : personne ne devrait avoir besoin de les expliquer. Depuis 2023, il est <strong>Product Designer chez DigDash</strong> : thème visuel de la plateforme BI et tableaux de bord clients.",
+por_aria:'Antoine Diokh dessiné en Bour Sine, roi du Sine, façon peinture sous-verre. Touchez le portrait pour revoir la photo',
+por_alt:'Antoine Diokh dessiné en Bour Sine, roi sérère du Sine, façon peinture sous-verre',photo_alt:"Photo d’Antoine Diokh, souriant",
+peche_alt:'Peinture sous-verre : une femme porte une bassine de coquillages dans la mangrove, au coucher du soleil',
+lutte_alt:'Peinture sous-verre : deux lutteurs sérères face à face sous un baobab, au son des tambours',
+tm:"Ce qu’on en dit",
+q1:"« Antoine possède un talent avéré pour le graphisme. Il a su par ses compétences dépasser les attentes et fournir un travail de qualité. Vous pouvez compter sur Antoine. »",q1r:'Développeuse de réseau',
+q2:"« Je recommande Antoine vivement. Quelqu’un de très agréable au travail, qui sait travailler en équipe et définir ses priorités. Rapide, avec beaucoup de compétences dans divers domaines. »",q2r:'Responsable Communication',
+q3:"« Excellent collaborateur, toujours à l’écoute, très efficace et totalement engagé. »",
 wd_t:'Dans le détail',wd_p:'Écrans livrés et graphiques redessinés, du menu du site au tableau de bord.',
 ct_t:'Parlons de votre prochain produit',ct_p:'Toujours partant pour parler design produit, motion, dataviz ou de votre prochain recrutement.',ct_btn:'Écrire à Antoine',
-ft_follow:'Suivre',ft_contact:'Contact',ft_based:'Basé à',ft_thanks:'<i lang="wo">Jërëjëf</i> : merci de votre visite.',rights:'Tous droits renversés.',
-close:'Fermer le menu',lang_t:'Langue et thème',theme_t:'Thème',
-fp_title:'Essayer une police sur le nom',ax_w:'Graisse',ax_s:'Chasse',fp_static:'Police statique : axes indisponibles.',fp_var:'Police variable : graisse et chasse réglables.',
-theme_d:'Mode sombre',theme_l:'Mode clair',lang:'Switch to English',
-load:'Nanga def ?',load_s:'« Comment ça va ? », en wolof'},
+ft_follow:'Suivre',ft_contact:'Contact',ft_based:'Basé à',ft_thanks:'<i lang="wo">Jërëjëf</i> : merci de votre visite.',rights:'Tous droits renversés.',
+close:'Fermer le menu',lang_t:'Langue et affichage',theme_t:'Thème',
+fp_title:'Essayer une police sur le nom',ax_w:'Graisse',ax_s:'Chasse',fp_static:'Police statique : axes indisponibles.',fp_var:'Police variable : graisse et chasse réglables.',
+theme_d:'Thème sombre',simple_t:'Affichage simple',simple_p:'Textes agrandis, contraste renforcé, sans animation.',skip:'Aller au contenu',lang:'Switch to English',
+load:'Nanga def ?',load_s:'« Comment ça va ? », en wolof'},
 en:{nav_aria:'Main',mt1:'DigDash: new menu',mt2:'Dataviz: column chart',mt3:'DigDash: home page',mt4:'Dataviz: map',mt5:'DigDash: product page',mt6:'Dataviz: Sankey',mt7:'Dataviz: heatmap',mt8:'DigDash: sector page',mt9:'DigDash: mobile',mt10:'Dataviz: gauge',mt11:'DigDash: services page',mt12:'Dataviz: treemap',mt13:'DigDash: blog',
 nav_work:'Work',nav_cv:'Path',nav_about:'About',nav_contact:'Contact',
 box_p:'I design products that are intuitive for users and clear for developers. Currently <strong>Product Designer at DigDash</strong>.',
 h1:'Antoine Diokh, Product Designer at DigDash',sub:'Product Designer at DigDash',hint:'Tilt the card: day turns to night',
 card_aria:'Reverse glass painting card: tap it to switch from day to night',
-card_alt:'Reverse glass painting: painted pirogues on the beach of Guet Ndar, Saint-Louis, Senegal, under a baobab',
+card_alt:'Reverse glass painting: the island of Fadiouth at the end of its wooden bridge, granaries on stilts and a beach of shells',
 n_t:'From Saint-Louis, Senegal, to Provence',
-n_p:"A bachelor's and a master's in Saint-Louis, a master's in Franche-Comté, then product design near Aix-en-Provence.",
-d_stl:'Saint-Louis, Senegal',p_edu:'Education',p_job:'Experience',p_cert:'Certifications',
-e1:"Master's in Multimedia Product & Service Design",e2:"Master's 2 in Digital Technology Communication",e3:"Bachelor's in Infographics",
+n_p:"A bachelor’s and a master’s in Saint-Louis, a master’s in Franche-Comté, then product design near Aix-en-Provence.",
+dots_aria:'Stops along the way',d_stl:'Saint-Louis, Senegal',p_edu:'Education',p_job:'Experience',p_cert:'Certifications:',
+e1:"Master’s in Multimedia Product & Service Design",e2:"Master’s 2 in Digital Technology Communication",e3:"Bachelor’s in Infographics",
 j1d:'2023 → now',
 j1_1:'User research (interviews, tests, observations) to guide product decisions',
 j1_2:'Contribution to the new DigDash Enterprise visual theme (Figma)',
@@ -368,15 +425,16 @@ j2:'UX Designer, internship',j2_1:'Website ergonomics and menu architecture rede
 j2_2:'BiopoolConnect mobile app icons and 3D prototyping (3ds Max)',j2_3:'Print and motion: brochures, product labels, 2D animations',
 cv_l:'Open the resume',cv_s:'Open the resume (PDF)',
 w_t:'Interfaces nobody needs explained',
-w_p:'Two redesigns at DigDash: the website and the software’s 37 charts. Scroll or tilt a card to see the before.',
-w1_k:'— Website',w1_d:'Redesign of the DigDash website architecture and interface.',w1_aria:'DigDash website: read the case study',
-w2_k:'— Software charts',w2_d:'Redesign of the 37 charts in the DigDash software around shared rules.',w2_aria:'DigDash Dataviz: read the case study',
+w_p:'Two redesigns at DigDash: the website and the software’s 37 charts. <span class="fx">Scroll or tilt a card to see the before.</span>',
+w1_k:', website',w1_d:'Redesign of the DigDash website architecture and interface.',w1_aria:'DigDash website: read the case study',
+w2_k:', software charts',w2_d:'Redesign of the 37 charts in the DigDash software around shared rules.',w2_aria:'DigDash Dataviz: read the case study',
 pf_case:'Read the case study',pf_live:'Live site',tag_a:'After',tag_b:'Before',
 a_t:'Design the way you welcome',
 a_p:'In Senegal, <i lang="wo">teranga</i> is the art of welcoming people well. Antoine designs interfaces in that spirit: nobody should need them explained. Since 2023 he has been a <strong>Product Designer at DigDash</strong>: the BI platform’s visual theme and client dashboards.',
-photo_alt:'Antoine Diokh, smiling, in front of the DigDash logo on a moss wall',
-femme_alt:'Reverse glass painting: a woman in a boubou carries a basket under a baobab at sunset',
-car_alt:'Reverse glass painting: a yellow and blue car rapide in a Dakar street',
+por_aria:'Antoine Diokh drawn as the Bour Sine, king of Sine, in the style of a reverse glass painting. Tap the portrait to see the photo',
+por_alt:'Antoine Diokh drawn as the Bour Sine, Serer king of Sine, in the style of a reverse glass painting',photo_alt:'Photo of Antoine Diokh, smiling',
+peche_alt:'Reverse glass painting: a woman carries a basin of shellfish through the mangrove at sunset',
+lutte_alt:'Reverse glass painting: two Serer wrestlers face to face under a baobab, to the sound of drums',
 tm:'What people say',
 q1:'“Antoine has a definite talent for graphic design. He exceeded expectations and delivered quality work. You can count on Antoine.”',q1r:'Network Developer',
 q2:'“I highly recommend Antoine. Very pleasant to work with, a real team player who sets priorities clearly. Fast, with skills across many areas.”',q2r:'Communications Manager',
@@ -384,9 +442,9 @@ q3:'“Excellent collaborator, always attentive, very efficient and totally comm
 wd_t:'Up close',wd_p:'Shipped screens and redrawn charts, from the website menu to the dashboard.',
 ct_t:'Let’s talk about your next product',ct_p:'Always up for talking product design, motion, dataviz or your next hire.',ct_btn:'Write to Antoine',
 ft_follow:'Follow',ft_contact:'Contact',ft_based:'Based in',ft_thanks:'<i lang="wo">Jërëjëf</i>: thank you for visiting.',rights:'All rights relaxed.',
-close:'Close the menu',lang_t:'Language and theme',theme_t:'Theme',
+close:'Close the menu',lang_t:'Language and display',theme_t:'Theme',
 fp_title:'Try a typeface on the name',ax_w:'Weight',ax_s:'Width',fp_static:'Static font: axes unavailable.',fp_var:'Variable font: weight and width adjustable.',
-theme_d:'Dark mode',theme_l:'Light mode',lang:'Passer en français',
+theme_d:'Dark theme',simple_t:'Simple view',simple_p:'Larger text, stronger contrast, no animation.',skip:'Skip to content',lang:'Passer en français',
 load:'Nanga def?',load_s:'“How are you?” in Wolof'}
 };
 var FONTS=[
@@ -447,10 +505,10 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n-alt]').forEach(function(el){el.alt=T[l][el.dataset.i18nAlt]});
   document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',T[l][el.dataset.i18nAria])});
   document.querySelectorAll('.l-tag').forEach(function(t){t.dataset.a=T[l].tag_a;t.dataset.b=T[l].tag_b;t.textContent=t.classList.contains('before')?T[l].tag_b:T[l].tag_a});
-  var lb=$('#langBtn');lb.textContent=l==='fr'?'EN':'FR';lb.setAttribute('aria-label',T[l].lang);
+  var lb=$('#langBtn'),en=l==='fr';lb.querySelector('.short').textContent=en?'EN':'FR';var lg=lb.querySelector('.long');lg.textContent=en?'English':'Français';lg.lang=en?'en':'fr';lb.setAttribute('aria-label',T[l].lang);
   document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
   prev.textContent='Antoine Diokh';
-  AD.themeLabels={dark:T[l].theme_d,light:T[l].theme_l};AD.syncTheme();
+  AD.syncTheme();
   applyFont();buildFonts();tick();AD.wave();
 }
 $('#langBtn').addEventListener('click',function(){applyLang(lang==='fr'?'en':'fr')});
@@ -466,6 +524,7 @@ function tick(){
   }catch(e){$('#clock').textContent=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)}
 }
 setInterval(tick,30000);
+AD.onSimple=function(){applyLang(lang)};
 applyLang(lang);
 AD.loader(T[lang].load,T[lang].load_s);
 })();
