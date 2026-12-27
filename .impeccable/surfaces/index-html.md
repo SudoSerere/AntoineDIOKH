@@ -2,14 +2,14 @@
 version: 1
 slug: "index-html"
 primary_target: "index.html"
-related_targets: ["digdash.html","digdash-dataviz.html"]
+related_targets: ["digdash.html","digdash-dataviz.html","gestion-utilisateurs.html"]
 ---
 
-# Surface: portfolio redesign (index.html + both DigDash case studies)
+# Surface: portfolio redesign (index.html + the three case studies)
 
 Mode: Experience. Replaces the type-specimen site.
-Audience: recruiters and design leads hiring a Product Designer. Job: understand role and level in one viewport, open a DigDash case study or the CV, write to Antoine.
-Constraints: static HTML/CSS/JS, FR/EN on the home page, light/dark, a simple view for low vision, the fonts sampler survives (inside the menu), two real projects, three real testimonials, no invented claims. Pinned by the user: follow orangepanda.nl's design grammar; every image and reference evokes Antoine's Senegalese origins, and since 2026-12-22 precisely Joal-Fadiouth and the Serer of the Sine; images made with the AI image connector; both case studies dressed in the same theme.
+Audience: recruiters and design leads hiring a Product Designer. Job: understand role and level in one viewport, open a case study or the CV, write to Antoine.
+Constraints: static HTML/CSS/JS, FR/EN on the home page, light/dark, a simple view for low vision, the fonts sampler survives (inside the menu), three real projects, three real testimonials, no invented claims. Pinned by the user: follow orangepanda.nl's design grammar; every image and reference evokes Antoine's Senegalese origins, and since 2026-12-22 precisely Joal-Fadiouth and the Serer of the Sine; images made with the AI image connector; every case study dressed in the same theme.
 
 ## Direction contract
 
@@ -24,5 +24,6 @@ FIRST VIEWPORT: No visible headline (h1 is screen-reader only), black nav box (w
 FORM: Pinned by the user (orangepanda.nl grammar translated to Senegal). seed: skipped (direction pinned by the user; one-shot build, no concept roll)
 Signature interaction: lenticular tilt (pointer, touch or idle wobble) swaps two aligned images through a striped mask; headings write themselves letter by letter on scroll.
 Anti-slop pass (2026-12-22, asked by the owner, art direction and contents unchanged): no tile grids, no numbered steps, no icons above headings, no middots or two-tone headings; reasoning as lines, a drawn menu tree, the process as a route, rules shown with his own charts, testimonials as large quotes, four title steps.
+Third study (2026-12-27, asked by the owner): user management, an internal project, same page grammar. Its own ground (a creek of the delta at dawn), logo and names masked on every capture, and one block of the mockups the visitor can operate.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

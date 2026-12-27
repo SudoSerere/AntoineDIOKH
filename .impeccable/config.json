@@ -87,6 +87,42 @@
         ],
         "createdAt": "2026-12-22T22:46:55.517Z",
         "reason": "Agent: full-bleed sections; every visible text measured at 19 widths from 320 to 1024 px, none closer than 13 px to an edge once the night heading was fixed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "gestion-utilisateurs.html"
+        ],
+        "createdAt": "2026-12-27T22:32:58.353Z",
+        "reason": "Agent: full-bleed sections; every visible text measured at 28 widths from 320 to 1920 px, none closer than 11 px to an edge"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "gestion-utilisateurs.html"
+        ],
+        "createdAt": "2026-12-27T22:32:58.381Z",
+        "reason": "Agent: search placeholders measured in the browser at rgb(87,94,126) on white, 6.3:1; the detector reads the inherited white instead of ::placeholder"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "gestion-utilisateurs.html"
+        ],
+        "createdAt": "2026-12-27T22:32:58.408Z",
+        "reason": "Agent: the outer frame is the photo ground shared by every capture, the inner one is the rebuilt software panel, which is content"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "gestion-utilisateurs.html"
+        ],
+        "createdAt": "2026-12-27T22:32:58.433Z",
+        "reason": "Agent: functional mask, the 6px slats of the lenticular card reveal its second image, as on the other pages"
       }
     ]
   }

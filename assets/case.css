@@ -95,6 +95,9 @@ body:not(.dv) .duo .frame{aspect-ratio:1.18}
 .process .n{display:none}
 .process h3{font-size:var(--t4);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
 .process p{font-size:16px;line-height:1.45;color:var(--on-night-2);text-wrap:pretty}
+.process a{color:var(--on-night);text-underline-offset:3px}
+.process a:hover{text-decoration-thickness:3px}
+.ch#processus :focus-visible{outline-color:var(--on-night)}
 .ai{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 clamp(32px,6vw,96px);margin-top:clamp(100px,17vh,170px);text-align:left}
 .ai h3{font-size:var(--t2);font-weight:700;letter-spacing:-.04em;line-height:1;text-wrap:balance}
 .ai .mono{display:block;color:var(--on-night-2)}
@@ -138,7 +141,7 @@ body:not(.dv) .duo .frame{aspect-ratio:1.18}
 .more p{font-size:16px;color:var(--ink-2);margin:6px auto 0;max-width:56ch;text-wrap:balance}
 .more .compare,.more .solo{margin-top:26px}
 
-/* spécifique à l'étude Dataviz */
+/* études de maquettes (Dataviz, Gestion des utilisateurs) : les captures gardent leur format */
 .dv .frame img{aspect-ratio:auto;object-fit:contain}
 .dv .compare.ba{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:start}
 .dv .ch .wide{margin-top:clamp(12px,1.6vw,22px)}
@@ -161,6 +164,54 @@ body:not(.dv) .duo .frame{aspect-ratio:1.18}
 .pal-row:last-child .sw8 i{border-radius:6px}
 .sw8 span{display:block;margin-top:10px;padding-right:6px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw8 code{font-size:14px;color:var(--ink-2)}
+
+/* étude Gestion des utilisateurs : le bloc « Profils » de la maquette, à manipuler.
+   Ses couleurs sont celles du logiciel : du contenu, comme la palette Dataviz. */
+.essai{container-type:inline-size;padding:7%;border-radius:10px;background:url(gestion-utilisateurs/fond.webp) 50% 60%/cover;box-shadow:var(--lift)}
+.es{--lh:166px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:0 16px;padding:22px;border-radius:12px;background:#323b5e;color:#fff;font-size:14px;line-height:1.3;text-align:left;box-shadow:var(--lift)}
+.es-c{display:grid;gap:8px;min-width:0}
+.es-t{display:flex;align-items:center;gap:8px;font-weight:600}
+.es-t b{min-width:22px;padding:3px 7px;border-radius:10px;background:#39486c;color:#d5dbea;font-size:12px;font-weight:600;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
+.es-s{position:relative;display:block}
+.es-s .icon{position:absolute;left:10px;top:50%;width:16px;height:16px;translate:0 -50%;color:#575e7e;pointer-events:none}
+.es-s input{width:100%;height:34px;padding:0 8px 0 34px;border:0;border-radius:6px;background:#fff;color:#1c2340;font:500 14px/1.2 var(--font);-webkit-appearance:none;appearance:none}
+.es-s input::placeholder{color:#575e7e;opacity:1}
+.es-l{position:relative;height:var(--lh);padding:8px 0;overflow-y:auto;border-radius:6px;background:#fff;color:#1c2340;list-style:none;scrollbar-width:thin;scrollbar-color:#a9b0c6 #fff}
+.es-l li{display:flex;gap:10px;min-height:30px;padding:6px 12px;cursor:pointer;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
+.es-l li[hidden]{display:none}
+.es-l li:hover{background:#eef6fb}
+.es-l li[aria-selected=true]{background:#d3eef9;font-weight:700}
+.es-l li[data-i]::before{content:attr(data-i);flex:none;min-width:1ch;color:#575e7e;font-weight:600;font-variant-numeric:tabular-nums}
+.es-l.vide::before{content:'Aucun profil';display:block;padding:6px 12px;color:#575e7e}
+.es-b{align-self:end;height:var(--lh);display:grid;align-content:center;gap:8px}
+.es-b button{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:#11a0d9;color:#141a33;transition:background .2s var(--ease),color .2s var(--ease)}
+.es-b button .icon{width:18px;height:18px;stroke-width:2.4}
+.es-b button[aria-disabled=true]{background:#364367;color:#7d88ad;cursor:default}
+.es-b button:not([aria-disabled=true]):hover{background:#4fbce8}
+.es-b i{font-style:normal}
+/* infobulle : le nom du bouton, au survol et au clavier */
+.es-b span{position:absolute;z-index:3;left:50%;bottom:calc(100% + 8px);translate:-50% 0;display:flex;align-items:center;gap:.3em;padding:7px 10px;border-radius:5px;background:#141a33;color:#fff;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.es-b button+button span{top:calc(100% + 8px);bottom:auto}
+.es-b small{margin-left:.4em;padding:3px 6px;border-radius:3px;background:#39486c;color:#d5dbea;font-size:12px;font-weight:500}
+.es-b button:focus-visible span{opacity:1}
+@media (hover:hover){.es-b button:hover span{opacity:1}}
+.es :focus-visible{outline-color:#fff}
+.es-s input:focus-visible,.es-l:focus-visible{outline:2px solid #11a0d9;outline-offset:2px}
+/* apparaît dès qu'un profil a bougé, sans décaler la légende */
+.es-r{margin:-5px 0 -5px auto;padding:5px 0;font:600 14px/1.4 var(--font);color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.es-r:hover{text-decoration-thickness:2.5px}
+.es-r[hidden]{display:none}
+/* à l'étroit, les listes s'empilent et les boutons disent leur nom */
+@container (max-width:560px){
+  .es{--lh:auto;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+  .es-l{height:186px}
+  .es-b+.es-c .es-l{height:152px}
+  .es-l li{min-height:34px;padding:8px 12px}
+  .es-b{grid-template-columns:1fr 1fr;align-self:auto}
+  .es-b button{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;height:40px;padding:0 10px;font-size:14px;font-weight:600}
+  .es-b span,.es-b button+button span{position:static;translate:none;padding:0;background:none;color:inherit;opacity:1}
+  .es-b :is(i,small){display:none}
+}
 
 @media (max-width:900px){
   .facts{display:grid;grid-template-columns:repeat(2,minmax(0,16rem))}

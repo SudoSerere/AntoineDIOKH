@@ -60,8 +60,8 @@
 .lede{max-width:42ch;margin:24px auto 0;font-size:20px;font-weight:500;line-height:1.4;text-wrap:balance}
 .stack{list-style:none;display:grid;justify-items:center;gap:clamp(90px,16vh,150px);margin-top:clamp(80px,13vh,130px)}
 .work .lenti{width:min(660px,88vw);aspect-ratio:16/10}
-.work h3{margin-top:28px;font-size:var(--t4);font-weight:700;letter-spacing:-.03em;line-height:1.05}
-.work p{max-width:44ch;margin:8px auto 0;font-size:16px;font-weight:500;color:var(--ink-2)}
+.work h3{margin-top:28px;font-size:var(--t4);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.work p{max-width:44ch;margin:8px auto 0;font-size:16px;font-weight:500;color:var(--ink-2);text-wrap:balance}
 .work-l{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin-top:22px}
 /* ── à propos ── */
 .about{position:relative;z-index:2;background:var(--paper);padding:clamp(140px,22vh,240px) var(--pad) 0;text-align:center}
@@ -159,7 +159,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
 <div class="lift">
 <section class="hero" id="top" aria-labelledby="title">
   <div class="hero-h">
-    <h1 class="sr" data-i18n="h1">Antoine Diokh, Product Designer chez DigDash</h1>
+    <h1 class="sr" id="title" data-i18n="h1">Antoine Diokh, Product Designer chez DigDash</h1>
     <p class="hero-sub note" data-i18n="sub">Product Designer chez DigDash</p>
   </div>
   <div class="hd">
@@ -229,7 +229,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
 
 <section class="works" id="projets" aria-labelledby="hW">
   <h2 class="wave" id="hW" data-wave data-i18n="w_t">Des interfaces que personne n’a besoin d’expliquer</h2>
-  <p class="lede" data-i18n="w_p">Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. <span class="fx">Faites défiler ou inclinez une carte pour revoir l’avant.</span></p>
+  <p class="lede" data-i18n="w_p">Trois refontes : un site web, 37 graphiques et la gestion des utilisateurs d’un logiciel. <span class="fx">Faites défiler ou inclinez une carte pour revoir l’avant.</span></p>
   <ul class="stack">
     <li class="work">
       <a class="lenti" href="digdash.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash, site web : lire l’étude de cas" data-i18n-aria="w1_aria">
@@ -250,6 +250,16 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
       <h3>DigDash Dataviz<span data-i18n="w2_k">, graphiques du logiciel</span></h3>
       <p data-i18n="w2_d">Refonte des 37 graphiques du logiciel DigDash autour de règles communes.</p>
       <div class="work-l"><a class="btn" href="digdash-dataviz.html"><span data-i18n="pf_case">Lire l’étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a></div>
+    </li>
+    <li class="work">
+      <a class="lenti" href="gestion-utilisateurs.html" data-lenti data-scroll data-flip="neg" aria-label="Gestion des utilisateurs : lire l’étude de cas" data-i18n-aria="w3_aria">
+        <img class="l-a" src="assets/gestion-utilisateurs/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
+        <img class="l-b" src="assets/gestion-utilisateurs/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
+        <span class="l-sheen"></span><span class="l-tag" data-a="Après" data-b="Avant">Après</span>
+      </a>
+      <h3 data-i18n="w3_t">Gestion des utilisateurs, projet interne</h3>
+      <p data-i18n="w3_d">Créer et modifier un utilisateur, repensé avec ce que React permet.</p>
+      <div class="work-l"><a class="btn" href="gestion-utilisateurs.html"><span data-i18n="pf_case">Lire l’étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a></div>
     </li>
   </ul>
 </section>
@@ -281,7 +291,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
 <section class="wild" id="atelier" aria-labelledby="hD">
   <div class="wild-h">
     <h2 class="wave" id="hD" data-wave data-i18n="wd_t">Dans le détail</h2>
-    <p class="lede" data-i18n="wd_p">Écrans livrés et graphiques redessinés, du menu du site au tableau de bord.</p>
+    <p class="lede" data-i18n="wd_p">Écrans et graphiques redessinés, du menu du site à la fiche utilisateur.</p>
     <div class="card" data-float><img src="assets/home/lutte.webp" width="840" height="1123" loading="lazy" data-i18n-alt="lutte_alt" alt="Peinture sous-verre : deux lutteurs sérères face à face sous un baobab, au son des tambours"></div>
   </div>
   <div class="rows">
@@ -291,6 +301,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
       <a class="tile" href="digdash.html" aria-label="DigDash : accueil" data-i18n-aria="mt3"><img src="assets/home/m-home-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <span class="tile"><img src="assets/home/fadiouth-nuit.webp" width="840" height="1123" alt="" loading="lazy"></span>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : carte" data-i18n-aria="mt4"><img src="assets/home/m-carte-apres.webp" width="961" height="520" alt="" loading="lazy"></a>
+      <a class="tile" href="gestion-utilisateurs.html" aria-label="Utilisateurs : rôles" data-i18n-aria="mt14"><img src="assets/home/m-roles-apres.webp" width="857" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : page produit" data-i18n-aria="mt5"><img src="assets/home/m-produit-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : sankey" data-i18n-aria="mt6"><img src="assets/home/m-sankey-apres.webp" width="1018" height="520" alt="" loading="lazy"></a>
     </div>
@@ -298,6 +309,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : carte de chaleur" data-i18n-aria="mt7"><img src="assets/home/m-heatmap-apres.webp" width="1340" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : page secteur" data-i18n-aria="mt8"><img src="assets/home/m-secteur-after.webp" width="832" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash.html" aria-label="DigDash : mobile" data-i18n-aria="mt9"><img src="assets/home/m-mobile-after.webp" width="240" height="520" alt="" loading="lazy"></a>
+      <a class="tile" href="gestion-utilisateurs.html" aria-label="Utilisateurs : fiche" data-i18n-aria="mt15"><img src="assets/home/m-utilisateur-apres.webp" width="924" height="520" alt="" loading="lazy"></a>
       <a class="tile" href="digdash-dataviz.html" aria-label="Dataviz : jauge" data-i18n-aria="mt10"><img src="assets/home/m-jauge-apres.webp" width="1328" height="520" alt="" loading="lazy"></a>
       <span class="tile"><img src="assets/home/cueilleuses.webp" width="840" height="1123" alt="" loading="lazy"></span>
       <a class="tile" href="digdash.html" aria-label="DigDash : accompagnement" data-i18n-aria="mt11"><img src="assets/home/m-services-after.webp" width="832" height="520" alt="" loading="lazy"></a>
@@ -366,7 +378,7 @@ try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
 <script>
 (function(){
 var T={
-fr:{nav_aria:'Principale',mt1:'DigDash : nouveau menu',mt2:'Dataviz : colonnes',mt3:'DigDash : accueil',mt4:'Dataviz : carte',mt5:'DigDash : page produit',mt6:'Dataviz : sankey',mt7:'Dataviz : carte de chaleur',mt8:'DigDash : page secteur',mt9:'DigDash : mobile',mt10:'Dataviz : jauge',mt11:'DigDash : accompagnement',mt12:'Dataviz : treemap',mt13:'DigDash : blog',
+fr:{nav_aria:'Principale',mt1:'DigDash : nouveau menu',mt2:'Dataviz : colonnes',mt3:'DigDash : accueil',mt4:'Dataviz : carte',mt5:'DigDash : page produit',mt6:'Dataviz : sankey',mt7:'Dataviz : carte de chaleur',mt8:'DigDash : page secteur',mt9:'DigDash : mobile',mt10:'Dataviz : jauge',mt11:'DigDash : accompagnement',mt12:'Dataviz : treemap',mt13:'DigDash : blog',mt14:'Utilisateurs : rôles',mt15:'Utilisateurs : fiche',
 nav_work:'Projets',nav_cv:'Parcours',nav_about:'À propos',nav_contact:'Contact',
 box_p:'Je conçois des produits intuitifs pour les utilisateurs et clairs pour les développeurs. Actuellement <strong>Product Designer chez DigDash</strong>.',
 h1:'Antoine Diokh, Product Designer chez DigDash',sub:'Product Designer chez DigDash',hint:'Inclinez la carte : le jour devient nuit',
@@ -385,9 +397,10 @@ j2:'UX Designer, stage',j2_1:"Refonte de l’ergonomie du site et de l’arbores
 j2_2:"Icônes de l’application mobile BiopoolConnect et prototypage 3D (3ds Max)",j2_3:'Print et motion : plaquettes, étiquettes produits, animations 2D',
 cv_l:'Ouvrir le CV',cv_s:'Ouvrir le CV (PDF)',
 w_t:"Des interfaces que personne n’a besoin d’expliquer",
-w_p:"Deux refontes menées chez DigDash : le site web et les 37 graphiques du logiciel. <span class=\"fx\">Faites défiler ou inclinez une carte pour revoir l’avant.</span>",
+w_p:"Trois refontes : un site web, 37 graphiques et la gestion des utilisateurs d’un logiciel. <span class=\"fx\">Faites défiler ou inclinez une carte pour revoir l’avant.</span>",
 w1_k:', site web',w1_d:"Refonte de l’arborescence et de l’interface du site DigDash.",w1_aria:"DigDash, site web : lire l’étude de cas",
 w2_k:', graphiques du logiciel',w2_d:'Refonte des 37 graphiques du logiciel DigDash autour de règles communes.',w2_aria:"DigDash Dataviz : lire l’étude de cas",
+w3_t:'Gestion des utilisateurs, projet interne',w3_d:'Créer et modifier un utilisateur, repensé avec ce que React permet.',w3_aria:"Gestion des utilisateurs : lire l’étude de cas",
 pf_case:"Lire l’étude de cas",pf_live:'Site en ligne',tag_a:'Après',tag_b:'Avant',
 a_t:'Concevoir comme on reçoit',
 a_p:"Au Sénégal, la <i lang=\"wo\">teranga</i> est l’art de bien recevoir. Antoine conçoit ses interfaces dans cet esprit : personne ne devrait avoir besoin de les expliquer. Depuis 2023, il est <strong>Product Designer chez DigDash</strong> : thème visuel de la plateforme BI et tableaux de bord clients.",
@@ -399,14 +412,14 @@ tm:"Ce qu’on en dit",
 q1:"« Antoine possède un talent avéré pour le graphisme. Il a su par ses compétences dépasser les attentes et fournir un travail de qualité. Vous pouvez compter sur Antoine. »",q1r:'Développeuse de réseau',
 q2:"« Je recommande Antoine vivement. Quelqu’un de très agréable au travail, qui sait travailler en équipe et définir ses priorités. Rapide, avec beaucoup de compétences dans divers domaines. »",q2r:'Responsable Communication',
 q3:"« Excellent collaborateur, toujours à l’écoute, très efficace et totalement engagé. »",
-wd_t:'Dans le détail',wd_p:'Écrans livrés et graphiques redessinés, du menu du site au tableau de bord.',
+wd_t:'Dans le détail',wd_p:'Écrans et graphiques redessinés, du menu du site à la fiche utilisateur.',
 ct_t:'Parlons de votre prochain produit',ct_p:'Toujours partant pour parler design produit, motion, dataviz ou de votre prochain recrutement.',ct_btn:'Écrire à Antoine',
 ft_follow:'Suivre',ft_contact:'Contact',ft_based:'Basé à',ft_thanks:'<i lang="wo">Jërëjëf</i> : merci de votre visite.',rights:'Tous droits renversés.',
 close:'Fermer le menu',lang_t:'Langue et affichage',theme_t:'Thème',
 fp_title:'Essayer une police sur le nom',ax_w:'Graisse',ax_s:'Chasse',fp_static:'Police statique : axes indisponibles.',fp_var:'Police variable : graisse et chasse réglables.',
 theme_d:'Thème sombre',simple_t:'Affichage simple',simple_p:'Textes agrandis, contraste renforcé, sans animation.',skip:'Aller au contenu',lang:'Switch to English',
 load:'Nanga def ?',load_s:'« Comment ça va ? », en wolof'},
-en:{nav_aria:'Main',mt1:'DigDash: new menu',mt2:'Dataviz: column chart',mt3:'DigDash: home page',mt4:'Dataviz: map',mt5:'DigDash: product page',mt6:'Dataviz: Sankey',mt7:'Dataviz: heatmap',mt8:'DigDash: sector page',mt9:'DigDash: mobile',mt10:'Dataviz: gauge',mt11:'DigDash: services page',mt12:'Dataviz: treemap',mt13:'DigDash: blog',
+en:{nav_aria:'Main',mt1:'DigDash: new menu',mt2:'Dataviz: column chart',mt3:'DigDash: home page',mt4:'Dataviz: map',mt5:'DigDash: product page',mt6:'Dataviz: Sankey',mt7:'Dataviz: heatmap',mt8:'DigDash: sector page',mt9:'DigDash: mobile',mt10:'Dataviz: gauge',mt11:'DigDash: services page',mt12:'Dataviz: treemap',mt13:'DigDash: blog',mt14:'Users: roles',mt15:'Users: account form',
 nav_work:'Work',nav_cv:'Path',nav_about:'About',nav_contact:'Contact',
 box_p:'I design products that are intuitive for users and clear for developers. Currently <strong>Product Designer at DigDash</strong>.',
 h1:'Antoine Diokh, Product Designer at DigDash',sub:'Product Designer at DigDash',hint:'Tilt the card: day turns to night',
@@ -425,9 +438,10 @@ j2:'UX Designer, internship',j2_1:'Website ergonomics and menu architecture rede
 j2_2:'BiopoolConnect mobile app icons and 3D prototyping (3ds Max)',j2_3:'Print and motion: brochures, product labels, 2D animations',
 cv_l:'Open the resume',cv_s:'Open the resume (PDF)',
 w_t:'Interfaces nobody needs explained',
-w_p:'Two redesigns at DigDash: the website and the software’s 37 charts. <span class="fx">Scroll or tilt a card to see the before.</span>',
+w_p:'Three redesigns: a website, 37 charts and the user management of a software product. <span class="fx">Scroll or tilt a card to see the before.</span>',
 w1_k:', website',w1_d:'Redesign of the DigDash website architecture and interface.',w1_aria:'DigDash website: read the case study',
 w2_k:', software charts',w2_d:'Redesign of the 37 charts in the DigDash software around shared rules.',w2_aria:'DigDash Dataviz: read the case study',
+w3_t:'User management, internal project',w3_d:'Creating and editing a user, rethought with what React makes possible.',w3_aria:'User management: read the case study',
 pf_case:'Read the case study',pf_live:'Live site',tag_a:'After',tag_b:'Before',
 a_t:'Design the way you welcome',
 a_p:'In Senegal, <i lang="wo">teranga</i> is the art of welcoming people well. Antoine designs interfaces in that spirit: nobody should need them explained. Since 2023 he has been a <strong>Product Designer at DigDash</strong>: the BI platform’s visual theme and client dashboards.',
@@ -439,7 +453,7 @@ tm:'What people say',
 q1:'“Antoine has a definite talent for graphic design. He exceeded expectations and delivered quality work. You can count on Antoine.”',q1r:'Network Developer',
 q2:'“I highly recommend Antoine. Very pleasant to work with, a real team player who sets priorities clearly. Fast, with skills across many areas.”',q2r:'Communications Manager',
 q3:'“Excellent collaborator, always attentive, very efficient and totally committed.”',
-wd_t:'Up close',wd_p:'Shipped screens and redrawn charts, from the website menu to the dashboard.',
+wd_t:'Up close',wd_p:'Redrawn screens and charts, from the website menu to the user form.',
 ct_t:'Let’s talk about your next product',ct_p:'Always up for talking product design, motion, dataviz or your next hire.',ct_btn:'Write to Antoine',
 ft_follow:'Follow',ft_contact:'Contact',ft_based:'Based in',ft_thanks:'<i lang="wo">Jërëjëf</i>: thank you for visiting.',rights:'All rights relaxed.',
 close:'Close the menu',lang_t:'Language and display',theme_t:'Theme',

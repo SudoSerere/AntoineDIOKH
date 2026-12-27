@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:.2rem}
 :is(a,button,summary):focus-visible{background:var(--sun);color:#000}
 .lenti:focus-visible,.frame:focus-visible{background:none;color:var(--ink)}
-.ulink[target=_blank]::after,.btn[target=_blank]::after,.facts a::after{content:" (nouvel onglet)";font-weight:400}
+.ulink[target=_blank]::after,.btn[target=_blank]::after,:is(.facts,.process) a::after{content:" (nouvel onglet)";font-weight:400}
 :lang(en) .ulink[target=_blank]::after,:lang(en) .btn[target=_blank]::after{content:" (new tab)"}
 :is(.ulink,.btn,.facts a)[target=_blank] .icon{display:none}
 .skip{position:fixed;left:1rem;top:-10rem;z-index:9;padding:.7rem 1rem;background:var(--sun);color:#000;font-weight:700}
@@ -125,6 +125,27 @@ figcaption{margin-top:.6rem}
 .sw8 li{display:flex;align-items:center;gap:1rem}
 .sw8 i{width:3rem;height:2.4rem;border:2px solid var(--ink);border-radius:.3rem;flex:none}
 .sw8 span{font-weight:700}
+
+/* le bloc « Profils » à manipuler : listes l'une sous l'autre, boutons nommés, pleins quand ils servent */
+.es-c,.es-b{margin-top:1.25rem}
+.es-t{font-weight:700}
+.es-s .icon,.es-b .icon{display:none}
+.es-s input{width:100%;min-height:3rem;margin-top:.5rem;padding:.4rem .8rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--paper);color:inherit;font:inherit}
+.es-s input::placeholder{color:inherit;opacity:.75}
+.es-l{position:relative;min-height:15rem;margin-top:.6rem;padding:0;border:2px solid var(--ink);border-radius:.4rem;list-style:none}
+.es-l li{max-width:none;min-height:2.75rem;margin:0;padding:.5rem .8rem;cursor:pointer}
+.es-l li[hidden]{display:none}
+.es-l li[data-i]::before{content:attr(data-i) ". "}
+.es-l li[aria-selected=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.es-l.vide::before{content:'Aucun profil';display:block;padding:.5rem .8rem}
+.es-b{display:flex;flex-wrap:wrap;gap:.6rem}
+:where(.es-b) button{min-height:3rem;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--ink);color:var(--paper);font-weight:700}
+.es-b button[aria-disabled=true]:not(:focus-visible){background:none;color:var(--ink)}
+.es-b button[aria-disabled=true]{border-style:dashed;cursor:default}
+.es-b small{display:none}
+.essai [data-dit]{min-height:1.6em;margin-top:1rem;font-weight:700}
+.es-r{min-height:2.75rem;margin-left:.6rem;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+.es-r[hidden]{display:none}
 
 /* ── pied de page ── */
 .ft{margin-top:3.5rem;padding-top:2rem;border-top:3px solid var(--ink)}

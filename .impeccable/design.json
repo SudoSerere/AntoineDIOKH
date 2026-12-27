@@ -280,7 +280,7 @@
       {
         "name": "hairline",
         "value": "0 0 0 1px #e4e4e4",
-        "purpose": "Chart close-ups of the Dataviz rules."
+        "purpose": "Close-ups that show the rules."
       }
     ],
     "motion": [
@@ -429,7 +429,7 @@
       "White paper and true black night chapters; light and dark themes from one token set.",
       "Colour only from imagery, plus the sun accent.",
       "One family, four title steps, four text sizes.",
-      "Lenticular tilt card as the signature object, on the home page and both case studies.",
+      "Lenticular tilt card as the signature object, on the home page and the three case studies.",
       "Content sits on the page: no grid of boxes around text.",
       "Scroll-linked motion, with complete reduced-motion fallbacks and a full simple view."
     ],

@@ -219,7 +219,7 @@ One typeface, Bricolage Grotesque, carries everything: heavy, tightly tracked di
 - White paper and true black night chapters; light and dark themes from one token set.
 - Colour only from imagery, plus the sun accent.
 - One family, four title steps, four text sizes.
-- Lenticular tilt card as the signature object, on the home page and both case studies.
+- Lenticular tilt card as the signature object, on the home page and the three case studies.
 - Content sits on the page: no grid of boxes around text.
 - Scroll-linked motion, with complete reduced-motion fallbacks and a full simple view.
 
@@ -238,7 +238,7 @@ A greyscale interface that lets painted and photographic imagery hold the colour
 - **Night** (`night`, `on-night`, `on-night-2`): black chapters, the same in both themes. `night-2` fills the opaque panels on the map and the menu; `night-3` draws the hairlines on black.
 - **Chip Grey** (`chip`): chips inside the black navigation box. In dark theme the box inverts (`--box:#f2f2f2`, `--chip:#d2d2d2`) and highlighted chips swap through `--hl` / `--hl-ink`.
 
-The swatches of the Dataviz case study (indigo, orange, turquoise…) are content: they show the palette designed for the charts and never dress the interface. The browser bar follows the theme through `<meta name="theme-color">`.
+The swatches of the Dataviz case study (indigo, orange, turquoise…) and the blues of the block to try in the user management study are content: they show the palette designed for the charts and the software's own colours, and never dress the interface. The browser bar follows the theme through `<meta name="theme-color">`.
 
 ### Named Rules
 **The Colour-From-Art Rule.** Surfaces are greyscale. Hue enters through imagery and the sun accent only.
@@ -277,13 +277,13 @@ French typography is part of the system: typographic apostrophes, no-break space
 
 Centred headings, generous vertical air, content capped at 1240px, an 8px gutter (4px between chips), edges at `--pad`. Text is never boxed to look organised: structure comes from alignment, lines and real images.
 
-Home: hero → night chapter with the map of the creeks, the route Joal-Fadiouth → Saint-Louis → Franche-Comté → Aix-en-Provence → Fuveau and two opaque panels → two project cards → portrait → testimonials → mosaic of real captures → final call → footer on a bed of shells.
+Home: hero → night chapter with the map of the creeks, the route Joal-Fadiouth → Saint-Louis → Franche-Comté → Aix-en-Provence → Fuveau and two opaque panels → three project cards → portrait → testimonials → mosaic of real captures → final call → footer on a bed of shells.
 
 Case studies: hero with a landscape card → night introduction with a line of credits → chapters (heading, one sentence, reasoning, comparison) → black process chapter → result and extra views → next project → footer.
 
 The hero is sticky (`100svh`) and the following sections slide over it. The night chapter arrives with the skyline of Fadiouth on its top edge, whose windows light up one by one. The mini navigation (Contact and Menu) appears after 90% of the first viewport.
 
-Breakpoints: **1240px** the map panels move under the map, so no city is covered; **900px** two-column blocks stack, the process reads top to bottom, the map becomes portrait; **760px** the navigation box spans the width and keeps Contact, language and menu, and the card sits lower; **640px** comparisons and rules go to one column. The simple view has a single step at 48rem.
+Breakpoints: **1240px** the map panels move under the map, so no city is covered; **900px** two-column blocks stack, the process reads top to bottom, the map becomes portrait; **760px** the navigation box spans the width and keeps Contact, language and menu, and the card sits lower; **640px** comparisons and rules go to one column; **340px** the navigation box and the logo tighten, the footer goes to one column. The simple view has a single step at 48rem.
 
 ## Elevation & Depth
 
@@ -292,7 +292,7 @@ Flat, with one soft lift shadow for objects you could pick up: lenticular cards,
 ### Shadow Vocabulary
 - **Lift** (`--lift`: `0 1px 2px rgba(0,0,0,.08), 0 22px 44px -18px rgba(0,0,0,.42)`; dark: `.4` / `.9`).
 - **Inset matte** (`0 1px 3px rgba(0,0,0,.08)`): the capture inside a "before" frame's grey matte.
-- **Hairline** (`0 0 0 1px var(--tile-2)`): the chart close-ups of the Dataviz rules.
+- **Hairline** (`0 0 0 1px var(--tile-2)`): the close-ups that show the rules.
 
 ### Named Rules
 **The Held Object Rule.** Only physical objects get `--lift`, and nothing rises on hover.
@@ -323,7 +323,7 @@ Small radii that grow with the object: chips, tags and zoom icon 3px, buttons 4p
 Two aligned images; the second appears through vertical 6px slats whose width follows the card's rotation, with a soft sheen. Flat, only one image shows. Driven by the pointer, an idle sway (hero), the scroll position (projects, portrait, next project), or click, Enter and Space. `data-flip="neg"` puts the "before" on the opposite tilt; `.l-tag` swaps "Après" and "Avant". On the portrait, one side is the real photograph and the other the painting.
 
 ### Wave heading (signature)
-`data-wave` headings are split into letters that rise and straighten as the heading crosses the lower part of the viewport. The sentence stays available as `aria-label`.
+`data-wave` headings are split into letters that rise and straighten as the heading crosses the lower part of the viewport. The sentence stays available as `aria-label`. A no-break space keeps its two words together.
 
 ### Reasoning lines
 `.logic`: Constat, Choix, Intention as three lines, term on the left, 20px sentence on the right, "Choix" on sun.
@@ -338,9 +338,12 @@ Two aligned images; the second appears through vertical 6px slats whose width fo
 `.process`: four dots joined by the sun arcs of the home map, the last dot in sun. Vertical under 900px. `.flow` uses short sun dashes between steps.
 
 ### Captures
-- **Compare:** the "before" keeps a grey matte, the "after" fills its frame on a generated ground: the lagoon at blue hour for the website, the bed of shells for the charts. A permanent zoom icon says that a click enlarges.
-- **Rules:** each rule of the Dataviz study is shown by a close-up of a real chart, never by an icon.
+- **Compare:** the "before" keeps a grey matte, the "after" fills its frame on a generated ground: the lagoon at blue hour for the website, the bed of shells for the charts, a creek of the delta at dawn for the user management. A permanent zoom icon says that a click enlarges.
+- **Rules:** each rule is shown by a close-up of a real chart or a real screen, never by an icon.
 - **Palette:** wide swatches that touch like series in a chart; reserved statuses stay apart.
+
+### Block to try
+`.essai` (user management study): one block of the mockups, rebuilt in the page beside its "before" capture. Buttons light up when they can act, a tooltip names them on hover and focus, the order is numbered, "Recommencer" appears once something has moved. Everything works with the keyboard and is announced. Under 560px of its own width the lists stack and the buttons show their names. One such block per study at most, and only when the interaction is the subject.
 
 ### Mosaic
 Two rows of real captures drifting with the scroll. Hover or focus names the destination on a sun label; the focused tile comes to the centre.

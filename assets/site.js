@@ -53,9 +53,10 @@ AD.wave=function(){
     if(reduce){h.removeAttribute('aria-label');return}
     var src=h.cloneNode(true), out=d.createDocumentFragment(), letters=[];
     function words(str){
-      str.split(/(\s+)/).forEach(function(part){
+      /* l'insécable reste dans le mot : un « : » ne passe jamais seul à la ligne */
+      str.split(/([ \t\r\n]+)/).forEach(function(part){
         if(!part)return;
-        if(/^\s+$/.test(part)){out.appendChild(d.createTextNode(' '));return}
+        if(/^[ \t\r\n]+$/.test(part)){out.appendChild(d.createTextNode(' '));return}
         var w=d.createElement('span');w.className='w';
         Array.from(part).forEach(function(ch){var c=d.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c);letters.push(c)});
         out.appendChild(w);

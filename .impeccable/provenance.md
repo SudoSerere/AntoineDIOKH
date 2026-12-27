@@ -15,8 +15,9 @@ Les fichiers ci-dessous sont mis en ligne avec le site. La colonne « origine »
 | `assets/home/silhouette.webp`, `fenetres.webp` | Générée : silhouette de Fadiouth, dont on a tiré un masque et dix fenêtres. |
 | `assets/home/lit-coquillages.webp` | Générée : talus de coquillages, en bas de page. |
 | `assets/home/main.webp`, `main-s.webp` | Générée : main, index levé, détourée. Teint recalé sur celui de la photo d'Antoine (clarté médiane L* 41, contre 43 sur la photo). |
-| Fonds des captures (`*-after.jpg`, `*-apres.jpg`, `colonnes-survol.jpg`, `indicateur-iteration.jpg`, `lenti-*.jpg`, `cover.jpg`) | Générés : lagune à l'heure bleue pour le site DigDash, lit de coquillages pour Dataviz. Les captures posées dessus sont réelles (site DigDash, maquettes Figma). |
-| `assets/digdash-dataviz/regle-*.webp` | Gros plans recadrés dans les captures réelles des graphiques, version claire. Rien n'est généré. |
+| Fonds des captures (`*-after.jpg`, `*-apres.jpg`, `colonnes-survol.jpg`, `indicateur-iteration.jpg`, `lenti-*.jpg`, `cover.jpg`) | Générés : lagune à l'heure bleue pour le site DigDash, lit de coquillages pour Dataviz, bras du delta à l'aube pour la gestion des utilisateurs (`fond.webp`, le même fond sans capture). Les captures posées dessus sont réelles (site DigDash, maquettes Figma). |
+| `assets/gestion-utilisateurs/*`, `assets/home/m-roles-apres.webp`, `m-utilisateur-apres.webp` | Captures réelles des maquettes, du logiciel et de sa bêta. Le logo, un nom et les adresses y sont remplacés avant l'entrée dans le dépôt ; rien d'autre n'est retouché. |
+| `assets/digdash-dataviz/regle-*.webp`, `assets/gestion-utilisateurs/regle-*.webp` | Gros plans recadrés dans les captures réelles (graphiques en version claire, écrans). Rien n'est généré. |
 | `assets/home/m-*.webp` | Captures réelles, réduites pour la mosaïque. |
 | `*-before.jpg`, `*-avant.jpg` | Captures réelles de l'existant. |
 

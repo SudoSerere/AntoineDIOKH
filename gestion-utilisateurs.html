@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Créer et modifier un utilisateur dans un logiciel, repensé avec ce que React permet. Étude de cas d’Antoine Diokh.">
+<title>Étude de cas Gestion des utilisateurs, Antoine Diokh</title>
+<meta name="theme-color" content="#ffffff">
+<script>try{var t=localStorage.getItem('ad_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0d0d0d'}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gestion des utilisateurs, un formulaire qui réagit. Antoine Diokh">
+<meta property="og:description" content="Créer et modifier un utilisateur, repensé avec ce que React permet.">
+<meta property="og:url" content="https://sudoserere.github.io/AntoineDIOKH/gestion-utilisateurs.html">
+<meta property="og:image" content="https://sudoserere.github.io/AntoineDIOKH/assets/gestion-utilisateurs/cover.jpg">
+<link rel="preload" as="image" href="assets/gestion-utilisateurs/lenti-apres.jpg">
+<link rel="icon" type="image/png" href="assets/home/icone.png">
+<link rel="stylesheet" href="assets/site.css" data-std>
+<link rel="stylesheet" href="assets/case.css" data-std>
+<link rel="stylesheet" href="assets/simple.css" media="not all" data-simple>
+<script>
+/* affichage simple : une autre feuille de style sur le même contenu, choisie avant le premier affichage */
+function adSimple(on){
+  var d=document,f=d.getElementById('font-simple');
+  d.documentElement.classList.toggle('simple',on);
+  d.querySelectorAll('[data-std]').forEach(function(s){s.media=on?'not all':'all'});
+  d.querySelector('link[data-simple]').media=on?'all':'not all';
+  if(on&&!f){f=d.createElement('link');f.id='font-simple';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap';d.head.appendChild(f)}
+}
+try{if(localStorage.getItem('ad_simple')==='1')adSimple(true)}catch(e){}
+</script>
+</head>
+<body class="dv">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-ret" viewBox="0 0 24 24"><path d="M6 4v8a3 3 0 0 0 3 3h10M15 11l4 4-4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.1A8.7 8.7 0 0 1 8.9 4 8.8 8.8 0 1 0 20 15.1Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-curve" viewBox="0 0 24 24"><path d="M4 4c8 0 14 5 14 14M14 15l4 4 4-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#intro">Aller au contenu</a>
+<div class="mini" id="mini"><a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a><a class="chip hl" href="index.html#contact">Contact</a></div>
+
+<main>
+<div class="lift">
+<section class="hero wide" id="top" aria-labelledby="titre">
+  <div class="hero-h">
+  <h1 class="hero-t" id="titre"><span class="sr">Gestion des utilisateurs, étude de cas. </span>Un formulaire <br>qui réagit</h1>
+  <p class="hero-sub note">Étude de cas, projet interne, 2026</p>
+  </div>
+  <div class="hd">
+    <div class="navbox">
+      <button class="switch" type="button" role="switch" aria-checked="false" data-simple-btn><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Affichage simple</span><i aria-hidden="true"></i></button>
+      <nav class="chips" aria-label="Navigation de l’étude">
+        <a class="chip" href="index.html#projets"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>Projets</a>
+        <a class="chip wide-only" href="#decisions">Décisions</a>
+        <a class="chip wide-only" href="#processus">Processus</a>
+        <a class="chip hl" href="index.html#contact">Contact</a>
+        <button class="chip sq" type="button" data-theme-btn aria-pressed="false" aria-label="Thème sombre"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg><span class="long">Thème sombre</span></button>
+      </nav>
+      <p class="navbox-p"><strong>Étude de cas, projet interne, 2026.</strong> Créer et modifier un utilisateur, repensé avec ce que React permet.</p>
+    </div>
+    <a class="logo" href="index.html" aria-label="Antoine Diokh, accueil"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
+  </div>
+  <div class="stage" data-tilt-zone>
+    <div class="lenti" data-lenti data-idle data-flip="neg" aria-label="Carte avant/après : touchez-la pour revoir l’ancien écran">
+      <img class="l-a" src="assets/gestion-utilisateurs/lenti-apres.jpg" width="1600" height="1000" alt="Nouvelle fiche utilisateur : quatre onglets, les sections Compte, Contact, Préférences et Profils, puis Annuler et Enregistrer" fetchpriority="high">
+      <img class="l-b" src="assets/gestion-utilisateurs/lenti-avant.jpg" width="1600" height="1000" alt="">
+      <span class="l-sheen"></span><span class="l-tag" data-a="Après" data-b="Avant">Après</span>
+    </div>
+    <img class="hand" src="assets/home/main.webp" srcset="assets/home/main-s.webp 400w, assets/home/main.webp 668w" sizes="300px" width="668" height="1500" alt="">
+  </div>
+  <p class="hint note"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg><span>Inclinez la carte : l’ancien écran réapparaît</span></p>
+  <p class="wordmark" aria-hidden="true">Utilisateurs</p>
+</section>
+
+<section class="night" id="intro" aria-labelledby="intro-t">
+  <h2 class="wave" id="intro-t" data-wave>Changer de technologie, repenser l’écran</h2>
+  <p class="night-p">La consigne : revoir la création et la modification d’un utilisateur en tirant parti de React.</p>
+  <dl class="facts" aria-label="Repères du projet">
+    <div><dt class="mono">Rôle</dt><dd>UX/UI design</dd></div>
+    <div><dt class="mono">Périmètre</dt><dd>Fiche utilisateur, profils et rôles</dd></div>
+    <div><dt class="mono">Livrables</dt><dd>Maquettes Figma annotées</dd></div>
+    <div><dt class="mono">Captures</dt><dd>Logo masqué, un nom et les adresses remplacés</dd></div>
+  </dl>
+</section>
+</div>
+
+  <section class="ch" id="decisions" aria-labelledby="react-title">
+    <div class="head"><h2 class="wave" data-wave id="react-title">Ce que React change à l’écran</h2><span class="mono">État, mise à jour sur place, composants</span></div>
+    <p class="summary">React met à jour une partie de l’écran sans recharger le reste : l’interface peut répondre à chaque geste.</p>
+    <dl class="logic">
+      <div><dt>Constat</dt><dd>Des boutons toujours actifs, des listes qui repoussent le reste.</dd></div>
+      <div><dt>Choix</dt><dd>Montrer l’état de chaque élément au moment où il change.</dd></div>
+      <div><dt>Intention</dt><dd>Savoir ce qui est possible avant de cliquer.</dd></div>
+    </dl>
+    <ul class="rules" aria-label="Ce que React rend possible">
+      <li><img src="assets/gestion-utilisateurs/regle-selection.webp" width="800" height="450" alt="Gros plan : le profil Concepteur est choisi, le bouton d’ajout est bleu, le bouton de retrait est grisé" loading="lazy"><b>Un bouton s’allume quand il sert</b>La sélection pilote les boutons autour d’elle.</li>
+      <li><img src="assets/gestion-utilisateurs/regle-place.webp" width="800" height="450" alt="Gros plan : 23 groupes dépliés, avec un champ pour les filtrer" loading="lazy"><b>Le détail s’ouvre sur place</b>Déplier, filtrer, ajouter : seule la ligne se met à jour.</li>
+      <li><img src="assets/gestion-utilisateurs/regle-composant.webp" width="800" height="450" alt="Gros plan : la même barre de titre pour modifier un utilisateur, modifier un profil et créer un utilisateur" loading="lazy"><b>Un composant, trois usages</b>Utilisateur, profil, création : la même barre de titre.</li>
+    </ul>
+  </section>
+
+  <section class="ch" aria-labelledby="info-title">
+    <div class="head"><h2 class="wave" data-wave id="info-title">Un formulaire rangé par sujet</h2><span class="mono">Onglet Informations</span></div>
+    <p class="summary">Quatre sections remplacent la longue colonne de champs.</p>
+    <div class="compare ba">
+      <figure><a class="frame" href="assets/gestion-utilisateurs/info-avant.jpg" target="_blank" aria-label="Agrandir l’ancien écran"><img src="assets/gestion-utilisateurs/info-avant.jpg" alt="Ancien écran : tous les champs dans une seule colonne, les aides à droite, deux listes de profils séparées par des flèches" loading="lazy" width="1915" height="1069"></a><figcaption><span class="tag">Avant</span><span>Les aides sont rejetées à droite des champs.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/gestion-utilisateurs/info-apres.jpg" target="_blank" aria-label="Agrandir le nouvel écran"><img src="assets/gestion-utilisateurs/info-apres.jpg" alt="Nouvel écran : la liste des utilisateurs à gauche, la fiche à droite avec les sections Compte, Contact, Préférences et Profils" loading="lazy" width="2400" height="1478"></a><figcaption><span class="tag after">Après</span><span>L’aide se lit sous le champ qu’elle explique.</span></figcaption></figure>
+    </div>
+    <div class="gains">
+      <div><b>L’identité en tête</b>Initiales, nom et identifiant ouvrent la fiche.</div>
+      <div><b>Le verrou se voit</b>Un cadenas signale l’identifiant en lecture seule.</div>
+      <div><b>Enregistrer reste là</b>Le pied de la fiche ne défile pas.</div>
+    </div>
+  </section>
+
+  <section class="ch" aria-labelledby="bar-title">
+    <div class="head"><h2 class="wave" data-wave id="bar-title">On voit tout de suite qui l’on modifie</h2><span class="mono">Barre de titre et onglets</span></div>
+    <p class="summary">Un titre ressemble à un titre, un onglet à un onglet.</p>
+    <div class="compare ba">
+      <figure><a class="frame" href="assets/gestion-utilisateurs/entete-avant.jpg" target="_blank" aria-label="Agrandir la barre de titre de la bêta"><img src="assets/gestion-utilisateurs/entete-avant.jpg" alt="Bêta : l’identifiant et l’onglet actif sont dans des pastilles bleues" loading="lazy" width="782" height="287"></a><figcaption><span class="tag">Bêta</span><span>Des pastilles bleues, comme des boutons.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/gestion-utilisateurs/entete-apres.jpg" target="_blank" aria-label="Agrandir la nouvelle barre de titre"><img src="assets/gestion-utilisateurs/entete-apres.jpg" alt="Nouvelle barre de titre : initiales, nom et identifiant, puis les onglets soulignés Informations, Paramètres, Rôles avec le nombre 7 et Groupes d’autorisations avec le nombre 2" loading="lazy" width="2400" height="752"></a><figcaption><span class="tag after">Après</span><span>Un nom, et le nombre de rôles et de groupes sur les onglets.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ch" aria-labelledby="pro-title">
+    <div class="head"><h2 class="wave" data-wave id="pro-title">Les boutons suivent la sélection</h2><span class="mono">Profils utilisateur</span></div>
+    <p class="summary">Essayez : choisissez un profil, les boutons utiles s’allument.</p>
+    <div class="compare ba">
+      <figure><a class="frame" href="assets/gestion-utilisateurs/profils-avant.jpg" target="_blank" aria-label="Agrandir les profils de la bêta"><img src="assets/gestion-utilisateurs/profils-avant.jpg" alt="Bêta : deux listes de profils, séparées par des flèches blanches qui ne changent jamais d’aspect" loading="lazy" width="618" height="304"></a><figcaption><span class="tag">Bêta</span><span>Quatre flèches toujours actives, même sans sélection.</span></figcaption></figure>
+      <figure>
+        <div class="essai" data-essai>
+          <div class="es" role="group" aria-label="Choix des profils, reproduction à manipuler">
+            <div class="es-c">
+              <p class="es-t"><span id="es-a">Profils disponibles</span> <b>5</b></p>
+              <label class="es-s"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher un profil disponible" autocomplete="off"></label>
+              <ul class="es-l" role="listbox" tabindex="0" aria-labelledby="es-a" data-l="a">
+                <li role="option" id="es-1" aria-selected="false">Administrateur fonctionnel</li>
+                <li role="option" id="es-2" aria-selected="false">Concepteur</li>
+                <li role="option" id="es-3" aria-selected="false">Lecteur</li>
+                <li role="option" id="es-4" aria-selected="false">Invité</li>
+                <li role="option" id="es-5" aria-selected="false">Profil_Audit_Externe</li>
+              </ul>
+            </div>
+            <div class="es-b">
+              <button type="button" data-do="add" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg><span>Ajouter <i>à l’utilisateur</i> <small>ou double-clic</small></span></button>
+              <button type="button" data-do="del" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg><span>Retirer <i>de l’utilisateur</i></span></button>
+            </div>
+            <div class="es-c">
+              <p class="es-t"><span id="es-b">Profils de l’utilisateur</span> <b>2</b></p>
+              <label class="es-s"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher un profil de l’utilisateur" autocomplete="off"></label>
+              <ul class="es-l" role="listbox" tabindex="0" aria-labelledby="es-b" data-l="b">
+                <li role="option" id="es-6" aria-selected="false" data-i="1">superadmin</li>
+                <li role="option" id="es-7" aria-selected="false" data-i="2">Profil_Audit</li>
+              </ul>
+            </div>
+            <div class="es-b">
+              <button type="button" data-do="up" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span>Monter</span></button>
+              <button type="button" data-do="down" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Descendre</span></button>
+            </div>
+          </div>
+          <p class="sr" role="status" data-dit></p>
+        </div>
+        <figcaption><span class="tag after">Après</span><span>Reproduction simplifiée, à manipuler.</span><button class="es-r" type="button" data-encore hidden>Recommencer</button></figcaption>
+      </figure>
+    </div>
+    <p class="proof"><b>L’ordre compte :</b> les profils de l’utilisateur sont numérotés et se déplacent.</p>
+  </section>
+
+  <section class="ch" aria-labelledby="role-title">
+    <div class="head"><h2 class="wave" data-wave id="role-title">Vingt-trois groupes, une seule ligne</h2><span class="mono">Onglet Rôles, cas extrême</span></div>
+    <p class="summary">Deux groupes restent visibles, les autres s’ouvrent à la demande.</p>
+    <div class="compare ba">
+      <figure><a class="frame" href="assets/gestion-utilisateurs/roles-avant.jpg" target="_blank" aria-label="Agrandir l’onglet Rôles de la bêta"><img src="assets/gestion-utilisateurs/roles-avant.jpg" alt="Bêta : les 23 groupes d’un même rôle occupent cinq rangées d’étiquettes" loading="lazy" width="1060" height="770"></a><figcaption><span class="tag">Bêta</span><span>Les 23 groupes étirent la ligne et coupent le nom du rôle.</span></figcaption></figure>
+      <figure><a class="frame" href="assets/gestion-utilisateurs/roles-apres.jpg" target="_blank" aria-label="Agrandir le nouvel onglet Rôles"><img src="assets/gestion-utilisateurs/roles-apres.jpg" alt="Nouvel onglet Rôles : sept rôles sur des lignes de même hauteur, deux groupes visibles puis « +21 autres »" loading="lazy" width="2400" height="1572"></a><figcaption><span class="tag after">Après</span><span>« +21 autres » : la ligne garde sa hauteur.</span></figcaption></figure>
+    </div>
+    <figure class="solo wide"><a class="frame" href="assets/gestion-utilisateurs/roles-deplie-apres.jpg" target="_blank" aria-label="Agrandir les groupes dépliés"><img src="assets/gestion-utilisateurs/roles-deplie-apres.jpg" alt="Les 23 groupes dépliés sous leur rôle : compteur, filtre, boutons Ajouter et Réduire, puis les étiquettes de A à Z" loading="lazy" width="2400" height="957"></a><figcaption><span class="tag after">Déplié</span><span>Tri de A à Z, filtre et ajout, sans quitter la ligne.</span></figcaption></figure>
+    <p class="proof"><b>Des droits en toutes lettres :</b> R Lecture, W Écriture, X Exécution.</p>
+  </section>
+
+  <section class="ch" id="processus" aria-labelledby="process-title">
+    <div class="head"><h2 class="wave" data-wave id="process-title">Dessiner aussi les cas difficiles</h2></div>
+    <p class="summary">De l’écran existant à la maquette annotée.</p>
+    <ol class="process">
+      <li><h3><span class="n">1</span>Comparer</h3><p>Le logiciel actuel et sa bêta, écran par écran.</p></li>
+      <li><h3><span class="n">2</span>Sourcer</h3><p><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer">WCAG 2.2</a> pour le contraste, Nielsen Norman Group pour les <a href="https://www.nngroup.com/articles/tabs-used-right/" target="_blank" rel="noopener noreferrer">onglets</a> et les <a href="https://www.nngroup.com/articles/web-form-design/" target="_blank" rel="noopener noreferrer">formulaires</a>.</p></li>
+      <li><h3><span class="n">3</span>Dessiner</h3><p>Chaque état, jusqu’au rôle aux 23 groupes.</p></li>
+      <li><h3><span class="n">4</span>Annoter</h3><p>Une note « Ce qui change » par maquette.</p></li>
+    </ol>
+
+    <aside class="ai" aria-labelledby="note-title">
+      <div class="ai-h"><h3 id="note-title">La note « Ce qui change »</h3><span class="mono">Extrait : l’élément, avant, après</span></div>
+      <p>Chaque écart avec l’existant est nommé, maquette par maquette.</p>
+      <ul class="threads" aria-label="Extrait de la note, élément par élément">
+        <li><b>Liste</b><span>Identifiant coupé, actions en début de ligne.</span><em>Identifiant entier, actions en fin de ligne.</em></li>
+        <li><b>Actions groupées</b><span>Un menu vide, sans libellé.</span><em>Un libellé, et ce qu’il faut cocher d’abord.</em></li>
+        <li><b>Cases à cocher</b><span>Orange.</span><em>À la couleur d’accent du logiciel.</em></li>
+        <li><b>Noms longs</b><span>Réduits à « testSu… ».</span><em>Entiers, avec une infobulle si la place manque.</em></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="ch out" aria-labelledby="outcome-title">
+    <div class="head"><h2 class="wave" data-wave id="outcome-title">L’usage reste à mesurer</h2></div>
+    <p class="summary">Trois écrans, leurs états et un cas extrême sont dessinés, sans chiffre d’usage pour l’instant.</p>
+  </section>
+
+<section class="cta" id="suite" aria-labelledby="hNext">
+  <h2 class="wave" id="hNext" data-wave>Projet suivant : le site web</h2>
+  <a class="lenti next-card" href="digdash.html" data-lenti data-scroll data-flip="neg" aria-label="DigDash, site web : lire l’étude de cas">
+    <img class="l-a" src="assets/digdash-study/lenti-apres.jpg" width="1600" height="1000" alt="" loading="lazy">
+    <img class="l-b" src="assets/digdash-study/lenti-avant.jpg" width="1600" height="1000" alt="" loading="lazy">
+    <span class="l-sheen"></span><span class="l-tag" data-a="Après" data-b="Avant">Après</span>
+  </a>
+  <p>L’arborescence et l’interface du site DigDash, repensées pour qu’on comprenne vite les produits.</p>
+  <div class="cta-a">
+    <a class="btn" href="digdash.html"><span>Lire l’étude de cas</span><svg class="icon" aria-hidden="true"><use href="#i-ret"/></svg></a>
+    <a class="ulink" href="index.html#projets">Tous les projets</a>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <a class="logo" href="index.html"><img src="assets/home/coquillage.webp" alt="" width="246" height="216"><span>Antoine <br>Diokh</span></a>
+  <div class="ft-cols">
+    <div><h2>Suivre</h2><a class="ulink" href="https://www.linkedin.com/in/antoinengordiokh/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="ulink" href="https://github.com/SudoSerere" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div><h2>Contact</h2><a class="ulink" href="mailto:antoinediokh@gmail.com">antoinediokh@gmail.com</a></div>
+    <div><h2>Projets</h2><a class="ulink" href="digdash.html">DigDash</a><a class="ulink" href="digdash-dataviz.html">DigDash Dataviz</a><a class="ulink" href="gestion-utilisateurs.html">Gestion des utilisateurs</a></div>
+    <div><h2>Basé à</h2><span class="ulink" style="text-decoration:none">Fuveau, Provence</span></div>
+  </div>
+  <p class="ft-b"><span><i lang="wo">Jërëjëf</i> : merci de votre visite.</span><span>© <span id="year">2026</span> Antoine Diokh. Tous droits renversés.</span></p>
+  <img class="shore" src="assets/home/lit-coquillages.webp" alt="" width="2400" height="474" loading="lazy">
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+/* le bloc « Profils » de la maquette, à manipuler : un seul état (la sélection, l'ordre, les filtres), l'affichage en découle */
+(function(){
+var d=document, box=d.querySelector('[data-essai]'), again=d.querySelector('[data-encore]'), say=box.querySelector('[data-dit]');
+var A=box.querySelector('[data-l="a"]'), B=box.querySelector('[data-l="b"]'), sel=null;
+var start=[A,B].map(function(l){return [].slice.call(l.children)});
+function part(l,s){return l.closest('.es-c').querySelector(s)}
+function plain(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function seen(l){return [].filter.call(l.children,function(o){return !o.hidden})}
+function draw(text){
+  [A,B].forEach(function(l){
+    var q=plain(part(l,'input').value);
+    [].forEach.call(l.children,function(o,i){
+      o.hidden=plain(o.textContent).indexOf(q)<0;
+      if(o.hidden&&o===sel)sel=null;
+      if(l===B)o.dataset.i=i+1;else delete o.dataset.i;
+    });
+    part(l,'b').textContent=l.children.length;
+    l.classList.toggle('vide',!seen(l).length);
+  });
+  var inB=!!sel&&sel.parentNode===B;
+  var can={add:!!sel&&!inB,del:inB,up:inB&&!!sel.previousElementSibling,down:inB&&!!sel.nextElementSibling};
+  [A,B].forEach(function(l){
+    [].forEach.call(l.children,function(o){o.setAttribute('aria-selected',String(o===sel))});
+    if(sel&&sel.parentNode===l)l.setAttribute('aria-activedescendant',sel.id);else l.removeAttribute('aria-activedescendant');
+  });
+  box.querySelectorAll('[data-do]').forEach(function(b){b.setAttribute('aria-disabled',String(!can[b.dataset.do]))});
+  if(text!==undefined)say.textContent=text;
+}
+/* garde la ligne visible dans sa liste, sans faire défiler la page */
+function show(o){
+  var l=o.parentNode, t=o.offsetTop, h=o.offsetHeight;
+  if(t<l.scrollTop+6)l.scrollTop=t-6;else if(t+h>l.scrollTop+l.clientHeight-6)l.scrollTop=t+h-l.clientHeight+6;
+}
+function go(k){
+  if(!sel)return;
+  var n=sel.textContent, inB=sel.parentNode===B, p=sel.previousElementSibling, s=sel.nextElementSibling, t;
+  if(k==='add'&&!inB)B.appendChild(sel);
+  else if(k==='del'&&inB)A.appendChild(sel);
+  else if(k==='up'&&inB&&p)B.insertBefore(sel,p);
+  else if(k==='down'&&inB&&s)B.insertBefore(s,sel);
+  else return;
+  part(sel.parentNode,'input').value='';
+  t=[].indexOf.call(B.children,sel)+1;
+  again.hidden=false;
+  draw(k==='del'?n+' retiré.':n+(k==='add'?' ajouté':'')+', position '+t+' sur '+B.children.length+'.');
+  show(sel);
+}
+box.addEventListener('click',function(e){
+  var o=e.target.closest('[role=option]'), b=e.target.closest('[data-do]');
+  if(o){sel=o;draw()}
+  else if(b&&b.getAttribute('aria-disabled')==='false')go(b.dataset.do);
+});
+box.addEventListener('dblclick',function(e){var o=e.target.closest('[role=option]');if(o){sel=o;go(o.parentNode===B?'del':'add')}});
+box.addEventListener('input',function(e){draw();var n=seen(e.target.closest('.es-c').querySelector('ul')).length;say.textContent=n?n+(n>1?' profils affichés.':' profil affiché.'):'Aucun profil trouvé.'});
+box.addEventListener('keydown',function(e){
+  var l=e.target.closest('[role=listbox]');if(!l)return;
+  var v=seen(l), i=v.indexOf(sel), n={ArrowDown:i+1,ArrowUp:i<0?v.length-1:i-1,Home:0,End:v.length-1}[e.key];
+  if(n!==undefined&&v.length){e.preventDefault();sel=v[Math.max(0,Math.min(v.length-1,n))];draw();show(sel)}
+  else if(e.key==='Enter'&&i>-1){e.preventDefault();go(l===B?'del':'add')}
+});
+again.addEventListener('click',function(){
+  start.forEach(function(os,i){var l=i?B:A;os.forEach(function(o){l.appendChild(o)});part(l,'input').value='';l.scrollTop=0});
+  sel=null;again.hidden=true;draw('Retour à l’état de départ.');A.focus({preventScroll:true});
+});
+draw();
+})();
+</script>
+</body>
+</html>

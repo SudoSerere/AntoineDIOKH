@@ -160,7 +160,7 @@ html.dark .shore{filter:brightness(.8)}
 .stage .hand{position:absolute;z-index:1;left:50%;top:calc(100% - var(--hw)*.075);width:var(--hw);max-width:none;translate:-52% 0;pointer-events:none;--hw:min(calc(var(--cw)*1.2),300px)}
 .hero.wide .stage .hand{--hw:min(calc(var(--cw)*.62),300px)}
 .wordmark{position:absolute;left:0;right:0;bottom:-.19em;z-index:1;text-align:center;white-space:nowrap;font-weight:700;letter-spacing:-.04em;line-height:1;font-size:14vw;pointer-events:none;user-select:none;color:color-mix(in srgb,var(--ink),var(--dusk) calc(var(--up,0)*88%))}
-.hint{position:absolute;z-index:4;left:calc(50% + var(--cw)/2 + 26px);top:calc(var(--st) + var(--cw)*.78);display:flex;align-items:flex-start;gap:8px;color:var(--ink-2);max-width:26ch;text-wrap:balance;opacity:calc(1 - var(--up,0))}
+.hint{position:absolute;z-index:4;left:calc(50% + var(--cw)/2 + 26px);right:var(--pad);top:calc(var(--st) + var(--cw)*.78);display:flex;align-items:flex-start;gap:8px;color:var(--ink-2);max-width:26ch;text-wrap:balance;opacity:calc(1 - var(--up,0))}
 .hint .icon{width:22px;height:22px;margin-top:-6px;rotate:90deg}
 
 /* ── Fadiouth à l'horizon : le chapitre noir monte avec le village, puis les fenêtres s'allument une à une ── */
@@ -200,4 +200,11 @@ html.dark .shore{filter:brightness(.8)}
   .ft{grid-template-columns:minmax(0,1fr)}
   .ft .logo{justify-self:start}
   .ft-cols{grid-template-columns:1fr 1fr;justify-content:start}
+}
+/* très petits écrans : la boîte et le logo se serrent, le pied de page passe sur une colonne */
+@media (max-width:340px){
+  .chips .chip:not(.sq){padding:0 7px}
+  .logo{gap:6px;padding-right:6px}
+  .logo img{width:24px}
+  .ft-cols{grid-template-columns:minmax(0,1fr)}
 }
