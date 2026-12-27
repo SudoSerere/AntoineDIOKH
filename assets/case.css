@@ -247,10 +247,18 @@ body:not(.dv) .duo .frame{aspect-ratio:1.18}
   .sw8 span{white-space:normal;line-height:1.2}
 }
 
-/* héros des études : carte paysage, plus basse que la boîte de navigation */
+/* héros des études : carte paysage, plus basse que la boîte de navigation ; le titre s'arrête avant elle
+   (490px = boîte 376, écart 8, logo 82, air 24) */
 @media (min-width:761px){
+  .hero.wide{--st:max(28svh,232px)}
+  /* l'indice remonte avant de toucher le grand mot, haut de 23vw au plus */
+  .hero.wide .hint{top:max(var(--st),min(var(--st) + var(--cw)*.5,100svh - 23.1vw - 64px))}
+  .hero.wide .hero-t{max-width:min(16ch,48vw,100vw - 2*var(--pad) - 490px)}
+}
+/* dès que la place le permet, la boîte garde tous ses boutons sur une ligne */
+@media (min-width:901px){
   .hero.wide{--st:max(28svh,212px)}
-  .hero.wide .hint{top:calc(var(--st) + var(--cw)*.5)}
+  .hero.wide .navbox{min-width:max-content}
 }
 /* l'avant garde un passe-partout gris, l'après flotte sur son fond */
 .compare figure:first-child .frame{padding:clamp(8px,1.1vw,14px)}

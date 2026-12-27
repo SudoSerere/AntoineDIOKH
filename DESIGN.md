@@ -315,7 +315,7 @@ Small radii that grow with the object: chips, tags and zoom icon 3px, buttons 4p
 - `role="switch"`, last line of the navigation box and first stop on the keyboard; repeated in the menu. An eye, "Affichage simple", a 36×20px toggle. The choice is kept in `ad_simple`.
 
 ### Navigation
-- **Navigation box:** black, 376–440px wide: chips, one sentence, the switch. Beside it, the 82px logo tile with the shell of Fadiouth.
+- **Navigation box:** black, 376–440px wide: chips, one sentence, the switch. On the case studies it widens to keep its chips on one line from 901px; the title and the card never run under it. Beside it, the 82px logo tile with the shell of Fadiouth.
 - **Menu:** full-screen black dialog wiping in from the right; large links on the left, language, theme, switch, font sampler and CV on the right. Focus is trapped, Escape closes, focus returns to the opener.
 - **Focus:** a 2px ring in the ink of the surface: ink on paper, white on night, inverted in the box. A "skip to content" link opens the page.
 
